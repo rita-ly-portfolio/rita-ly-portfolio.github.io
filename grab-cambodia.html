@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Specialist, Grab Cambodia — RITA LY</title>
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+  :root{ --ink:#1a1a18; --muted:#6f7a74; --soft:#aab2ac; --line:#e9eeeb;
+         --tint:#f6faf8; --bg:#ffffff; --accent:#c6a052;
+         --bar:rgba(255,255,255,.93);
+         --gold:#c6a052; --gold-deep:#9d7b33; --gold-soft:#efe4cd; --gold-glow:#f3dca0; --shadow:rgba(0,0,0,.12);
+         --seal:#ffffff; --shade:rgba(14,16,15,.72); --scrim:rgba(14,16,15,.92); --on-shade:#ffffff;
+         --cursor-big:rgba(198,160,82,.26);
+         --li-blue:#0a66c2; --on-brand:#ffffff; --gm-bg:#ffffff;
+         --gm-blue:#4285f4; --gm-green:#34a853; --gm-yellow:#fbbc04; --gm-red:#ea4335; --gm-red-deep:#c5221f;
+         --grab:#00b14f; --grab-deep:#00873c; --grab-glow:#9ff0c2; --grab-soft:#d9f4e5;
+         --car-glass:#d8f1ff; --car-tyre:#24282a; --car-light:#fff3b8; --car-tail:#ff5d5d; color-scheme:light; }
+  :root[data-theme="dark"]{ --ink:#f5f4ef; --muted:#97a19b; --soft:#6b746f; --line:#2b312e;
+         --tint:#1b211e; --bg:#131615; --accent:#d9b878;
+         --bar:rgba(19,22,21,.93);
+         --gold:#d9b878; --gold-deep:#e3c68d; --gold-soft:#39311f; --gold-glow:#ffe7ad; --shadow:rgba(0,0,0,.5);
+         --seal:#f4f1ea; --shade:rgba(8,9,9,.78); --scrim:rgba(8,9,9,.95); --on-shade:#ffffff;
+         --cursor-big:rgba(217,184,120,.3);
+         --li-blue:#0a66c2; --on-brand:#ffffff; --gm-bg:#ffffff;
+         --gm-blue:#4285f4; --gm-green:#34a853; --gm-yellow:#fbbc04; --gm-red:#ea4335; --gm-red-deep:#c5221f;
+         --grab:#1fcf6f; --grab-deep:#17b05e; --grab-glow:#a6f7c8; --grab-soft:#15392a;
+         --car-glass:#9fd3ee; --car-tyre:#050606; --car-light:#fff3b8; --car-tail:#ff6b6b; color-scheme:dark; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        transition:background .35s ease, color .35s ease;
+        font-family:Inter,-apple-system,system-ui,sans-serif; font-size:16.5px; line-height:1.85;
+        -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+  @media (hover:hover) and (pointer:fine){
+    html,body,a,button{ cursor:none; }
+    input,textarea{ cursor:text; }
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+  /* ===== shared design system: the same type scale and spacing rhythm on every page =====
+     (prefixed with "html body" so it wins over older per-page rules without !important) */
+  ::selection{ background:var(--gold-soft); color:var(--ink); }
+  html body .eyebrow{ font-size:11.5px; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); }
+  html body .pg h1{ font-size:clamp(38px,5.8vw,56px); font-weight:600; letter-spacing:-.034em; line-height:1.06; margin:0 0 14px; }
+  /* titles are one voice: the whole title in the same font, weight and colour (no gold italic word) */
+  html body h1 em, html body h2 em, html body .pg h1 em, html body .showcase h2 em{
+      font-family:inherit; font-style:normal; font-weight:inherit; color:inherit; font-size:inherit; letter-spacing:inherit; }
+  html body .pg .org{ font-size:18px; font-weight:500; color:var(--ink); margin:0; }
+  html body .pg .when{ margin:8px 0 0; font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-deep); }
+  html body .pg .rule{ margin:44px 0 40px; }
+  /* section openers: hairline, small gold label, then a title with one italic serif word */
+  html body .showcase{ margin:112px 0 48px; padding-top:56px; border-top:1px solid var(--line); text-align:center; }
+  html body .showcase .eyebrow{ color:var(--gold-deep); margin:0 0 14px; font-size:11.5px; }
+  html body .showcase h2{ font-size:clamp(30px,4.4vw,44px); font-weight:600; letter-spacing:-.03em; line-height:1.12;
+                          margin:0 0 16px; color:var(--ink); text-transform:none; }
+  /* a section named by one large gold title (no second heading under it) */
+  html body .showcase h2.gold-title{ font-size:clamp(28px,3.8vw,40px); font-weight:700; letter-spacing:.16em;
+                                     text-transform:uppercase; color:var(--gold); line-height:1.2; margin:0 0 16px; }
+  html body .showcase > p:not(.eyebrow){ color:var(--muted); max-width:520px; margin:0 auto; }
+  html body .showcase .jump{ margin-top:22px; }
+  /* sub-headings inside a section */
+  html body .pg h2.block{ font-size:23px; font-weight:600; letter-spacing:-.015em; text-transform:none; line-height:1.3;
+                          color:var(--ink); margin:72px 0 8px; }
+  html body .pg h2.block i{ color:var(--gold); font-size:.8em; margin-right:12px; }
+  html body .pg .cap{ color:var(--muted); }
+  /* the little links that close each page */
+  html body .back, html body .next{ margin-top:88px; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+                                    color:var(--muted); text-decoration:none; transition:color .25s, gap .3s; }
+  html body .back:hover, html body .next:hover{ color:var(--gold-deep); }
+  html body .next:hover{ gap:12px; }
+  html body footer{ margin-top:40px; }
+</style>
+<style>
+  /* Grab's campaign line, set in Grab green and a rounded face close to Grab's own typeface */
+  html body .showcase h2.grab-tag{ font-family:Nunito,"Inter",system-ui,sans-serif; font-weight:900;
+                                   letter-spacing:-.02em; color:var(--grab); }
+</style>
+</head>
+<body>
+
+<style>
+  #cursor-dot{ position:fixed; top:0; left:0; width:12px; height:12px; border-radius:50%;
+               background:var(--soft); pointer-events:none; z-index:120; opacity:0;
+               transform:translate(-50%,-50%); transition:opacity .4s ease, width .22s, height .22s, background .22s; }
+  #cursor-dot.big{ width:34px; height:34px; background:var(--cursor-big); }
+  @media (hover:none){ #cursor-dot{ display:none; } }
+</style>
+<div id="cursor-dot"></div>
+
+<style>
+  /* page-to-page: the content softly dissolves away, then drifts gently back into focus */
+  @keyframes pageIn{ from{ opacity:0; transform:translateY(12px); filter:blur(6px) }
+                     to  { opacity:1; transform:none; filter:none } }
+  main, footer{ animation:pageIn .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  html.leaving main, html.leaving footer{ opacity:0; transform:translateY(-8px); filter:blur(6px);
+         transition:opacity .42s ease, transform .42s ease, filter .42s ease; }
+  @media (prefers-reduced-motion:reduce){ main, footer{ animation:none; } }
+</style>
+
+<style>
+  /* the RLy monogram: upright R and L, and a gilded italic y whose tail sweeps beneath */
+  #logo{ position:fixed; top:34px; left:48px; z-index:60; text-decoration:none;
+         display:flex; flex-direction:column; align-items:flex-start; }
+  #logo .mark{ display:flex; align-items:baseline; line-height:.9; font-family:"Cormorant Garamond",Georgia,serif; }
+  #logo .mark i{ font-style:normal; font-weight:300; font-size:42px; color:var(--gold); }
+  #logo .mark i + i{ margin-left:-.17em; }
+  #logo .mark .y{ font-style:italic; font-weight:400; font-size:50px; line-height:.9;
+                  padding:.06em .16em .62em .02em; margin:0 -.1em -.62em -.07em;
+                  background:linear-gradient(115deg, var(--gold-deep) 0%, var(--gold) 34%, var(--gold-glow) 50%, var(--gold) 66%, var(--gold-deep) 100%);
+                  background-size:260% 100%; background-position:100% 0;
+                  -webkit-background-clip:text; background-clip:text; color:transparent;
+                  transition:background-position 1.4s cubic-bezier(.2,.7,.2,1); }
+  #logo:hover .mark .y{ background-position:0 0; }
+  #logo .name{ margin-top:12px; font-size:9px; font-weight:600; letter-spacing:.42em;
+               color:var(--gold-deep); transition:color .25s; }
+  #logo .name b{ font-weight:600; color:var(--gold-deep); }
+  #logo:hover .name{ color:var(--gold); }
+  @media (max-width:1180px){
+    #logo{ top:9px; left:20px; }
+    #logo .mark i{ font-size:30px; }
+    #logo .mark .y{ font-size:35px; }
+    #logo .name{ display:none; }
+  }
+</style>
+<a href="index.html#about" id="logo" aria-label="Rita Ly, home">
+  <span class="mark"><i>R</i><i>L</i><span class="y">y</span></span>
+  <span class="name">RITA <b>LY</b></span>
+</a>
+
+<style>
+  /* ---- MENU (desktop): numbered, with a thin rail holding the three work pages ---- */
+  #menu{ position:fixed; right:48px; top:50%; transform:translateY(-50%); z-index:50;
+         display:flex; flex-direction:column; align-items:flex-start; }
+  #menu .m{ display:flex; align-items:center; gap:10px; padding:8px 0; text-decoration:none;
+            font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+            color:var(--muted); transition:color .3s ease; }
+  #menu .m .no{ font-size:10px; font-weight:600; letter-spacing:.08em; color:var(--soft); transition:color .3s ease; }
+  /* the gold dash springs out in front of the active item */
+  #menu .m::before{ content:""; width:0; height:1.5px; border-radius:2px; background:var(--gold); margin-right:-10px;
+                    transition:width .5s cubic-bezier(.34,1.5,.64,1), margin-right .5s cubic-bezier(.34,1.5,.64,1); }
+  #menu .m:hover, #menu .m.active{ color:var(--ink); }
+  #menu .m:hover .no, #menu .m.active .no{ color:var(--gold); }
+  #menu .m.active::before{ width:22px; margin-right:0; }
+  #menu .subs{ display:flex; flex-direction:column; margin:2px 0 8px 5px; border-left:1px solid var(--line); }
+  #menu .s{ position:relative; padding:5px 0 5px 16px; font-size:13px; color:var(--soft);
+            text-decoration:none; transition:color .3s ease, transform .3s ease; }
+  #menu .s::before{ content:""; position:absolute; left:-1px; top:50%; width:2px; height:0;
+                    background:var(--gold); transform:translateY(-50%);
+                    transition:height .4s cubic-bezier(.34,1.5,.64,1); }
+  #menu .s:hover{ color:var(--ink); transform:translateX(3px); }
+  #menu .s.active{ color:var(--ink); }
+  #menu .s:hover::before, #menu .s.active::before{ height:62%; }
+  #menu .menu-social{ display:none; }
+
+  /* ---- theme switch (top right) and the round icon style it shares with the socials ---- */
+  #theme-btn{ position:fixed; top:40px; right:48px; z-index:70; }
+  .soc{ position:relative; width:38px; height:38px; border-radius:50%;
+        border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+        color:var(--muted); font-size:15px; text-decoration:none; background:var(--bg);
+        transition:color .25s, background .25s, border-color .25s; }
+  .soc:hover{ color:var(--bg); background:var(--ink); border-color:var(--ink); }
+  .soc .tip{ position:absolute; top:50%; transform:translateY(-50%); white-space:nowrap;
+             font-size:12px; font-weight:500; letter-spacing:.01em; color:var(--muted);
+             background:var(--bg); border:1px solid var(--line); border-radius:6px;
+             padding:5px 10px; opacity:0; pointer-events:none; transition:opacity .22s; }
+  .soc:hover .tip{ opacity:1; }
+  #theme-btn .tip{ right:48px; }
+  /* LinkedIn + Gmail: quiet and monochrome until hovered, then each takes on its own brand colours */
+  .soc{ transition:color .3s, background .3s, border-color .3s, transform .3s cubic-bezier(.34,1.4,.64,1), box-shadow .3s; }
+  .soc .gmail{ width:16px; height:12px; display:block; }
+  .soc .gmail path{ fill:currentColor; transition:fill .3s; }
+  .soc.li:hover, .soc.gm:hover{ transform:translateY(-2px); box-shadow:0 8px 18px var(--shadow); }
+  .soc.li:hover{ background:var(--li-blue); border-color:var(--li-blue); color:var(--on-brand); }
+  .soc.gm:hover{ background:var(--gm-bg); border-color:var(--gm-bg); }
+  .soc.gm:hover .g1{ fill:var(--gm-blue); }  .soc.gm:hover .g2{ fill:var(--gm-green); }
+  .soc.gm:hover .g3{ fill:var(--gm-yellow); } .soc.gm:hover .g4{ fill:var(--gm-red); }
+  .soc.gm:hover .g5{ fill:var(--gm-red-deep); }
+
+  /* ---- LinkedIn + email: bottom left, standing on a thin line ---- */
+  #social{ position:fixed; left:48px; bottom:0; z-index:70;
+           display:flex; flex-direction:column; align-items:center; gap:14px; }
+  #social::after{ content:""; width:1px; height:64px; margin-top:4px;
+                  background:linear-gradient(180deg,var(--line),transparent); }
+
+  /* ---- MENU (tablet + phone): a bar on top, the menu opens full screen ---- */
+  #topbar, #menu-btn{ display:none; }
+  @media (max-width:1180px){
+    body{ padding-top:58px; }
+    #topbar{ display:block; position:fixed; top:0; left:0; right:0; height:58px; z-index:55;
+             background:var(--bar); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    #theme-btn{ top:12px; right:64px; width:34px; height:34px; font-size:13px; }
+    #theme-btn .tip{ display:none; }
+    #menu-btn{ display:flex; position:fixed; top:12px; right:16px; z-index:70; width:34px; height:34px;
+               padding:0; margin:0; border:1px solid var(--line); border-radius:50%; background:var(--bg);
+               flex-direction:column; align-items:center; justify-content:center; gap:5px; opacity:1; }
+    #menu-btn:hover{ opacity:1; border-color:var(--ink); }
+    #menu-btn span{ display:block; width:14px; height:1.5px; border-radius:2px; background:var(--ink);
+                    transition:transform .3s ease; }
+    body.menu-open #menu-btn span:first-child{ transform:translateY(3.25px) rotate(45deg); }
+    body.menu-open #menu-btn span:last-child { transform:translateY(-3.25px) rotate(-45deg); }
+    #menu{ inset:58px 0 0 0; transform:none; right:0; background:var(--bg); z-index:54;
+           justify-content:center; align-items:flex-start; padding:0 clamp(28px,10vw,80px);
+           opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s; }
+    body.menu-open #menu{ opacity:1; visibility:visible; }
+    body.menu-open{ overflow:hidden; }
+    #menu .m{ font-size:clamp(22px,6vw,30px); letter-spacing:.06em; padding:10px 0; gap:14px; }
+    #menu .m .no{ font-size:12px; }
+    #menu .s{ font-size:16px; padding:7px 0 7px 18px; }
+    #menu .menu-social{ display:flex; gap:12px; margin-top:36px; }
+    #social{ display:none; }
+  }
+</style>
+<div id="topbar" aria-hidden="true"></div>
+<a class="soc" id="theme-btn" href="#" role="button" aria-label="Switch colour theme">
+  <i class="fa-solid fa-moon" aria-hidden="true"></i><span class="tip">Dark mode</span>
+</a>
+<button id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+<div id="social">
+  <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+</div>
+
+<nav id="menu" aria-label="Main">
+  <a class="m" href="index.html#about"><span class="no">01</span>About Rita</a>
+  <a class="m active" href="index.html#experiences"><span class="no">02</span>Experiences</a>
+  <div class="subs">
+    <a class="s" href="index.html#journey">Career Timeline</a>
+    <a class="s" href="marketing-intern-cp-all.html">Marketing Intern</a>
+    <a class="s" href="cfa-research-challenge.html">CFA Research Challenge</a>
+    <a class="s active" href="grab-cambodia.html">Strategy at Grab</a>
+  </div>
+  <a class="m" href="certifications.html"><span class="no">03</span>Certifications</a>
+  <a class="m" href="volunteering.html"><span class="no">04</span>Volunteering</a>
+  <div class="menu-social">
+    <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+  </div>
+</nav>
+
+<style>
+  main{ max-width:640px; margin:0 auto; padding:0 24px; }
+  section{ padding:150px 0 90px; }
+  .eyebrow{ font-size:clamp(13px,1.5vw,15px); font-weight:700; letter-spacing:.26em;
+            color:var(--muted); margin:0; }
+  h1{ font-size:clamp(40px,7vw,62px); font-weight:600; letter-spacing:-.035em;
+      line-height:1.05; margin:10px 0 14px; }
+</style>
+<main>
+<style>
+  .pg{ padding:150px 0 110px; }
+  .pg .eyebrow{ margin-bottom:10px; }
+  .pg h1{ font-size:clamp(34px,5.6vw,52px); font-weight:600; letter-spacing:-.032em;
+          line-height:1.08; margin:0 0 8px; }
+  .pg .org{ margin:0; font-size:18px; font-weight:500; color:var(--ink); }
+  .pg .when{ margin:6px 0 0; font-size:11px; font-weight:700; letter-spacing:.2em;
+             text-transform:uppercase; color:var(--gold-deep); }
+  .pg .rule{ height:1px; background:var(--line); margin:40px 0 36px; }
+  .pg p{ margin:0 0 22px; }
+  .pg h2.block{ font-size:clamp(20px,2.6vw,27px); font-weight:700; letter-spacing:.1em;
+                text-transform:uppercase; color:var(--gold); margin:56px 0 6px; line-height:1.25; }
+  .pg h3.tag{ font-size:22px; font-weight:600; letter-spacing:-.01em; margin:0 0 10px; }
+  .pg .cap{ color:var(--muted); margin:0 0 24px; }
+  .video{ position:relative; width:100%; aspect-ratio:16/9; border-radius:12px;
+          overflow:hidden; border:1px solid var(--line); background:var(--tint); }
+  .video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  #tvc-fallback{ position:absolute; inset:0; background:var(--tint); text-decoration:none;
+                 display:flex; flex-direction:column; align-items:center; justify-content:center;
+                 gap:12px; padding:24px; text-align:center; }
+  #tvc-fallback[hidden]{ display:none; }
+  #tvc-fallback .play{ width:56px; height:56px; border-radius:50%; border:2px solid var(--gold);
+                       color:var(--gold-deep); display:flex; align-items:center; justify-content:center;
+                       font-size:17px; padding-left:4px; }
+  #tvc-fallback .ft{ font-size:19px; font-weight:600; color:var(--ink); }
+  #tvc-fallback .fs{ font-size:13px; color:var(--muted); max-width:360px; line-height:1.5; }
+  .ext{ display:inline-flex; align-items:center; gap:5px; margin-top:14px;
+        font-size:14px; font-weight:500; color:var(--gold-deep); text-decoration:none;
+        border-bottom:1px solid transparent; transition:border-color .25s; }
+  .ext:hover{ border-bottom-color:var(--gold); }
+  .shelf{ border:1px dashed var(--line); border-radius:12px; padding:46px 24px;
+          text-align:center; color:var(--soft); font-size:14px; background:var(--tint); }
+  .back{ display:inline-flex; align-items:center; gap:7px; margin-top:56px;
+         font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+         color:var(--muted); text-decoration:none; }
+  .back:hover{ color:var(--ink); }
+</style>
+<section class="pg">
+  <p class="eyebrow">EXPERIENCE</p>
+  <h1>Strategy <em>Specialist</em></h1>
+  <p class="org">Grab (Cambodia) Co., Ltd</p>
+  <p class="when">Nov 2025 &ndash; Nov 2026</p>
+  <div class="rule"></div>
+
+<style>
+  /* same as the About section on the home page: photo on the left, text flowing around it */
+  .about-body{ display:flow-root; }
+  .about-body p{ margin:0 0 22px; }
+  .pg h3.tagline-grab{ color:var(--grab); }
+  .about-body p.hl{ font-weight:600; color:var(--gold-deep); }
+  .portrait{ margin:0 0 24px; border-radius:12px; border:1px solid var(--line); overflow:hidden; }
+  .portrait img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+  @media (max-width:767px){ .portrait{ max-width:260px; } }
+  @media (min-width:768px){
+    .portrait{ float:left; width:220px; margin:6px 32px 16px 0; }
+  }
+</style>
+  <div class="about-body">
+    <figure class="portrait"><img src="media/grab/grab-01.jpg" alt="Rita with a colleague at the Grab Cambodia office" width="1600" height="1200"></figure>
+
+  <p>I managed Grab Cambodia&rsquo;s niche services mobility portfolio &mdash; five services spanning Advance Booking, Rent by Hour, Group Rides, Pet-friendly, and Grab for Family &mdash; and other projects that support company-wide strategic initiatives with responsibility for their end-to-end strategy, demand and supply growth, reliability and marketplace performance.</p>
+
+  <p class="hl">Over my first year, the portfolio&rsquo;s combined GMV grew ~68%, ride volume 2.4&times; and driver supply 3.3&times;.</p>
+
+  <p>My scope spanned product strategy management and rollout, driver supply and recruitment, and go-to-market and campaign measurement. I also used SQL to build the queries, dashboards and analyses that helped the team track performance efficiently and effectively.</p>
+  </div>
+
+  <div class="showcase">
+    <p class="eyebrow">MOBILITY NICHE SERVICES &middot; INTRODUCTION TVC</p>
+    <h2 class="grab-tag">&ldquo;Wish it, Grab it.&rdquo;</h2>
+    <p>A brief creative introduction of each product&rsquo;s CVP, visualizing the needs that each product was designed to serve for passengers.</p>
+  </div>
+
+  <div class="video">
+    <iframe id="tvc" src="https://www.youtube.com/embed/LlSz4V1Tk_A?autoplay=1&amp;mute=1&amp;loop=0&amp;rel=0&amp;playsinline=1"
+            title="Grab's Mobility Niche Services Introduction TVC"
+            allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <a id="tvc-fallback" href="https://www.youtube.com/watch?v=LlSz4V1Tk_A" target="_blank" rel="noopener" hidden>
+      <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+      <span class="ft">&ldquo;Wish it, Grab it.&rdquo;</span>
+      <span class="fs">Embedded video is blocked in this preview window &mdash; tap to watch on YouTube</span>
+    </a>
+  </div>
+  <a class="ext" href="https://www.youtube.com/watch?v=LlSz4V1Tk_A" target="_blank" rel="noopener">Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" style="font-size:11px"></i></a>
+
+<style>
+  /* ---- section title, same style as "Behind the Shelves" on the 7-Eleven page ---- */
+  .showcase{ margin:96px 0 40px; padding-top:44px; border-top:1px solid var(--line); text-align:center; }
+  .showcase .eyebrow{ font-size:12px; color:var(--gold-deep); margin-bottom:12px; }
+  .showcase h2{ font-size:clamp(30px,4.6vw,44px); font-weight:600; letter-spacing:-.03em;
+                line-height:1.1; margin:0 0 14px; }
+  .showcase h2 em{ font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:400;
+                   color:var(--gold); font-size:1.12em; }
+  .showcase p{ color:var(--muted); margin:0 auto; max-width:500px; }
+
+  .wide{ width:min(900px, calc(100vw - 48px)); position:relative; left:50%; transform:translateX(-50%); }
+  @media (min-width:1181px){ .wide{ width:min(900px, calc(100vw - 520px)); } }
+
+  /* ---- the track: a line down the middle that fills with light as you scroll ---- */
+  .pj{ position:relative; padding:10px 0 20px; }
+  .pj-line{ position:absolute; left:50%; top:0; bottom:0; width:2px; transform:translateX(-50%);
+            background:var(--line); border-radius:2px; }
+  .pj-fill{ position:absolute; left:0; top:0; width:100%; height:0; border-radius:2px;
+            background:linear-gradient(180deg, var(--grab-deep), var(--grab) 45%, var(--grab-glow) 50%, var(--grab) 55%, var(--grab-deep));
+            background-size:100% 240px; animation:shine 2.4s linear infinite; }
+  @keyframes shine{ from{ background-position:0 -240px } to{ background-position:0 240px } }
+  /* the glowing head that leads the line */
+  .pj-head{ position:absolute; left:50%; bottom:0; width:12px; height:12px; border-radius:50%;
+            background:var(--grab-glow); transform:translate(-50%,50%);
+            box-shadow:0 0 0 4px var(--grab-soft), 0 0 18px 6px var(--grab); animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 50%{ box-shadow:0 0 0 7px var(--grab-soft), 0 0 26px 10px var(--grab); } }
+
+  /* ---- the little car that drives down the line as you scroll ---- */
+  .pj-head{ display:none; }                 /* the car leads the line now */
+  #car{ position:absolute; left:50%; top:0; z-index:4; width:0; height:0; pointer-events:none; }
+  #car .body{ position:absolute; left:0; top:0; width:30px; height:50px; transform:translate(-50%,-62%);
+              filter:drop-shadow(0 4px 6px var(--shadow)); }
+  #car svg{ display:block; width:100%; height:100%; overflow:visible; }
+  /* headlight beam lighting the road ahead */
+  #car .beam{ position:absolute; left:0; top:12px; width:46px; height:54px; transform:translateX(-50%);
+              background:radial-gradient(ellipse 50% 100% at 50% 0, var(--car-light), transparent 70%);
+              opacity:.55; filter:blur(2px); transition:opacity .3s; }
+  /* while you scroll it rumbles a little; when you stop, it idles */
+  #car.moving .body{ animation:rumble .18s linear infinite; }
+  #car:not(.moving) .beam{ opacity:.25; }
+  @keyframes rumble{ 0%,100%{ transform:translate(-50%,-62%) } 50%{ transform:translate(calc(-50% + .6px),calc(-62% + .4px)) } }
+  @media (max-width:700px){ #car{ left:23px; } }
+
+  .pj-node{ position:relative; display:flex; padding:26px 0; }
+  .pj-node.left { justify-content:flex-start; }
+  .pj-node.right{ justify-content:flex-end; }
+  .pj-dot{ position:absolute; left:50%; top:30px; z-index:2; width:48px; height:48px; border-radius:50%;
+           background:var(--bg); border:2px solid var(--line); color:var(--soft); font-size:16px;
+           display:flex; align-items:center; justify-content:center; transform:translateX(-50%) scale(.8);
+           transition:transform .55s cubic-bezier(.34,1.56,.64,1), border-color .45s, color .45s, box-shadow .45s; }
+  .pj-node.lit .pj-dot{ transform:translateX(-50%) scale(1); border-color:var(--grab); color:var(--grab-deep);
+                        box-shadow:0 0 0 7px var(--grab-soft), 0 0 22px var(--grab); }
+  .pj-card{ width:calc(50% - 60px); opacity:0; transition:opacity .6s ease .1s, transform .6s ease .1s; }
+  .pj-node.left  .pj-card{ text-align:right; transform:translateX(-22px); }
+  .pj-node.right .pj-card{ text-align:left;  transform:translateX(22px); }
+  .pj-node.lit .pj-card{ opacity:1; transform:translateX(0); }
+  .pj-no{ display:block; font-size:11px; font-weight:700; letter-spacing:.2em; color:var(--grab-deep); margin:12px 0 4px; }
+  .pj-card h4{ margin:0 0 8px; font-size:20px; font-weight:600; letter-spacing:-.015em; line-height:1.3; }
+  .pj-card p{ margin:0; font-size:14.5px; line-height:1.7; color:var(--muted); }
+
+  /* tiny YouTube players: a picture until you press play */
+  .yt{ position:relative; display:block; width:100%; max-width:340px; aspect-ratio:16/9; margin-top:16px; padding:0;
+       border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--tint); opacity:1;
+       transition:transform .3s ease, box-shadow .3s ease; }
+  .pj-node.left .yt{ margin-left:auto; }
+  .yt:hover{ transform:translateY(-3px); box-shadow:0 10px 24px var(--shadow); opacity:1; }
+  .yt img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .yt-play{ position:absolute; left:50%; top:50%; width:48px; height:48px; border-radius:50%;
+            transform:translate(-50%,-50%); background:var(--shade); color:var(--on-shade);
+            display:flex; align-items:center; justify-content:center; font-size:15px; padding-left:3px;
+            transition:background .25s, color .25s; }
+  .yt:hover .yt-play{ background:var(--grab); color:var(--bg); }
+  .yt-frame{ position:relative; width:100%; max-width:340px; aspect-ratio:16/9; margin-top:16px;
+             border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+  .pj-node.left .yt-frame{ margin-left:auto; }
+  .yt-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+  @media (max-width:700px){
+    .pj-line{ left:23px; transform:none; }
+    .pj-dot{ left:23px; transform:translateX(-50%) scale(.8); width:42px; height:42px; font-size:14px; }
+    .pj-node{ justify-content:flex-end !important; padding:20px 0; }
+    .pj-card{ width:calc(100% - 66px); text-align:left !important; transform:translateX(18px) !important; }
+    .pj-node.lit .pj-card{ transform:translateX(0) !important; }
+    .pj-node .yt, .pj-node .yt-frame{ margin-left:0 !important; }
+  }
+</style>
+  <div class="showcase">
+    <p class="eyebrow">THE PORTFOLIO</p>
+    <h2>Niche <em>Services</em></h2>
+    <p>The five niche mobility services I managed end to end in Cambodia.</p>
+  </div>
+  <div class="wide">
+    <div class="pj" id="pj">
+      <div class="pj-line"><span class="pj-fill" id="pj-fill"><span class="pj-head"></span></span></div>
+      <div id="car" aria-hidden="true">
+        <span class="beam"></span>
+        <span class="body"><svg viewBox="0 0 30 50">
+          <!-- tyres -->
+          <rect x="0.5" y="8" width="5" height="10" rx="2" fill="var(--car-tyre)"/>
+          <rect x="24.5" y="8" width="5" height="10" rx="2" fill="var(--car-tyre)"/>
+          <rect x="0.5" y="32" width="5" height="10" rx="2" fill="var(--car-tyre)"/>
+          <rect x="24.5" y="32" width="5" height="10" rx="2" fill="var(--car-tyre)"/>
+          <!-- body: the car faces down the page -->
+          <rect x="3" y="2.5" width="24" height="45" rx="10" fill="var(--grab)" stroke="var(--grab-deep)" stroke-width="1.2"/>
+          <!-- tail lights (top) and headlights (bottom) -->
+          <rect x="6" y="3.6" width="5" height="2" rx="1" fill="var(--car-tail)"/>
+          <rect x="19" y="3.6" width="5" height="2" rx="1" fill="var(--car-tail)"/>
+          <ellipse cx="8.6" cy="45.2" rx="2.6" ry="1.4" fill="var(--car-light)"/>
+          <ellipse cx="21.4" cy="45.2" rx="2.6" ry="1.4" fill="var(--car-light)"/>
+          <!-- rear window, roof, windscreen -->
+          <rect x="7" y="8.5" width="16" height="5.5" rx="2.6" fill="var(--car-glass)"/>
+          <rect x="6.5" y="15.5" width="17" height="14" rx="4.5" fill="var(--grab-deep)"/>
+          <rect x="11" y="20.5" width="8" height="4" rx="2" fill="var(--grab)"/>
+          <path d="M7 31.5h16a1.5 1.5 0 0 1 1.4 2l-1.6 5.2a2 2 0 0 1-1.9 1.4H9.1a2 2 0 0 1-1.9-1.4l-1.6-5.2a1.5 1.5 0 0 1 1.4-2z" fill="var(--car-glass)"/>
+          <!-- side mirrors -->
+          <rect x="1.6" y="29" width="2.6" height="3.2" rx="1.2" fill="var(--grab-deep)"/>
+          <rect x="25.8" y="29" width="2.6" height="3.2" rx="1.2" fill="var(--grab-deep)"/>
+        </svg></span>
+      </div>
+        <article class="pj-node left">
+          <span class="pj-dot"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+          <div class="pj-card">
+            <span class="pj-no">01</span>
+            <h4>Advance Booking</h4>
+            <p>A high-value ride product designed to ensure passengers receive their preferred ride type exactly at their requested pickup time.</p>
+            <button class="yt" data-id="8ko420PHbY4" aria-label="Play the Advance Booking video">
+              <img src="https://i.ytimg.com/vi/8ko420PHbY4/hqdefault.jpg" alt="" loading="lazy">
+              <span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="pj-node right">
+          <span class="pj-dot"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
+          <div class="pj-card">
+            <span class="pj-no">02</span>
+            <h4>Rent by Hour</h4>
+            <p>A high-value ride product allows the passenger to visit multiple destinations within their preferred rental period.</p>
+          </div>
+        </article>
+
+        <article class="pj-node left">
+          <span class="pj-dot"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>
+          <div class="pj-card">
+            <span class="pj-no">03</span>
+            <h4>Group Rides</h4>
+            <p>An affordable ride-sharing option that allows passengers traveling in a similar direction to share a ride, even when they have different pickup or drop-off locations.</p>
+            <button class="yt" data-id="pW94P-xO-II" aria-label="Play the Group Rides video">
+              <img src="https://i.ytimg.com/vi/pW94P-xO-II/hqdefault.jpg" alt="" loading="lazy">
+              <span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="pj-node right">
+          <span class="pj-dot"><i class="fa-solid fa-people-roof" aria-hidden="true"></i></span>
+          <div class="pj-card">
+            <span class="pj-no">04</span>
+            <h4>Grab for Family</h4>
+            <p>A convenient ride feature that allows passengers to book or/and pay for rides on behalf of their family members while tracking their journey in real time.</p>
+            <button class="yt" data-id="yuQqL_5jzT0" aria-label="Play the Grab for Family video">
+              <img src="https://i.ytimg.com/vi/yuQqL_5jzT0/hqdefault.jpg" alt="" loading="lazy">
+              <span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="pj-node left">
+          <span class="pj-dot"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+          <div class="pj-card">
+            <span class="pj-no">05</span>
+            <h4>Pet-friendly</h4>
+            <p>A niche product which allows the passenger to onboard their lovely pets on their ride.</p>
+          </div>
+        </article>
+
+        <article class="pj-node right">
+          <span class="pj-dot"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+          <div class="pj-card">
+            <span class="pj-no">06</span>
+            <h4>Other Projects</h4>
+            <p>Managed additional projects which cannot be disclosed which aims to support company-wide strategic objectives</p>
+          </div>
+        </article>
+    </div>
+  </div>
+
+<style>
+  .disclaimer{ margin:72px 0 0; padding-top:22px; border-top:1px solid var(--line);
+               font-size:12.5px; line-height:1.7; color:var(--muted); }
+  .disclaimer b{ display:block; margin-bottom:6px; font-size:11px; font-weight:700; letter-spacing:.2em;
+                 text-transform:uppercase; color:var(--soft); }
+  .disclaimer p{ margin:0 0 10px; }
+  .disclaimer a{ color:var(--muted); }
+</style>
+  <aside class="disclaimer">
+    <b>Note on content</b>
+    <p>This page describes my previous role as Strategy Specialist at Grab (Cambodia) Co., Ltd., where my scope covered the Cambodia market only. It reflects my own experience and views, and is not affiliated with or endorsed by Grab. Grab, its product names, logos and videos are the property of Grab Holdings Limited and its affiliates. The videos were produced by Grab&rsquo;s regional teams; they are publicly available on Grab&rsquo;s official YouTube channel and are embedded here solely to illustrate the products I worked on. To respect confidentiality, results are shown only as approximate relative growth for the portfolio as a whole. No absolute figures, financial data, internal tools or future plans are shared, and some projects are described in general terms only.</p>
+  </aside>
+
+  <a class="back" href="index.html#experiences"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to experiences</a>
+</section>
+
+<style>
+  /* phones + tablets: the top bar already gives breathing room, so start the page higher */
+  @media (max-width:1180px){ .pg{ padding-top:64px; } main > section:first-child{ padding-top:64px; } }
+</style>
+</main>
+
+<style>
+  footer{ max-width:640px; margin:0 auto; padding:36px 24px 80px;
+          color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.2em;
+          text-transform:uppercase; border-top:1px solid var(--line); }
+</style>
+<footer>© 2026 RITA LY</footer>
+
+<script>
+/* ---- The grey dot that replaces your mouse pointer ---- */
+(function(){
+  var dot = document.getElementById("cursor-dot");
+  var tx=0, ty=0, dx=0, dy=0, on=false;
+  document.addEventListener("mousemove", function(e){
+    tx = e.clientX; ty = e.clientY;
+    if (!on){ on = true; dx = tx; dy = ty; dot.style.opacity = 1; }
+  });
+  document.addEventListener("mouseleave", function(){ dot.style.opacity = 0; on = false; });
+  (function loop(){
+    dx += (tx - dx) * 0.2;
+    dy += (ty - dy) * 0.2;
+    dot.style.transform = "translate(" + dx + "px," + dy + "px) translate(-50%,-50%)";
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll("a, button").forEach(function(el){
+    el.addEventListener("mouseenter", function(){ dot.classList.add("big"); });
+    el.addEventListener("mouseleave", function(){ dot.classList.remove("big"); });
+  });
+})();
+</script>
+
+
+
+<script>
+/* ---- light / dark, light by default, remembered per browser ---- */
+(function(){
+  var root = document.documentElement, btn = document.getElementById("theme-btn");
+  if (!btn) return;
+  function set(t){
+    if (t === "dark") root.setAttribute("data-theme","dark");
+    else root.removeAttribute("data-theme");
+    btn.querySelector("i").className = (t === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon");
+    btn.querySelector(".tip").textContent = (t === "dark" ? "Light mode" : "Dark mode");
+    try { localStorage.setItem("theme", t); } catch(e){}
+  }
+  var saved = "light";
+  try { saved = localStorage.getItem("theme") || "light"; } catch(e){}
+  set(saved);
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    set(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+})();
+</script>
+<script>
+/* ---- leaving a page: the content dissolves calmly, then the next page drifts in (see pageIn) ---- */
+(function(){
+  var root = document.documentElement;
+  /* coming back with the browser's back button must never show a faded page */
+  window.addEventListener("pageshow", function(){ root.classList.remove("leaving"); });
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("click", function(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#" || /^(https?:|mailto:|tel:)/i.test(h)) return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname === location.pathname && url.hash) return;   /* same page: just scroll */
+    e.preventDefault();
+    root.classList.add("leaving");
+    setTimeout(function(){ location.href = a.href; }, 420);
+  });
+})();
+</script>
+<script>
+/* If the embed is blocked (as it is inside a preview window) show a clean
+   poster instead of a browser error. On the live site it never appears. */
+(function(){
+  var fr = document.getElementById("tvc"), fb = document.getElementById("tvc-fallback");
+  if (!fr || !fb) return;
+  var ok = false;
+  fr.addEventListener("load", function(){ ok = true; fb.hidden = true; });
+  setTimeout(function(){ if (!ok) fb.hidden = false; }, 2500);
+})();
+</script>
+<script>
+/* ---- phone / tablet menu: open, close, and close again after choosing a page ---- */
+(function(){
+  var btn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
+  if (!btn || !menu) return;
+  function set(open){
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  btn.addEventListener("click", function(){ set(!document.body.classList.contains("menu-open")); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ set(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") set(false); });
+})();
+</script>
+<script>
+/* ---- the project line fills with light as you scroll; each stop lights up as the line reaches it ---- */
+(function(){
+  var track = document.getElementById("pj"), fill = document.getElementById("pj-fill");
+  if (!track) return;
+  var nodes = [].slice.call(track.querySelectorAll(".pj-node"));
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var car = document.getElementById("car");
+  if (calm){ fill.style.height = "100%"; nodes.forEach(function(n){ n.classList.add("lit"); }); if (car) car.style.display = "none"; return; }
+  var ticking = false, idle = null;
+  function update(){
+    ticking = false;
+    var r = track.getBoundingClientRect(), vh = window.innerHeight || 800;
+    /* the head of the line sits 70% of the way down the screen */
+    var reach = Math.max(0, Math.min(r.height, vh * 0.7 - r.top));
+    fill.style.height = reach + "px";
+    if (car){
+      car.style.top = reach + "px";
+      car.classList.add("moving");
+      clearTimeout(idle);
+      idle = setTimeout(function(){ car.classList.remove("moving"); }, 160);
+    }
+    nodes.forEach(function(n){
+      var dot = n.querySelector(".pj-dot");
+      n.classList.toggle("lit", reach >= dot.offsetTop + n.offsetTop + 10);
+    });
+  }
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+
+/* ---- tiny YouTube players: swap the picture for the real player, right here on the page ---- */
+(function(){
+  document.querySelectorAll(".yt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.dataset.id;
+      var box = document.createElement("div");
+      box.className = "yt-frame";
+      box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1" title="' +
+                      b.getAttribute("aria-label").replace("Play the ", "") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      b.replaceWith(box);
+    });
+  });
+})();
+</script>
+</body>
+</html>

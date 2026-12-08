@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITA LY</title>
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}
+/* the greeting plays once per visit: skip it when coming back from another page of the site */
+try{if(location.hash||sessionStorage.getItem("greeted")==="1")document.documentElement.classList.add("no-greet")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+  :root{ --ink:#1a1a18; --muted:#6f7a74; --soft:#aab2ac; --line:#e9eeeb;
+         --tint:#f6faf8; --bg:#ffffff; --accent:#c6a052;
+         --bar:rgba(255,255,255,.93);
+         --gold:#c6a052; --gold-deep:#9d7b33; --gold-soft:#efe4cd; --gold-glow:#f3dca0; --shadow:rgba(0,0,0,.12);
+         --seal:#ffffff; --shade:rgba(14,16,15,.72); --scrim:rgba(14,16,15,.92); --on-shade:#ffffff;
+         --cursor-big:rgba(198,160,82,.26);
+         --li-blue:#0a66c2; --on-brand:#ffffff; --gm-bg:#ffffff;
+         --gm-blue:#4285f4; --gm-green:#34a853; --gm-yellow:#fbbc04; --gm-red:#ea4335; --gm-red-deep:#c5221f;
+         --grab:#00b14f; --grab-deep:#00873c; --grab-glow:#9ff0c2; --grab-soft:#d9f4e5;
+         --car-glass:#d8f1ff; --car-tyre:#24282a; --car-light:#fff3b8; --car-tail:#ff5d5d; color-scheme:light; }
+  :root[data-theme="dark"]{ --ink:#f5f4ef; --muted:#97a19b; --soft:#6b746f; --line:#2b312e;
+         --tint:#1b211e; --bg:#131615; --accent:#d9b878;
+         --bar:rgba(19,22,21,.93);
+         --gold:#d9b878; --gold-deep:#e3c68d; --gold-soft:#39311f; --gold-glow:#ffe7ad; --shadow:rgba(0,0,0,.5);
+         --seal:#f4f1ea; --shade:rgba(8,9,9,.78); --scrim:rgba(8,9,9,.95); --on-shade:#ffffff;
+         --cursor-big:rgba(217,184,120,.3);
+         --li-blue:#0a66c2; --on-brand:#ffffff; --gm-bg:#ffffff;
+         --gm-blue:#4285f4; --gm-green:#34a853; --gm-yellow:#fbbc04; --gm-red:#ea4335; --gm-red-deep:#c5221f;
+         --grab:#1fcf6f; --grab-deep:#17b05e; --grab-glow:#a6f7c8; --grab-soft:#15392a;
+         --car-glass:#9fd3ee; --car-tyre:#050606; --car-light:#fff3b8; --car-tail:#ff6b6b; color-scheme:dark; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        transition:background .35s ease, color .35s ease;
+        font-family:Inter,-apple-system,system-ui,sans-serif; font-size:16.5px; line-height:1.85;
+        -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+  @media (hover:hover) and (pointer:fine){ html,body,a,button{ cursor:none; } }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+  /* ===== shared design system: the same type scale and spacing rhythm on every page =====
+     (prefixed with "html body" so it wins over older per-page rules without !important) */
+  ::selection{ background:var(--gold-soft); color:var(--ink); }
+  html body .eyebrow{ font-size:11.5px; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); }
+  html body .pg h1{ font-size:clamp(38px,5.8vw,56px); font-weight:600; letter-spacing:-.034em; line-height:1.06; margin:0 0 14px; }
+  /* titles are one voice: the whole title in the same font, weight and colour (no gold italic word) */
+  html body h1 em, html body h2 em, html body .pg h1 em, html body .showcase h2 em{
+      font-family:inherit; font-style:normal; font-weight:inherit; color:inherit; font-size:inherit; letter-spacing:inherit; }
+  html body .pg .org{ font-size:18px; font-weight:500; color:var(--ink); margin:0; }
+  html body .pg .when{ margin:8px 0 0; font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-deep); }
+  html body .pg .rule{ margin:44px 0 40px; }
+  /* section openers: hairline, small gold label, then a title with one italic serif word */
+  html body .showcase{ margin:112px 0 48px; padding-top:56px; border-top:1px solid var(--line); text-align:center; }
+  html body .showcase .eyebrow{ color:var(--gold-deep); margin:0 0 14px; font-size:11.5px; }
+  html body .showcase h2{ font-size:clamp(30px,4.4vw,44px); font-weight:600; letter-spacing:-.03em; line-height:1.12;
+                          margin:0 0 16px; color:var(--ink); text-transform:none; }
+  /* a section named by one large gold title (no second heading under it) */
+  html body .showcase h2.gold-title{ font-size:clamp(28px,3.8vw,40px); font-weight:700; letter-spacing:.16em;
+                                     text-transform:uppercase; color:var(--gold); line-height:1.2; margin:0 0 16px; }
+  html body .showcase > p:not(.eyebrow){ color:var(--muted); max-width:520px; margin:0 auto; }
+  html body .showcase .jump{ margin-top:22px; }
+  /* sub-headings inside a section */
+  html body .pg h2.block{ font-size:23px; font-weight:600; letter-spacing:-.015em; text-transform:none; line-height:1.3;
+                          color:var(--ink); margin:72px 0 8px; }
+  html body .pg h2.block i{ color:var(--gold); font-size:.8em; margin-right:12px; }
+  html body .pg .cap{ color:var(--muted); }
+  /* the little links that close each page */
+  html body .back, html body .next{ margin-top:88px; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+                                    color:var(--muted); text-decoration:none; transition:color .25s, gap .3s; }
+  html body .back:hover, html body .next:hover{ color:var(--gold-deep); }
+  html body .next:hover{ gap:12px; }
+  html body footer{ margin-top:40px; }
+</style>
+</head>
+<body>
+
+<style>
+  .no-greet #greeting{ display:none; }
+  #greeting{ position:fixed; inset:0; z-index:100;
+             display:flex; align-items:center; justify-content:center; }
+  /* no curtain is drawn: the halves are the page's own background.
+     Sequence — the words fade, the gold seam draws, then the halves part. */
+  .cur{ position:absolute; top:0; bottom:0; width:50.4%; background:var(--bg);
+        will-change:transform; backface-visibility:hidden;
+        transition:transform .95s cubic-bezier(.72,0,.26,1) .3s; }
+  .cur-l{ left:0; }
+  .cur-r{ right:0; }
+  #greeting.open{ pointer-events:none; }
+  #greeting.open .cur-l{ transform:translateX(-100%); }
+  #greeting.open .cur-r{ transform:translateX(100%); }
+  .seam{ position:absolute; left:50%; top:0; bottom:0; width:1px; opacity:0;
+         will-change:transform,opacity; transform:translateX(-50%) scaleY(0);
+         transform-origin:50% 50%;
+         background:linear-gradient(180deg,transparent,var(--gold) 46%,var(--gold) 54%,transparent); }
+  #greeting.open .seam{ animation:seam 1.25s cubic-bezier(.72,0,.26,1) forwards; }
+  @keyframes seam{ 0%{ transform:translateX(-50%) scaleY(0); opacity:0 }
+                   20%{ transform:translateX(-50%) scaleY(1); opacity:1 }
+                   52%{ opacity:1 }
+                   100%{ transform:translateX(-50%) scaleY(1); opacity:0 } }
+  #greet-word{ position:relative; z-index:2; font-size:clamp(54px,10vw,104px); font-weight:400; letter-spacing:0;
+               line-height:1.1; text-align:center; padding:0 24px; transition:opacity .05s linear;
+               display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.26em;
+               font-family:Caveat,"Noto Sans Khmer","Khmer Sangam MN","Hiragino Sans",
+                           "Noto Sans Thai","Noto Sans Lao","Noto Sans Myanmar",cursive; }
+  #greet-word.finale{ font-size:clamp(50px,10.4vw,110px); font-weight:600;
+                      letter-spacing:.04em; text-transform:uppercase; }
+  #greet-word .smile{ width:.78em; height:.78em; flex:none; }
+  #greet-skip{ position:fixed; z-index:2; bottom:40px; left:50%; transform:translateX(-50%);
+               font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+</style>
+<div id="greeting" role="presentation">
+  <span class="cur cur-l"></span><span class="cur cur-r"></span><span class="seam"></span>
+  <span id="greet-word">សួស្ដី</span>
+  <span id="greet-skip">click to skip</span>
+</div>
+
+<style>
+  #cursor-dot{ position:fixed; top:0; left:0; width:12px; height:12px; border-radius:50%;
+               background:var(--soft); pointer-events:none; z-index:120; opacity:0;
+               transform:translate(-50%,-50%); transition:opacity .4s ease, width .22s, height .22s, background .22s; }
+  #cursor-dot.big{ width:34px; height:34px; background:var(--cursor-big); }
+  @media (hover:none){ #cursor-dot{ display:none; } }
+</style>
+<div id="cursor-dot"></div>
+
+<style>
+  /* page-to-page: the content softly dissolves away, then drifts gently back into focus */
+  @keyframes pageIn{ from{ opacity:0; transform:translateY(12px); filter:blur(6px) }
+                     to  { opacity:1; transform:none; filter:none } }
+  main, footer{ animation:pageIn .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  html.leaving main, html.leaving footer{ opacity:0; transform:translateY(-8px); filter:blur(6px);
+         transition:opacity .42s ease, transform .42s ease, filter .42s ease; }
+  @media (prefers-reduced-motion:reduce){ main, footer{ animation:none; } }
+</style>
+
+<style>
+  /* the RLy monogram: upright R and L, and a gilded italic y whose tail sweeps beneath */
+  #logo{ position:fixed; top:34px; left:48px; z-index:60; text-decoration:none;
+         display:flex; flex-direction:column; align-items:flex-start; }
+  #logo .mark{ display:flex; align-items:baseline; line-height:.9; font-family:"Cormorant Garamond",Georgia,serif; }
+  #logo .mark i{ font-style:normal; font-weight:300; font-size:42px; color:var(--gold); }
+  #logo .mark i + i{ margin-left:-.17em; }
+  #logo .mark .y{ font-style:italic; font-weight:400; font-size:50px; line-height:.9;
+                  padding:.06em .16em .62em .02em; margin:0 -.1em -.62em -.07em;
+                  background:linear-gradient(115deg, var(--gold-deep) 0%, var(--gold) 34%, var(--gold-glow) 50%, var(--gold) 66%, var(--gold-deep) 100%);
+                  background-size:260% 100%; background-position:100% 0;
+                  -webkit-background-clip:text; background-clip:text; color:transparent;
+                  transition:background-position 1.4s cubic-bezier(.2,.7,.2,1); }
+  #logo:hover .mark .y{ background-position:0 0; }
+  #logo .name{ margin-top:12px; font-size:9px; font-weight:600; letter-spacing:.42em;
+               color:var(--gold-deep); transition:color .25s; }
+  #logo .name b{ font-weight:600; color:var(--gold-deep); }
+  #logo:hover .name{ color:var(--gold); }
+  @media (max-width:1180px){
+    #logo{ top:9px; left:20px; }
+    #logo .mark i{ font-size:30px; }
+    #logo .mark .y{ font-size:35px; }
+    #logo .name{ display:none; }
+  }
+</style>
+<a href="#about" id="logo" aria-label="Rita Ly, home">
+  <span class="mark"><i>R</i><i>L</i><span class="y">y</span></span>
+  <span class="name">RITA <b>LY</b></span>
+</a>
+
+<style>
+  /* ---- MENU (desktop): numbered, with a thin rail holding the three work pages ---- */
+  #menu{ position:fixed; right:48px; top:50%; transform:translateY(-50%); z-index:50;
+         display:flex; flex-direction:column; align-items:flex-start; }
+  #menu .m{ display:flex; align-items:center; gap:10px; padding:8px 0; text-decoration:none;
+            font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+            color:var(--muted); transition:color .3s ease; }
+  #menu .m .no{ font-size:10px; font-weight:600; letter-spacing:.08em; color:var(--soft); transition:color .3s ease; }
+  /* the gold dash springs out in front of the active item */
+  #menu .m::before{ content:""; width:0; height:1.5px; border-radius:2px; background:var(--gold); margin-right:-10px;
+                    transition:width .5s cubic-bezier(.34,1.5,.64,1), margin-right .5s cubic-bezier(.34,1.5,.64,1); }
+  #menu .m:hover, #menu .m.active{ color:var(--ink); }
+  #menu .m:hover .no, #menu .m.active .no{ color:var(--gold); }
+  #menu .m.active::before{ width:22px; margin-right:0; }
+  #menu .subs{ display:flex; flex-direction:column; margin:2px 0 8px 5px; border-left:1px solid var(--line); }
+  #menu .s{ position:relative; padding:5px 0 5px 16px; font-size:13px; color:var(--soft);
+            text-decoration:none; transition:color .3s ease, transform .3s ease; }
+  #menu .s::before{ content:""; position:absolute; left:-1px; top:50%; width:2px; height:0;
+                    background:var(--gold); transform:translateY(-50%);
+                    transition:height .4s cubic-bezier(.34,1.5,.64,1); }
+  #menu .s:hover{ color:var(--ink); transform:translateX(3px); }
+  #menu .s.active{ color:var(--ink); }
+  #menu .s:hover::before, #menu .s.active::before{ height:62%; }
+  #menu .menu-social{ display:none; }
+
+  /* ---- theme switch (top right) and the round icon style it shares with the socials ---- */
+  #theme-btn{ position:fixed; top:40px; right:48px; z-index:70; }
+  .soc{ position:relative; width:38px; height:38px; border-radius:50%;
+        border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+        color:var(--muted); font-size:15px; text-decoration:none; background:var(--bg);
+        transition:color .25s, background .25s, border-color .25s; }
+  .soc:hover{ color:var(--bg); background:var(--ink); border-color:var(--ink); }
+  .soc .tip{ position:absolute; top:50%; transform:translateY(-50%); white-space:nowrap;
+             font-size:12px; font-weight:500; letter-spacing:.01em; color:var(--muted);
+             background:var(--bg); border:1px solid var(--line); border-radius:6px;
+             padding:5px 10px; opacity:0; pointer-events:none; transition:opacity .22s; }
+  .soc:hover .tip{ opacity:1; }
+  #theme-btn .tip{ right:48px; }
+  /* LinkedIn + Gmail: quiet and monochrome until hovered, then each takes on its own brand colours */
+  .soc{ transition:color .3s, background .3s, border-color .3s, transform .3s cubic-bezier(.34,1.4,.64,1), box-shadow .3s; }
+  .soc .gmail{ width:16px; height:12px; display:block; }
+  .soc .gmail path{ fill:currentColor; transition:fill .3s; }
+  .soc.li:hover, .soc.gm:hover{ transform:translateY(-2px); box-shadow:0 8px 18px var(--shadow); }
+  .soc.li:hover{ background:var(--li-blue); border-color:var(--li-blue); color:var(--on-brand); }
+  .soc.gm:hover{ background:var(--gm-bg); border-color:var(--gm-bg); }
+  .soc.gm:hover .g1{ fill:var(--gm-blue); }  .soc.gm:hover .g2{ fill:var(--gm-green); }
+  .soc.gm:hover .g3{ fill:var(--gm-yellow); } .soc.gm:hover .g4{ fill:var(--gm-red); }
+  .soc.gm:hover .g5{ fill:var(--gm-red-deep); }
+
+  /* ---- LinkedIn + email: bottom left, standing on a thin line ---- */
+  #social{ position:fixed; left:48px; bottom:0; z-index:70;
+           display:flex; flex-direction:column; align-items:center; gap:14px; }
+  #social::after{ content:""; width:1px; height:64px; margin-top:4px;
+                  background:linear-gradient(180deg,var(--line),transparent); }
+
+  /* ---- MENU (tablet + phone): a bar on top, the menu opens full screen ---- */
+  #topbar, #menu-btn{ display:none; }
+  @media (max-width:1180px){
+    body{ padding-top:58px; }
+    #topbar{ display:block; position:fixed; top:0; left:0; right:0; height:58px; z-index:55;
+             background:var(--bar); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    #theme-btn{ top:12px; right:64px; width:34px; height:34px; font-size:13px; }
+    #theme-btn .tip{ display:none; }
+    #menu-btn{ display:flex; position:fixed; top:12px; right:16px; z-index:70; width:34px; height:34px;
+               padding:0; margin:0; border:1px solid var(--line); border-radius:50%; background:var(--bg);
+               flex-direction:column; align-items:center; justify-content:center; gap:5px; opacity:1; }
+    #menu-btn:hover{ opacity:1; border-color:var(--ink); }
+    #menu-btn span{ display:block; width:14px; height:1.5px; border-radius:2px; background:var(--ink);
+                    transition:transform .3s ease; }
+    body.menu-open #menu-btn span:first-child{ transform:translateY(3.25px) rotate(45deg); }
+    body.menu-open #menu-btn span:last-child { transform:translateY(-3.25px) rotate(-45deg); }
+    #menu{ inset:58px 0 0 0; transform:none; right:0; background:var(--bg); z-index:54;
+           justify-content:center; align-items:flex-start; padding:0 clamp(28px,10vw,80px);
+           opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s; }
+    body.menu-open #menu{ opacity:1; visibility:visible; }
+    body.menu-open{ overflow:hidden; }
+    #menu .m{ font-size:clamp(22px,6vw,30px); letter-spacing:.06em; padding:10px 0; gap:14px; }
+    #menu .m .no{ font-size:12px; }
+    #menu .s{ font-size:16px; padding:7px 0 7px 18px; }
+    #menu .menu-social{ display:flex; gap:12px; margin-top:36px; }
+    #social{ display:none; }
+  }
+</style>
+<div id="topbar" aria-hidden="true"></div>
+<a class="soc" id="theme-btn" href="#" role="button" aria-label="Switch colour theme">
+  <i class="fa-solid fa-moon" aria-hidden="true"></i><span class="tip">Dark mode</span>
+</a>
+<button id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+<div id="social">
+  <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+</div>
+
+<nav id="menu" aria-label="Main">
+  <a class="m" href="#about"><span class="no">01</span>About Rita</a>
+  <a class="m active" href="#experiences"><span class="no">02</span>Experiences</a>
+  <div class="subs">
+    <a class="s" href="#journey">Career Timeline</a>
+    <a class="s" href="marketing-intern-cp-all.html">Marketing Intern</a>
+    <a class="s" href="cfa-research-challenge.html">CFA Research Challenge</a>
+    <a class="s" href="grab-cambodia.html">Strategy at Grab</a>
+  </div>
+  <a class="m" href="certifications.html"><span class="no">03</span>Certifications</a>
+  <a class="m" href="volunteering.html"><span class="no">04</span>Volunteering</a>
+  <div class="menu-social">
+    <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+  </div>
+</nav>
+
+<style>
+  main{ max-width:640px; margin:0 auto; padding:0 24px; }
+  section{ padding:150px 0 90px; }
+  .eyebrow{ font-size:clamp(13px,1.5vw,15px); font-weight:700; letter-spacing:.26em;
+            color:var(--muted); margin:0; }
+  h1{ font-size:clamp(46px,9vw,76px); font-weight:600; letter-spacing:-.035em;
+      line-height:1.02; margin:10px 0 12px; }
+  .role{ margin:40px 0 4px; font-size:18px; font-weight:500; }
+  .role span{ color:var(--soft); margin:0 10px; }
+  .place{ margin:0; color:var(--muted); font-size:16px; }
+  .rule{ height:1px; background:var(--line); margin:52px 0 44px; }
+  #about{ padding-bottom:24px; }
+  #experiences{ padding-top:0; }
+  .sec-title{ color:var(--gold); font-size:clamp(38px,7.5vw,68px); font-weight:600; letter-spacing:-.035em;
+              line-height:1; margin:0 0 40px; }
+  /* Long story, styled to read light: smaller, airier, broken into labelled beats. */
+  .story{ margin-top:46px; }
+  .story p{ margin:0 0 22px; }
+  .story strong{ font-weight:600; color:var(--ink); }
+  .beat{ display:block; font-size:11px; font-weight:700; letter-spacing:.2em;
+         text-transform:uppercase; color:var(--muted); margin:38px 0 12px; }
+  .story > p:first-of-type .beat, .story > .beat:first-child{ margin-top:0; }
+  .story .close{ border-top:1px solid var(--line); margin-top:40px; padding-top:34px; }
+  .story > p:last-child{ margin-bottom:0; }
+  /* The text flows around the photo, the way Samir's does. */
+  .about-body{ display:flow-root; }
+  .about-body p{ margin:0 0 22px; }
+  .portrait{ margin:0 0 24px; border-radius:12px; border:1px solid var(--line); overflow:hidden; }
+  .portrait img{ display:block; width:100%; height:auto; }
+  @media (max-width:767px){ .portrait{ max-width:260px; } }
+  @media (min-width:768px){
+    /* 220px is the portrait width. Change this one number to resize. */
+    .portrait{ float:left; width:220px; margin:6px 32px 16px 0; }
+  }
+</style>
+<main>
+
+<section id="about">
+  <p class="eyebrow">WELCOME TO</p>
+  <h1>RITA LY</h1>
+  <p class="eyebrow">PORTFOLIO</p>
+
+  <p class="role">Business Strategist <span>|</span> Growth &amp; Innovation Enthusiast</p>
+  <p class="place">Phnom Penh, Cambodia</p>
+
+  <div class="rule"></div>
+
+  <div class="about-body">
+    <figure class="portrait"><img src="media/about/rita.jpg" alt="Rita Ly" width="600" height="750"></figure>
+
+    <p>Rita is a business-minded individual passionate about exploring innovative business models, driving strategic initiatives, and identifying growth opportunities that create meaningful impact.</p>
+
+    <p>She is particularly motivated by initiatives that foster economic empowerment and create lasting value for communities.</p>
+
+  </div>
+
+<style>
+  /* ---- personal interests: a quiet ribbon that glides by; hover pauses it and reveals each icon ---- */
+  .interests{ display:flex; align-items:center; gap:18px; margin:30px 0 0; padding:14px 0;
+              border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .int-label{ flex:none; font-size:10.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+              color:var(--soft); line-height:1.5; }
+  .int-label b{ display:block; font-weight:700; color:var(--gold-deep); }
+  .int-track{ flex:1; overflow:hidden; position:relative;
+              -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+                      mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .int-belt{ display:flex; width:max-content; animation:glide 46s linear infinite; }
+  .interests:hover .int-belt{ animation-play-state:paused; }
+  @keyframes glide{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+  .int-list{ display:flex; align-items:center; margin:0; padding:0; list-style:none; }
+  .int-list li{ display:flex; align-items:center; white-space:nowrap; cursor:default;
+                font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:21px; line-height:1.3;
+                color:var(--muted); transition:color .3s; }
+  .int-list li::after{ content:"\2726"; font-style:normal; font-size:9px; color:var(--gold); margin:0 20px; opacity:.8; }
+  .int-list li i{ font-size:12px; color:var(--gold); width:0; margin-right:0; opacity:0; overflow:hidden;
+                  transition:width .3s ease, margin .3s ease, opacity .3s ease; }
+  .int-list li:hover{ color:var(--gold-deep); }
+  .int-list li:hover i{ width:16px; margin-right:7px; opacity:1; }
+  @media (max-width:560px){ .interests{ gap:12px; } .int-list li{ font-size:19px; } }
+  @media (prefers-reduced-motion:reduce){
+    .int-belt{ width:auto; }
+    .int-list{ flex-wrap:wrap; row-gap:4px; }
+    .int-list[aria-hidden]{ display:none; }
+    .int-track{ -webkit-mask-image:none; mask-image:none; }
+  }
+</style>
+  <div class="interests" aria-label="Personal interests">
+    <span class="int-label">Personal<b>Interests</b></span>
+    <div class="int-track">
+      <div class="int-belt">
+      <ul class="int-list"><li><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Community-focused Initiatives</li><li><i class="fa-solid fa-chess-knight" aria-hidden="true"></i>Strategy &amp; Innovations</li><li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Financial Investments</li><li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Communication Arts</li><li><i class="fa-solid fa-language" aria-hidden="true"></i>Languages</li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i>Education</li><li><i class="fa-solid fa-person-running" aria-hidden="true"></i>Sports</li></ul>
+      <ul class="int-list" aria-hidden="true"><li><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Community-focused Initiatives</li><li><i class="fa-solid fa-chess-knight" aria-hidden="true"></i>Strategy &amp; Innovations</li><li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Financial Investments</li><li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Communication Arts</li><li><i class="fa-solid fa-language" aria-hidden="true"></i>Languages</li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i>Education</li><li><i class="fa-solid fa-person-running" aria-hidden="true"></i>Sports</li></ul>
+      </div>
+    </div>
+  </div>
+
+<style>
+  /* ---- languages: sits under the interests ribbon; each shows its own script and a 5-step meter that fills on arrival ---- */
+  .langs{ display:flex; align-items:flex-start; gap:18px; margin:0; padding:18px 0 20px; border-bottom:1px solid var(--line); }
+  .langs .int-label{ padding-top:4px; }
+  .lang-list{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0; padding:0; list-style:none; }
+  .lang{ position:relative; display:flex; flex-direction:column; padding:4px 0 0 14px; border-left:1px solid var(--line);
+         transition:border-color .3s; cursor:default; }
+  .lang:hover{ border-left-color:var(--gold); }
+  .lg-native{ display:block; height:30px; line-height:30px; overflow:visible; font-size:22px; color:var(--soft); transition:color .35s, transform .35s;
+              font-family:"Cormorant Garamond","Khmer Sangam MN","Khmer MN","Thonburi",Georgia,serif; font-style:italic; }
+  .lg-native:lang(km), .lg-native:lang(th){ font-style:normal; font-size:19px; }
+  .lang:hover .lg-native{ color:var(--gold-deep); transform:translateX(2px); }
+  .lg-name{ margin-top:4px; font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.4; }
+  .lg-level{ font-size:12px; color:var(--muted); line-height:1.4; }
+  .meter{ display:flex; gap:4px; margin-top:9px; }
+  .meter i{ width:16px; height:3px; border-radius:2px; background:var(--line); position:relative; overflow:hidden; }
+  .meter i.on::after{ content:""; position:absolute; inset:0; background:var(--gold); transform:scaleX(0); transform-origin:left;
+                      transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+  .langs.in .meter i.on::after{ transform:scaleX(1); }
+  .meter i:nth-child(2)::after{ transition-delay:.12s; } .meter i:nth-child(3)::after{ transition-delay:.24s; }
+  .meter i:nth-child(4)::after{ transition-delay:.36s; } .meter i:nth-child(5)::after{ transition-delay:.48s; }
+  @media (max-width:560px){
+    .langs{ flex-direction:column; gap:12px; }
+    .lang-list{ grid-template-columns:1fr; gap:14px; width:100%; }
+  }
+  @media (prefers-reduced-motion:reduce){ .meter i.on::after{ transform:none; } }
+</style>
+  <div class="langs" aria-label="Languages">
+    <span class="int-label">Spoken<b>Languages</b></span>
+    <ul class="lang-list">
+      <li class="lang">
+        <span class="lg-native" lang="km">ខ្មែរ</span>
+        <span class="lg-name">Central Khmer</span>
+        <span class="lg-level">Native or bilingual</span>
+        <span class="meter" role="img" aria-label="Central Khmer: Native or bilingual proficiency, 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      </li>
+      <li class="lang">
+        <span class="lg-native" lang="en">English</span>
+        <span class="lg-name">English</span>
+        <span class="lg-level">Full professional</span>
+        <span class="meter" role="img" aria-label="English: Full professional proficiency, 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+      </li>
+      <li class="lang">
+        <span class="lg-native" lang="th">ไทย</span>
+        <span class="lg-name">Thai</span>
+        <span class="lg-level">Limited working</span>
+        <span class="meter" role="img" aria-label="Thai: Limited working proficiency, 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+      </li>
+    </ul>
+  </div>
+<script>
+/* fill the language meters once they scroll into view */
+(function(){
+  var el = document.querySelector(".langs");
+  if (!el) return;
+  if (!("IntersectionObserver" in window)){ el.classList.add("in"); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ el.classList.add("in"); io.disconnect(); } });
+  }, { threshold:.4 });
+  io.observe(el);
+})();
+</script>
+</section>
+
+<section id="experiences">
+  <div class="showcase">
+    <h2 class="gold-title">Experiences</h2>
+  </div>
+  <div class="story">
+    <span class="beat">Education</span>
+    <p>Rita’s academic background is built on dual bachelor’s degrees in Business Administration, complemented by various competitions, internships, and work experiences across different areas of business.</p>
+
+    <span class="beat">Business Model Competition</span>
+    <p>During her university years, while learning business theories in the classroom, she also had the opportunity to put her knowledge into practice by developing a unique business model that was new to the Cambodian market and different from what was commonly seen in other markets. She led a team in a Business Model Competition, where they achieved a <strong>Top 3 finish</strong>.</p>
+
+    <span class="beat">Operations Assistant - Part-time</span>
+    <p>She also gained hands-on experience as a part-time Operations Assistant in a wholesale and retail business alongside her university studies. Through her involvement in day-to-day operations, from inventory and pricing coordination to sales and order fulfillment, she gained firsthand experience in understanding how different parts of a business come together and operate from one stage to another.</p>
+
+    <span class="beat">Digital Marketing - Internship</span>
+    <p>She also had the opportunity to explore the digital side of business through her marketing internship at 7-Eleven Cambodia. This experience helped her understand the growing value of digital marketing, creative design, and audience engagement in today’s digital world.</p>
+
+    <span class="beat">Financial Research &amp; Analysis Competition</span>
+    <p>Her interest in analytical and strategic thinking developed further through the CFA Research Challenge, where her team placed <strong>First Runner-Up</strong> after conducting in-depth equity research and financial analysis on a publicly listed Cambodian company. Working with data, evaluating business performance, identifying potential risks, and developing investment recommendations strengthened her ability to turn complex information into useful business insights. These skills became valuable when she joined Grab Cambodia as a Strategy Specialist shortly after graduating.</p>
+
+    <span class="beat">Strategy at Grab</span>
+    <p>At Grab Cambodia, she managed five mobility products across the Cambodian market, approaching each product with the mindset of running a business while working with local stakeholders and regional teams. During her tenure, the combined portfolio achieved <strong>68% growth in GMV</strong>, a <strong>2.4x increase in ride volume</strong>, and a <strong>3.3x increase in driver supply</strong>. Beyond that, she also initiated other projects that supported company-wide strategic initiatives, addressed business priorities, and contributed to broader organizational objectives in the market.</p>
+
+    <p class="close">Bringing all these experiences together has shaped the way Rita understands and approaches business. From starting as a business student to getting involved in different practical experiences, each opportunity has given her a different perspective on how businesses operate, grow, and create value.</p>
+
+    <p>This website brings together some of the experiences, projects, and achievements that have been part of her journey. Feel free to explore and learn more about her work and the different areas of business she has had the opportunity to experience.</p>
+
+    <p>She is also always happy to connect with new people and exchange ideas. Feel free to reach out by <a class="inline" href="mailto:rita.ly0109@gmail.com">email</a> or on <a class="inline" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </div>
+
+<style>
+  /* ---- MY CAREER TIMELINE: a long gold line with room to breathe between stops.
+          Each new year leaves a large outlined numeral on the empty side, and every card
+          drifts into focus as the line (and the little flyer) arrive. ---- */
+  #journey{ padding:0 0 30px; }
+  a.inline{ color:var(--gold-deep); text-decoration:none; border-bottom:1px solid var(--gold-soft); transition:border-color .25s; }
+  a.inline:hover{ border-bottom-color:var(--gold); }
+  .tl-legend{ display:flex; gap:28px; justify-content:center; flex-wrap:wrap; margin:-12px 0 40px;
+              font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .tl-legend span{ display:inline-flex; align-items:center; gap:8px; }
+  .tl-legend i{ color:var(--gold); font-size:12px; }
+  .tl-wrap{ width:min(900px, calc(100vw - 48px)); position:relative; left:50%; transform:translateX(-50%); }
+  @media (min-width:1181px){ .tl-wrap{ width:min(900px, calc(100vw - 520px)); } }
+  .tl{ position:relative; padding:30px 0 50px; }
+  .tl-line{ position:absolute; left:50%; top:0; bottom:0; width:2px; transform:translateX(-50%);
+            background:var(--line); border-radius:2px; overflow:hidden; }
+  .tl-fill{ display:block; width:100%; height:0; border-radius:2px;
+            background:linear-gradient(180deg, var(--gold-deep), var(--gold) 55%, var(--gold-glow)); }
+
+  .tl-node{ position:relative; display:flex; align-items:center; padding:clamp(54px,6.5vw,84px) 0; }
+  .tl-node.left { justify-content:flex-start; }
+  .tl-node.right{ justify-content:flex-end; }
+
+  /* the year, written large and outlined on the empty side; it fills with gold when reached */
+  .tl-ghost{ position:absolute; top:50%; z-index:0; pointer-events:none; user-select:none; white-space:nowrap;
+             font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:300;
+             font-size:clamp(76px,9.5vw,132px); line-height:1; letter-spacing:-.02em;
+             color:transparent; -webkit-text-stroke:1px var(--line);
+             transform:translateY(calc(-50% + var(--py, 0px)));
+             transition:color .9s ease, -webkit-text-stroke-color .9s ease; }
+  .tl-node.left  .tl-ghost{ left:calc(50% + 64px); }
+  .tl-node.right .tl-ghost{ right:calc(50% + 64px); }
+  .tl-node.lit .tl-ghost{ color:var(--gold-soft); -webkit-text-stroke-color:var(--gold-soft); }
+
+  .tl-dot{ position:absolute; left:50%; top:50%; z-index:2; width:50px; height:50px; border-radius:50%;
+           background:var(--bg); border:1.5px solid var(--line); color:var(--soft); font-size:15px;
+           display:flex; align-items:center; justify-content:center; transform:translate(-50%,-50%) scale(.8);
+           transition:transform .6s cubic-bezier(.34,1.56,.64,1), border-color .5s, color .5s, box-shadow .5s; }
+  .tl-node.lit .tl-dot{ transform:translate(-50%,-50%) scale(1); border-color:var(--gold); color:var(--gold-deep);
+                        box-shadow:0 0 0 7px var(--gold-soft), 0 0 26px var(--gold-soft); }
+  .tl-stem{ position:absolute; top:50%; height:1px; width:0; transition:width .5s ease .1s; }
+  .tl-node.left  .tl-stem{ right:50%; margin-right:26px; background:linear-gradient(270deg, var(--gold), var(--gold-soft)); }
+  .tl-node.right .tl-stem{ left:50%;  margin-left:26px;  background:linear-gradient(90deg,  var(--gold), var(--gold-soft)); }
+  .tl-node.lit .tl-stem{ width:36px; }
+
+  .tl-card{ position:relative; z-index:1; width:calc(50% - 72px); padding:24px 28px 26px;
+            background:var(--tint); border:1px solid var(--line); border-radius:16px;
+            opacity:0; filter:blur(4px);
+            transition:opacity .7s ease .1s, transform .8s cubic-bezier(.2,.7,.2,1) .1s, filter .7s ease .1s,
+                       border-color .3s, box-shadow .3s; }
+  .tl-node.left  .tl-card{ text-align:right; transform:translateX(-30px); }
+  .tl-node.right .tl-card{ text-align:left;  transform:translateX(30px); }
+  .tl-node.lit .tl-card{ opacity:1; filter:none; transform:none; }
+  .tl-node.lit .tl-card:hover{ border-color:var(--gold); box-shadow:0 14px 30px var(--shadow); transform:translateY(-3px); }
+  .tl-year{ display:block; font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+            color:var(--gold-deep); margin-bottom:10px; }
+  .tl-card h4{ margin:0 0 6px; font-size:18.5px; font-weight:600; line-height:1.35; letter-spacing:-.015em; color:var(--ink); }
+  .tl-card p{ margin:0; font-size:14.5px; line-height:1.65; color:var(--muted); }
+  .tl-card em{ font-style:normal; color:var(--gold-deep); font-weight:600; }
+  .tl-link{ display:inline-flex; align-items:center; gap:6px; margin-top:14px;
+            font-size:13px; font-weight:600; color:var(--gold-deep); text-decoration:none;
+            border-bottom:1px solid transparent; transition:border-color .25s, gap .3s; }
+  .tl-link:hover{ border-bottom-color:var(--gold); gap:10px; }
+  .tl-link i{ font-size:10px; }
+  .tl-link em{ font-style:italic; font-weight:600; }
+  .tl-list{ list-style:none; margin:10px 0 0; padding:0; }
+  .tl-list li{ font-size:13.5px; line-height:1.7; color:var(--gold-deep); }
+  .tl-list li::before{ content:"\2022\00a0"; color:var(--gold); }
+  .tl-hint{ display:none; }
+
+  /* ---- the little flyer ---- */
+  #runner{ position:absolute; left:50%; top:0; width:0; height:0; z-index:4; pointer-events:none; }
+  .runner-inner{ position:absolute; left:0; top:0; width:44px; height:48px;
+                 transform:translate(-50%,-50%); will-change:transform;
+                 transition:transform .5s cubic-bezier(.34,1.4,.64,1); }
+  .runner-inner svg{ display:block; width:100%; height:100%; overflow:visible; }
+  .pose{ display:none; }
+  #runner.is-sompeah .pose-sompeah,
+  #runner.is-wave .pose-wave,
+  #runner.is-fly  .pose-jump{ display:block; }
+  .bowing{ animation:bowdip 1.9s ease-in-out infinite; animation-play-state:paused; }
+  #tl.live .bowing{ animation-play-state:running; }
+  @keyframes bowdip{ 0%,100%{ transform:translateY(0) } 34%,56%{ transform:translateY(2.6px) } }
+  .wave-arm{ transform-origin:28px 30px; animation:wavearm .5s ease-in-out infinite alternate;
+             animation-play-state:paused; }
+  #tl.live .wave-arm{ animation-play-state:running; }
+  @keyframes wavearm{ from{ transform:rotate(-16deg) } to{ transform:rotate(22deg) } }
+  @media (max-width:760px){ #runner{ left:23px; } }
+
+  @media (max-width:760px){
+    .tl-line{ left:23px; transform:none; }
+    .tl-node{ justify-content:flex-end !important; padding:30px 0; }
+    .tl-dot{ left:23px; width:44px; height:44px; font-size:14px; }
+    .tl-ghost{ display:none; }
+    .tl-card{ width:calc(100% - 72px); padding:20px 20px 22px; text-align:left !important; transform:translateX(18px) !important; }
+    .tl-node.lit .tl-card{ transform:none !important; }
+    .tl-node .tl-stem{ left:23px !important; right:auto !important; margin-left:23px !important; margin-right:0 !important;
+                       background:linear-gradient(90deg, var(--gold), var(--gold-soft)) !important; }
+    .tl-node.lit .tl-stem{ width:20px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .tl-card{ filter:none; } }
+</style>
+<div id="journey">
+  <div class="showcase">
+    <h2 class="gold-title">Career Timeline</h2>
+  </div>
+  <p class="tl-legend">
+      <span><i class="fa-solid fa-graduation-cap"></i>Education</span>
+      <span><i class="fa-solid fa-briefcase"></i>Experience</span>
+      <span><i class="fa-solid fa-trophy"></i>Award</span>
+  </p>
+  <div class="tl-wrap">
+    <div class="tl-scroll">
+      <div class="tl" id="tl">
+        <div class="tl-line"><span class="tl-fill" id="tl-fill"></span></div>
+        <div id="runner" class="is-wave"><div class="runner-inner">
+          <svg viewBox="0 0 44 48" aria-hidden="true">
+
+            <g class="pose pose-sompeah"><g class="bowing">
+              <ellipse cx="12.4" cy="18.2" rx="5.3" ry="6.5" fill="#76b1d6" stroke="#2b2b28" stroke-width="1.2"/>
+              <ellipse cx="31.6" cy="18.2" rx="5.3" ry="6.5" fill="#76b1d6" stroke="#2b2b28" stroke-width="1.2"/>
+              <ellipse cx="13.2" cy="18.2" rx="2.8" ry="3.8" fill="#f3aebd"/>
+              <ellipse cx="30.8" cy="18.2" rx="2.8" ry="3.8" fill="#f3aebd"/>
+              <ellipse cx="22" cy="34" rx="7.1" ry="7.3" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2"/>
+              <ellipse cx="18.6" cy="41.8" rx="3.3" ry="2.2" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1"/>
+              <ellipse cx="25.4" cy="41.8" rx="3.3" ry="2.2" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1"/>
+              <path d="M16.3 27.4q5.7 2.7 11.4 0" stroke="var(--gold)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <circle cx="22" cy="18.4" r="7.8" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2"/>
+              <path d="M17.4 17.6q1.7 1.5 3.4 0" stroke="#2b2b28" stroke-width="1.05" fill="none" stroke-linecap="round"/>
+              <path d="M23.2 17.6q1.7 1.5 3.4 0" stroke="#2b2b28" stroke-width="1.05" fill="none" stroke-linecap="round"/>
+              <path d="M21.6 21.6q-2.4 3.2-4.6 4.2-2 .9-2.6-.8" stroke="#2b2b28" stroke-width="4.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21.6 21.6q-2.4 3.2-4.6 4.2-2 .9-2.6-.8" stroke="#8ec5e6" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 32.6 21 28.2" stroke="#2b2b28" stroke-width="4.9" stroke-linecap="round"/>
+              <path d="M27 32.6 23 28.2" stroke="#2b2b28" stroke-width="4.9" stroke-linecap="round"/>
+              <path d="M17 32.6 21 28.2" stroke="#8ec5e6" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M27 32.6 23 28.2" stroke="#76b1d6" stroke-width="3.2" stroke-linecap="round"/>
+              <ellipse cx="22" cy="26.8" rx="2.7" ry="3.1" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.15"/>
+            </g></g>
+
+            <g class="pose pose-wave">
+              <ellipse cx="12.4" cy="17.4" rx="5.3" ry="6.5" fill="#76b1d6" stroke="#2b2b28" stroke-width="1.2"/>
+              <ellipse cx="31.6" cy="17.4" rx="5.3" ry="6.5" fill="#76b1d6" stroke="#2b2b28" stroke-width="1.2"/>
+              <ellipse cx="13.2" cy="17.4" rx="2.8" ry="3.8" fill="#f3aebd"/>
+              <ellipse cx="30.8" cy="17.4" rx="2.8" ry="3.8" fill="#f3aebd"/>
+              <ellipse cx="22" cy="33" rx="7.1" ry="7.5" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2"/>
+              <g class="wave-arm"><path d="M28 30 33.2 24.4" stroke="#2b2b28" stroke-width="4.9" stroke-linecap="round"/><path d="M28 30 33.2 24.4" stroke="#8ec5e6" stroke-width="3.2" stroke-linecap="round"/></g>
+              <path d="M16 30.6 12.6 35" stroke="#2b2b28" stroke-width="4.8" stroke-linecap="round"/><path d="M16 30.6 12.6 35" stroke="#76b1d6" stroke-width="3.1" stroke-linecap="round"/>
+              <ellipse cx="18.6" cy="41.6" rx="3.3" ry="2.2" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1"/>
+              <ellipse cx="25.4" cy="41.6" rx="3.3" ry="2.2" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1"/>
+              <path d="M16.3 25.6q5.7 2.7 11.4 0" stroke="var(--gold)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <circle cx="22" cy="17.6" r="7.8" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2"/>
+              <circle cx="19.2" cy="16.2" r="1.2" fill="#2b2b28"/>
+              <circle cx="24.8" cy="16.2" r="1.2" fill="#2b2b28"/>
+              <path d="M22 20.6q.2 4.6-1.4 6.6-1.6 2 .5 3.1 2 1 2.5-1.1" stroke="#2b2b28" stroke-width="4.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 20.6q.2 4.6-1.4 6.6-1.6 2 .5 3.1 2 1 2.5-1.1" stroke="#8ec5e6" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <g class="pose pose-run"><g class="bodybob">
+              <ellipse cx="19.4" cy="18.4" rx="5" ry="6.3" fill="#76b1d6" stroke="#2b2b28" stroke-width="1.2" transform="rotate(-20 19.4 18.4)"/>
+              <ellipse cx="19.8" cy="18.4" rx="2.6" ry="3.6" fill="#f3aebd" transform="rotate(-20 19.8 18.4)"/>
+              <path d="M18.8 26q-8.6 1-11.8 5.2" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M16.2 29.6 11.4 32.4" stroke="#2b2b28" stroke-width="4.1" stroke-linecap="round"/><path d="M16.2 29.6 11.4 32.4" stroke="#76b1d6" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="23" cy="31" rx="7.5" ry="6.4" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2" transform="rotate(-12 23 31)"/>
+              <circle cx="26.4" cy="19.8" r="7.2" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2"/>
+              <circle cx="28.8" cy="18.4" r="1.15" fill="#2b2b28"/>
+              <path d="M32.6 21.4q4.4.8 4.9 3.8.3 2.3-1.9 2.5" stroke="#2b2b28" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32.6 21.4q4.4.8 4.9 3.8.3 2.3-1.9 2.5" stroke="#8ec5e6" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="limbA">
+                <path d="M25.4 29.4 31 32.4" stroke="#2b2b28" stroke-width="4.8" stroke-linecap="round"/><path d="M25.4 29.4 31 32.4" stroke="#8ec5e6" stroke-width="3.1" stroke-linecap="round"/>
+                <path d="M20.6 30 14.8 31.8" stroke="#2b2b28" stroke-width="4.6" stroke-linecap="round"/><path d="M20.6 30 14.8 31.8" stroke="#76b1d6" stroke-width="2.9" stroke-linecap="round"/>
+                <path d="M22.6 35.6 28 42.6" stroke="#2b2b28" stroke-width="5.1" stroke-linecap="round"/><path d="M22.6 35.6 28 42.6" stroke="#8ec5e6" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M21.2 35.6 15.6 40.6" stroke="#2b2b28" stroke-width="5.1" stroke-linecap="round"/><path d="M21.2 35.6 15.6 40.6" stroke="#76b1d6" stroke-width="3.4" stroke-linecap="round"/>
+              </g>
+              <g class="limbB">
+                <path d="M25.4 29.4 31 26.4" stroke="#2b2b28" stroke-width="4.8" stroke-linecap="round"/><path d="M25.4 29.4 31 26.4" stroke="#8ec5e6" stroke-width="3.1" stroke-linecap="round"/>
+                <path d="M20.6 30 15.8 34.8" stroke="#2b2b28" stroke-width="4.6" stroke-linecap="round"/><path d="M20.6 30 15.8 34.8" stroke="#76b1d6" stroke-width="2.9" stroke-linecap="round"/>
+                <path d="M22.6 35.6 29 38.6" stroke="#2b2b28" stroke-width="5.1" stroke-linecap="round"/><path d="M22.6 35.6 29 38.6" stroke="#8ec5e6" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M21.2 35.6 18.6 43" stroke="#2b2b28" stroke-width="5.1" stroke-linecap="round"/><path d="M21.2 35.6 18.6 43" stroke="#76b1d6" stroke-width="3.4" stroke-linecap="round"/>
+              </g>
+            </g></g>
+
+            <g class="pose pose-jump">
+              <path d="M1 31h9" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+              <path d="M0 37h6" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" opacity=".3"/>
+              <path d="M19.6 24q-10.6 2-14.2 7.4" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+              <ellipse cx="18.6" cy="17.6" rx="4.9" ry="6.2" fill="#76b1d6" stroke="#2b2b28" stroke-width="1.2" transform="rotate(-46 18.6 17.6)"/>
+              <ellipse cx="19" cy="17.6" rx="2.5" ry="3.5" fill="#f3aebd" transform="rotate(-46 19 17.6)"/>
+              <path d="M16.4 27.6 11.6 29.6" stroke="#2b2b28" stroke-width="4.1" stroke-linecap="round"/><path d="M16.4 27.6 11.6 29.6" stroke="#76b1d6" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="23.4" cy="28.8" rx="7.7" ry="6.1" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2" transform="rotate(-20 23.4 28.8)"/>
+              <circle cx="27.6" cy="18.8" r="7.2" fill="#8ec5e6" stroke="#2b2b28" stroke-width="1.2"/>
+              <circle cx="30" cy="17.6" r="1.15" fill="#2b2b28"/>
+              <path d="M33.4 16.6q4.6-2.2 4.4-5.6-.2-2.4-2.4-2.2" stroke="#2b2b28" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M33.4 16.6q4.6-2.2 4.4-5.6-.2-2.4-2.4-2.2" stroke="#8ec5e6" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26.4 27 35.2 21.8" stroke="#2b2b28" stroke-width="4.9" stroke-linecap="round"/><path d="M26.4 27 35.2 21.8" stroke="#8ec5e6" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M21.8 28.2 14.4 31" stroke="#2b2b28" stroke-width="4.7" stroke-linecap="round"/><path d="M21.8 28.2 14.4 31" stroke="#76b1d6" stroke-width="3" stroke-linecap="round"/>
+              <path d="M23.2 33 32 35.2" stroke="#2b2b28" stroke-width="5.1" stroke-linecap="round"/><path d="M23.2 33 32 35.2" stroke="#8ec5e6" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M22 33.2 24.6 40.4" stroke="#2b2b28" stroke-width="5.1" stroke-linecap="round"/><path d="M22 33.2 24.6 40.4" stroke="#76b1d6" stroke-width="3.4" stroke-linecap="round"/>
+            </g>
+
+          </svg>
+        </div></div>
+
+        <article class="tl-node left">
+          <span class="tl-ghost" aria-hidden="true">2022</span>
+          <div class="tl-card">
+            <span class="tl-year">Feb &ndash; Apr 2022</span>
+            <h4>AUPP Business Club Competition</h4>
+            <p>Chief Executive Officer<br><em>Top 3</em></p>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
+        </article>
+
+        <article class="tl-node right">
+          <div class="tl-card">
+            <span class="tl-year">Feb 2022 &ndash; Mar 2023</span>
+            <h4>American University of Phnom Penh</h4>
+            <p>Student Tutor &middot; Freelance</p>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+        </article>
+
+        <article class="tl-node left">
+          <span class="tl-ghost" aria-hidden="true">2023</span>
+          <div class="tl-card">
+            <span class="tl-year">Apr 2023 &ndash; Feb 2025</span>
+            <h4>Kim Thavy Construction Material</h4>
+            <p>Operations Assistant</p>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+        </article>
+
+        <article class="tl-node right">
+          <span class="tl-ghost" aria-hidden="true">2024</span>
+          <div class="tl-card">
+            <span class="tl-year">Jun &ndash; Jul 2024</span>
+            <h4>CP ALL (CAMBODIA) CO., LTD.<br>&mdash; 7-Eleven Cambodia</h4>
+            <p>Marketing Intern</p>
+            <a class="tl-link" href="marketing-intern-cp-all.html">See more of my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+        </article>
+
+        <article class="tl-node left">
+          <div class="tl-card">
+            <span class="tl-year">Oct 2024 &ndash; Feb 2025</span>
+            <h4>CFA Research Challenge</h4>
+            <p>Equity Research Analyst<br><em>First Runner-Up</em></p>
+            <a class="tl-link" href="cfa-research-challenge.html">See more of my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
+        </article>
+
+        <article class="tl-node right">
+          <div class="tl-card">
+            <span class="tl-year">December 2024</span>
+            <h4>University of Arizona</h4>
+            <p>Eller College of Management<br>BS Business Administration</p>
+            <ul class="tl-list">
+              <li>Magna Cum Laude</li>
+              <li>Dean&rsquo;s List &mdash; Full Time, Spring 2024</li>
+              <li>Dean&rsquo;s List &mdash; Half Time, Fall 2024</li>
+            </ul>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+        </article>
+
+        <article class="tl-node left">
+          <span class="tl-ghost" aria-hidden="true">2025</span>
+          <div class="tl-card">
+            <span class="tl-year">January 2025</span>
+            <h4>American University of Phnom Penh</h4>
+            <p>BS Business<br><em>Merit Scholarship</em></p>
+            <a class="tl-link" href="https://www.aupp.edu.kh/merit-and-full-scholarships-winners-for-spring-2021/" target="_blank" rel="noopener"><em>University publication</em> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+        </article>
+
+        <article class="tl-node right">
+          <div class="tl-card">
+            <span class="tl-year">Nov 2025 &ndash; Nov 2026</span>
+            <h4>Grab (Cambodia) Co., Ltd</h4>
+            <p>Strategy Specialist</p>
+            <a class="tl-link" href="grab-cambodia.html">See more of my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <span class="tl-stem"></span>
+          <span class="tl-dot"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+        </article>
+
+      </div>
+    </div>
+    <p class="tl-hint"></p>
+  </div>
+</div>
+</section>
+
+
+<style>
+  /* phones + tablets: the top bar already gives breathing room, so start the page higher */
+  @media (max-width:1180px){ .pg{ padding-top:64px; } main > section:first-child{ padding-top:64px; } }
+</style>
+</main>
+
+<style>
+  footer{ max-width:640px; margin:0 auto; padding:36px 24px 80px;
+          color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.2em;
+          text-transform:uppercase; border-top:1px solid var(--line); }
+</style>
+<footer>© 2026 RITA LY</footer>
+
+<script>
+(function(){
+  /* ---- GREETINGS. Each shows for 0.3s. Edit this list freely. ---- */
+  var greetings = [
+    /* Khmer */
+    "\u1799\u17c9\u17bb\u17c6",
+    /* Southeast Asia */
+    "\u0eaa\u0eb0\u0e9a\u0eb2\u0e8d\u0e94\u0eb5", "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35", "Xin ch\u00e0o",
+    "\u1019\u1004\u103a\u1039\u1002\u101c\u102c\u1015\u102b", "Apa khabar", "Halo",
+    /* Asia */
+    "\u4f60\u597d", "\u3053\u3093\u306b\u3061\u306f", "\uc548\ub155\ud558\uc138\uc694", "\u0928\u092e\u0938\u094d\u0924\u0947",
+    /* Europe */
+    "Bonjour", "Hola", "Ciao", "Hallo", "Ol\u00e1",
+    "\u0393\u03b5\u03b9\u03ac \u03c3\u03bf\u03c5", "\u041f\u0440\u0438\u0432\u0435\u0442",
+    /* English, always last, and held twice as long */
+    "Hello"
+  ];
+  var SPEED = 250;     /* 18 greetings x 250ms + Hello at 500ms = exactly 5 seconds */
+  var FINALE_TIME = 2200;
+  var smile = '<svg class="smile" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">' +
+              '<circle cx="22" cy="22" r="19"/>' +
+              '<path d="M13.5 25.5c2.7 3.4 5.5 5.1 8.5 5.1s5.8-1.7 8.5-5.1"/>' +
+              '<circle cx="15.5" cy="17.5" r="1.5" fill="currentColor" stroke="none"/>' +
+              '<circle cx="28.5" cy="17.5" r="1.5" fill="currentColor" stroke="none"/></svg>';
+  var finale = '<span>NICE TO MEET YOU HERE!</span>' + smile;
+
+  var overlay = document.getElementById("greeting");
+  var word = document.getElementById("greet-word");
+  var seen = false;
+  try { seen = sessionStorage.getItem("greeted") === "1"; } catch(e){}
+
+  function finish(){
+    if (overlay.dataset.closing) return;    /* clicking mid-way must not double-fire */
+    overlay.dataset.closing = "1";
+    stopped = true;                         /* freeze the greeting cycle */
+    clearTimeout(tick);
+    try { sessionStorage.setItem("greeted","1"); } catch(e){}
+    var skip = document.getElementById("greet-skip");
+    /* the words are set with an inline opacity, so they have to be cleared the same way */
+    word.style.transition = "opacity .3s ease";
+    word.style.opacity = 0;
+    if (skip){ skip.style.transition = "opacity .3s ease"; skip.style.opacity = 0; }
+    setTimeout(function(){                  /* only once the words are gone does the curtain move */
+      overlay.classList.add("open");
+      setTimeout(function(){ overlay.remove(); }, 1260);
+    }, 330);
+  }
+  var stopped = false, tick = null;
+  function swap(text, isFinale){
+    if (stopped) return;
+    word.style.opacity = 0;
+    setTimeout(function(){
+      if (stopped) return;          /* nothing may repaint once the curtain starts */
+      if (isFinale){ word.innerHTML = text; word.classList.add("finale"); }
+      else { word.textContent = text; }
+      word.style.opacity = 1;
+    }, 60);
+  }
+
+  if (seen || document.documentElement.classList.contains("no-greet")) { overlay.remove(); }
+  else {
+    overlay.addEventListener("click", finish);
+    var i = 0;
+    (function step(){
+      var dwell = (i === greetings.length - 1) ? SPEED * 2 : SPEED;  /* English lingers */
+      tick = setTimeout(function(){
+        if (stopped) return;
+        i++;
+        if (i < greetings.length) { swap(greetings[i], false); step(); }
+        else { swap(finale, true); tick = setTimeout(finish, FINALE_TIME); }
+      }, dwell);
+    })();
+  }
+
+  /* ---- The grey dot that replaces your mouse pointer ---- */
+  var dot = document.getElementById("cursor-dot");
+  var tx=0, ty=0, dx=0, dy=0, on=false;
+  document.addEventListener("mousemove", function(e){
+    tx = e.clientX; ty = e.clientY;
+    if (!on){ on = true; dx = tx; dy = ty; dot.style.opacity = 1; }
+  });
+  document.addEventListener("mouseleave", function(){ dot.style.opacity = 0; on = false; });
+  (function loop(){
+    dx += (tx - dx) * 0.2;
+    dy += (ty - dy) * 0.2;
+    dot.style.transform = "translate(" + dx + "px," + dy + "px) translate(-50%,-50%)";
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll("a, button").forEach(function(el){
+    el.addEventListener("mouseenter", function(){ dot.classList.add("big"); });
+    el.addEventListener("mouseleave", function(){ dot.classList.remove("big"); });
+  });
+
+  /* ---- Highlight the menu item you are currently looking at ---- */
+  var links = document.querySelectorAll('#menu a[href^="#"]');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      links.forEach(function(l){
+        l.classList.toggle("active", l.getAttribute("href") === "#" + entry.target.id);
+      });
+    });
+  }, { rootMargin:"-45% 0px -45% 0px" });
+  document.querySelectorAll("section, #journey").forEach(function(s){ observer.observe(s); });
+})();
+</script>
+
+<script>
+/* ---- The gold line follows your scroll down the page. She dives alongside it
+        like a superhero, lighting each stop as she passes. Stop scrolling and
+        she stops too. ---- */
+(function(){
+  var wrap = document.getElementById("tl");
+  if (!wrap) return;
+  var fill   = document.getElementById("tl-fill");
+  var runner = document.getElementById("runner");
+  var inner  = runner.querySelector(".runner-inner");
+  var nodes  = [].slice.call(wrap.querySelectorAll(".tl-node"));
+  var n = nodes.length;
+  var ghosts = nodes.map(function(el){ return el.querySelector(".tl-ghost"); });
+  var stops = [];
+  /* where each dot sits along the track, so a stop lights exactly when the line reaches it */
+  function measure(){
+    var h = wrap.offsetHeight || 1;
+    stops = nodes.map(function(el){ var d = el.querySelector(".tl-dot"); return (el.offsetTop + d.offsetTop) / h; });
+  }
+  measure();
+
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm){
+    fill.style.height = "100%";
+    nodes.forEach(function(el){ el.classList.add("lit"); });
+    runner.style.display = "none";
+    return;
+  }
+
+  var DIVE = 72;      /* how far she tips forward while flying, in degrees */
+  var lit = nodes.map(function(){ return false; });
+  var pose = "", ticking = false;
+
+  function update(){
+    ticking = false;
+    var r = wrap.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    /* full by the time the foot of the track nears the foot of the screen,
+       so the line always completes before the page runs out of scroll */
+    var span = Math.max(r.height - vh * 0.21, vh * 0.3);
+    var p = (vh * 0.74 - r.top) / span;
+    p = Math.max(0, Math.min(1, p));
+
+    fill.style.height = (p * 100).toFixed(2) + "%";
+    for (var g = 0; g < n; g++){
+      if (!ghosts[g]) continue;
+      var nr = nodes[g].getBoundingClientRect();
+      ghosts[g].style.setProperty("--py", (((nr.top + nr.height / 2) - vh / 2) * -0.12).toFixed(1) + "px");
+    }
+    runner.style.top  = (p * 100).toFixed(3) + "%";
+
+    for (var i = 0; i < n; i++){
+      var on = p >= stops[i] - 0.004;
+      if (on !== lit[i]){ lit[i] = on; nodes[i].classList.toggle("lit", on); }
+    }
+
+    var want = p < 0.015 ? "sompeah" : (p > 0.96 ? "wave" : "fly");
+    inner.style.transform = "translate(-50%,-50%) rotate(" + (want === "fly" ? DIVE : 0) + "deg)";
+    if (want !== pose){ pose = want; runner.className = "is-" + want; }
+  }
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+
+  window.addEventListener("scroll", onScroll, { passive:true });
+  window.addEventListener("resize", function(){ measure(); onScroll(); });
+  window.addEventListener("load", function(){ measure(); onScroll(); });
+
+  /* her idle animations only tick while the section is on screen */
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){ wrap.classList.toggle("live", e.isIntersecting); });
+    }, { threshold:0 }).observe(wrap);
+  } else { wrap.classList.add("live"); }
+
+  update();
+})();
+</script>
+
+<script>
+/* ---- light / dark, light by default, remembered per browser ---- */
+(function(){
+  var root = document.documentElement, btn = document.getElementById("theme-btn");
+  if (!btn) return;
+  function set(t){
+    if (t === "dark") root.setAttribute("data-theme","dark");
+    else root.removeAttribute("data-theme");
+    btn.querySelector("i").className = (t === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon");
+    btn.querySelector(".tip").textContent = (t === "dark" ? "Light mode" : "Dark mode");
+    try { localStorage.setItem("theme", t); } catch(e){}
+  }
+  var saved = "light";
+  try { saved = localStorage.getItem("theme") || "light"; } catch(e){}
+  set(saved);
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    set(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+})();
+</script>
+<script>
+/* ---- leaving a page: the content dissolves calmly, then the next page drifts in (see pageIn) ---- */
+(function(){
+  var root = document.documentElement;
+  /* coming back with the browser's back button must never show a faded page */
+  window.addEventListener("pageshow", function(){ root.classList.remove("leaving"); });
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("click", function(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var h = a.getAttribute("href");
+    if (!h || h.charAt(0) === "#" || /^(https?:|mailto:|tel:)/i.test(h)) return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname === location.pathname && url.hash) return;   /* same page: just scroll */
+    e.preventDefault();
+    root.classList.add("leaving");
+    setTimeout(function(){ location.href = a.href; }, 420);
+  });
+})();
+</script>
+<script>
+/* ---- phone / tablet menu: open, close, and close again after choosing a page ---- */
+(function(){
+  var btn = document.getElementById("menu-btn"), menu = document.getElementById("menu");
+  if (!btn || !menu) return;
+  function set(open){
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  btn.addEventListener("click", function(){ set(!document.body.classList.contains("menu-open")); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ set(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") set(false); });
+})();
+</script>
+</body>
+</html>
