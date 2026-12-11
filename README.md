@@ -13,13 +13,13 @@ Open any file, edit the text, save, refresh the browser.
 | `grab-cambodia.html` | Sub-page: Strategy Specialist, Grab Cambodia |
 | `certifications.html` | Licenses & Certifications — the gold scroll-line of courses (edit the `cx-node` cards; they alternate `left` / `right`) |
 | `volunteering.html` | Volunteering & Community — the heartbeat line of volunteer roles (edit the `vl-item` blocks, newest first) |
-| `rita.jpg` | The portrait on the home page |
+| `media/about/rita.jpg` | The portrait on the home page (web copy; your original `Rita-About Me Pic.jpg` is not uploaded) |
 | `media/cp-all/` | Web-sized photos, thumbnails and videos for the CP ALL / 7-Eleven page |
 | `CP All - 7 Eleven/` | Your original full-size files, one folder per category. Not uploaded (see `.gitignore`) |
 | `media/cfa/` | Web-sized photos and video for the CFA Research Challenge page |
-| `cfa/` | Your original CFA files. Not uploaded (see `.gitignore`) |
+| `CFA/` | Your original CFA files. Not uploaded (see `.gitignore`) |
 | `media/grab/` | Web-sized photo for the Grab page |
-| `grab/` | Your original Grab photo. Not uploaded (see `.gitignore`) |
+| `Grab/` | Your original Grab photo. Not uploaded (see `.gitignore`) |
 | `media/certs/` | Institution logos for the Certifications page (from Wikimedia Commons; Accenture mark drawn by hand) |
 | `media/vol/` | Everything on the Volunteering page: logos (Habitat, AIESEC and Aii official; CCSP cropped from its posters; CDL), `opol/` One Package One Life photo + videos, `ccsp/` CCSP poster designs + motion posts, the Aii fundraising photo |
 | `One Package, One Life/`, `Committee for Community Service Program/` | Your original files. Not uploaded (see `.gitignore`) |
