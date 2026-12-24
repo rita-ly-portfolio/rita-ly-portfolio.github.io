@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFA Research Challenge — RITA LY</title>
+<meta name="description" content="Rita Ly in the CFA Research Challenge: equity research on Phnom Penh Autonomous Port, First Runner-Up.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://rita-ly-portfolio.github.io/cfa-research-challenge.html">
+<!-- what LinkedIn, Telegram, WhatsApp and Facebook show when someone shares the link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rita Ly’s Portfolio">
+<meta property="og:title" content="CFA Research Challenge — RITA LY">
+<meta property="og:description" content="Rita Ly in the CFA Research Challenge: equity research on Phnom Penh Autonomous Port, First Runner-Up.">
+<meta property="og:url" content="https://rita-ly-portfolio.github.io/cfa-research-challenge.html">
+<meta property="og:image" content="https://rita-ly-portfolio.github.io/assets/share.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Rita Ly in her graduation cap, beside the words “Welcome to Rita Ly’s Portfolio”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+  /* runs before the page paints: notes that scripts work and applies the saved light/dark choice. Coming from another
+     page of the site, the last picture of the old page (out of focus, almost gone) stays on the screen until this one is
+     complete (#page-end); then this one comes into focus (part 5 of site.css, part 3 of site.js) */
+  (function (d) {
+    d.classList.add("js");
+    /* the letters and icons come from Google and Cloudflare. On a network where one of them never answers (some offices block them), the
+       page would stay empty: after 3 seconds it shows without them, and they join it if they still come */
+    setTimeout(function () {
+      [].forEach.call(document.querySelectorAll('link[rel="stylesheet"][href^="https:"]'), function (l) {
+        if (l.sheet) return;
+        l.onload = function () { l.onload = null; l.media = "all"; };
+        l.media = "print";
+      });
+    }, 3000);
+    /* dark for everyone, unless this visitor has pressed the sun button before */
+    try { if (localStorage.getItem("theme-choice") === "light") { d.removeAttribute("data-theme"); document.querySelector('meta[name="theme-color"]').content = "#ffffff"; } } catch (e) {}
+    var pressed = false, nav = window.navigation && navigation.activation;      /* pressed: site.js notes it when a link of the site is pressed */
+    try { pressed = sessionStorage.getItem("inside") === "1"; sessionStorage.removeItem("inside"); } catch (e) {}
+    if (pressed || (nav && nav.from)) {
+      d.classList.add("inside");
+      var l = document.createElement("link");
+      l.rel = "expect"; l.href = "#page-end"; l.setAttribute("blocking", "render");
+      document.head.appendChild(l);
+    }
+    if (location.hash.length > 1) d.classList.add("at-place");
+    /* Safari starts the clock of a movement before its first picture is on the screen, and the page would jump in half sharp: there the
+       movement waits until the pictures come regularly (two in a row on time; 0.3s at most) */
+    if (/Apple/.test(navigator.vendor)) {
+      d.classList.add("hold");
+      var began = 0, last = 0, onTime = 0;
+      requestAnimationFrame(function look(t) {
+        onTime = last && t - last < 34 ? onTime + 1 : 0;
+        last = t; began = began || t;
+        if (onTime === 2 || t - began > 300) d.classList.remove("hold"); else requestAnimationFrame(look);
+      });
+    }
+    /* back and forward: there the browser blends the two pages itself, so this one does not come into focus a second time */
+    window.addEventListener("pagereveal", function (e) {
+      d.classList.remove("still");
+      if (!e.viewTransition) return;
+      window.pageMove = e.viewTransition;      /* a press during the movement ends it (site.js, part 3) */
+      d.classList.add("settled");
+    });
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,300..700;1,300..500&amp;display=swap">
+<!-- the same link as on Home, on all six pages: the letters of a page are then already there when it opens from another one. Only the letters a page uses are downloaded -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Khmer:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="pg-photo">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="read-progress" aria-hidden="true"></div>
+<div id="topbar" aria-hidden="true"></div>
+
+<!-- RLy monogram + name. Links home with a #hash so the greeting does not replay. -->
+<a href="index.html#about" id="logo" aria-label="Rita Ly, home">
+  <span class="mark" aria-hidden="true"><i>R</i><i>L</i><span class="y">y</span></span>
+  <span class="name">RITA <b>LY</b></span>
+</a>
+
+<button class="soc" id="theme-btn" type="button" aria-label="Switch to light mode" title="Light mode"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+<button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+
+<div id="social">
+  <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+</div>
+
+<nav id="menu" aria-label="Main">
+  <a class="m" href="index.html#about-rita">About Rita</a>
+  <div class="grp">
+    <a class="m active" href="index.html#experiences">Professional Experiences</a>
+    <div class="subs">
+      <a class="s s-all" href="index.html#experiences">View all</a>
+      <a class="s" href="marketing-intern-cp-all.html">Marketing Intern</a>
+      <a class="s active" href="cfa-research-challenge.html" aria-current="page">CFA Research Challenge</a>
+      <a class="s" href="grab-cambodia.html">Strategy at Grab</a>
+    </div>
+  </div>
+  <a class="m" href="index.html#volunteering">Volunteering</a>
+  <a class="m" href="index.html#certifications">Certifications</a>
+  <a class="m" href="bookshelf.html">Bookshelf</a>
+  <a class="m" href="travels.html">Travels &amp; Arts</a>
+  <div class="menu-social">
+    <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <main class="stage" id="main">
+
+    <header class="pg-head">
+      <p class="eyebrow">Award</p>
+      <h1>CFA Research Challenge</h1>
+      <div class="pg-meta">
+        <p class="pg-org">First Runner-Up · <span class="nb">Equity Research Analyst</span></p>
+        <span class="pg-when">Oct 2024 – Feb 2025</span>
+      </div>
+      <p class="pg-links">
+        <a class="text-action" href="https://api.csx.com.kh/home/api/v1/website/file/view-attach?postId=8&amp;fileName=cfa_en_ed6d40cd-bc7c-4986-ba35-8db74cb675cd.pdf&amp;boardLang=en&amp;originalFileName=cfa-rc-7-final-report.pdf&amp;boardId=cfa&amp;fileOrder=0" target="_blank" rel="noopener">Report Publication <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        <a class="text-action" href="https://www.aupp.edu.kh/aupp-business-students-wins-first-runner-up-in-cfa-research-challenge/" target="_blank" rel="noopener">University Publication <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </p>
+    </header>
+
+    <div class="story" data-gallery>
+      <figure><button class="zoom r-3-4" type="button" data-lightbox data-full="media/optimized/cfa/cfa-01-2560.jpg" data-cap="With the trophy and certificate at the closing ceremony"><picture><source type="image/avif" srcset="media/optimized/cfa/cfa-01-480.avif 480w, media/optimized/cfa/cfa-01-800.avif 800w, media/optimized/cfa/cfa-01-1200.avif 1200w, media/optimized/cfa/cfa-01-1600.avif 1600w, media/optimized/cfa/cfa-01-2048.avif 2048w, media/optimized/cfa/cfa-01-2560.avif 2560w" sizes="(min-width: 620px) 220px, min(calc(100vw - 44px), 460px)"><img src="media/optimized/cfa/cfa-01-800.jpg" srcset="media/optimized/cfa/cfa-01-800.jpg 800w, media/optimized/cfa/cfa-01-1600.jpg 1600w, media/optimized/cfa/cfa-01-2560.jpg 2560w" sizes="(min-width: 620px) 220px, min(calc(100vw - 44px), 460px)" width="2560" height="3413" alt="Rita holding the trophy and certificate at the CFA Research Challenge closing ceremony" fetchpriority="high" decoding="async"></picture></button></figure>
+      <div class="story-text">
+        <p>Over the course of five months, my team conducted in-depth equity research and analysis on Phnom Penh <span class="nb">Autonomous</span> Port (PPAP), a publicly listed company on the <span class="nb">Cambodia</span> <span class="nb">Securities</span> <span class="nb">Exchange.</span> Our performance was evaluated based on the quality of our research report and presentation, leading us to achieve the First Runner-Up position in the <span class="nb">competition.</span></p>
+      </div>
+      <p class="story-more">My role focused on identifying and analyzing key and potential investment risks, including market volatility and operational challenges, contributing to the overall investment recommendations, and assisting with other aspects of the report.</p>
+    </div>
+
+    <section class="sec-block wide">
+      <div class="sec-intro">
+        <p class="eyebrow">Gallery</p>
+        <h2>Moments from the Challenge</h2>
+      </div>
+      <div class="photo-grid cols-2" data-gallery>
+        <figure class="moment">
+          <button class="photo-tile wide" type="button" data-lightbox data-full="media/optimized/cfa/cfa-03-2560.jpg" data-cap="Receiving the award on stage"><picture><source type="image/avif" srcset="media/optimized/cfa/cfa-03-480.avif 480w, media/optimized/cfa/cfa-03-800.avif 800w, media/optimized/cfa/cfa-03-1200.avif 1200w, media/optimized/cfa/cfa-03-1600.avif 1600w, media/optimized/cfa/cfa-03-2048.avif 2048w, media/optimized/cfa/cfa-03-2560.avif 2560w, media/optimized/cfa/cfa-03-3840.avif 3840w" sizes="(min-width: 740px) 462px, (min-width: 481px) calc(50vw - 34px), calc(100vw - 44px)"><img src="media/optimized/cfa/cfa-03-800.jpg" srcset="media/optimized/cfa/cfa-03-800.jpg 800w, media/optimized/cfa/cfa-03-1600.jpg 1600w, media/optimized/cfa/cfa-03-2560.jpg 2560w" sizes="(min-width: 740px) 462px, (min-width: 481px) calc(50vw - 34px), calc(100vw - 44px)" width="3840" height="2560" alt="Receiving the First Runner-Up award on stage" loading="lazy" decoding="async"></picture></button>
+          <figcaption>Receiving the award on stage</figcaption>
+        </figure>
+        <figure class="moment">
+          <button class="photo-tile wide" type="button" data-lightbox data-full="media/optimized/cfa/cfa-04-2560.jpg" data-cap="The team on stage"><picture><source type="image/avif" srcset="media/optimized/cfa/cfa-04-480.avif 480w, media/optimized/cfa/cfa-04-800.avif 800w, media/optimized/cfa/cfa-04-1200.avif 1200w, media/optimized/cfa/cfa-04-1600.avif 1600w, media/optimized/cfa/cfa-04-2048.avif 2048w, media/optimized/cfa/cfa-04-2560.avif 2560w, media/optimized/cfa/cfa-04-3840.avif 3840w" sizes="(min-width: 740px) 462px, (min-width: 481px) calc(50vw - 34px), calc(100vw - 44px)"><img src="media/optimized/cfa/cfa-04-800.jpg" srcset="media/optimized/cfa/cfa-04-800.jpg 800w, media/optimized/cfa/cfa-04-1600.jpg 1600w, media/optimized/cfa/cfa-04-2560.jpg 2560w" sizes="(min-width: 740px) 462px, (min-width: 481px) calc(50vw - 34px), calc(100vw - 44px)" width="3840" height="2560" alt="The team on stage with their award" loading="lazy" decoding="async"></picture></button>
+          <figcaption>The team on stage</figcaption>
+        </figure>
+      </div>
+      <figure class="moment moment-video">
+        <div class="video-frame">
+          <span class="media-badge"><i class="fa-solid fa-play" aria-hidden="true"></i> Video · 0:11</span>
+          <video controls playsinline preload="none" poster="media/cfa/videos/cfa-05-poster.jpg">
+            <source src="media/cfa/videos/cfa-05.mp4" type="video/mp4">
+            <!-- English subtitles, on by themselves as soon as someone presses play (part 7 of site.js makes sure of it). To change the
+                 words, edit them here: %0A is a new line, the numbers are minutes:seconds. They live in the page, not in a file of
+                 their own, so they also work when the page is opened straight from the folder. -->
+            <track kind="subtitles" srclang="en" label="English" default src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00:00.000 --> 00:03.250%0A…valuation reflects the company’s%0Astrong market dominance,%0A%0A00:03.450 --> 00:07.650%0Ahigh potential growth,%0Aand favourable macroeconomic conditions.%0A%0A00:07.750 --> 00:10.800%0AThank you for your time,%0Aand we welcome your questions.%0A">
+          </video>
+        </div>
+        <figcaption>Presenting our investment recommendation</figcaption>
+      </figure>
+    </section>
+
+    <nav class="chapter-end" aria-label="More pages">
+      <a class="ce-prev" href="marketing-intern-cp-all.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Marketing Intern</a>
+      <a class="ce-next" href="grab-cambodia.html">
+        <span class="ce-thumb"><picture><source type="image/avif" srcset="media/optimized/grab/grab-01-480.avif 480w" sizes="86px"><img src="media/optimized/grab/grab-01-800.jpg" srcset="media/optimized/grab/grab-01-800.jpg 800w" sizes="86px" width="3840" height="2880" alt="" loading="lazy" decoding="async" style="object-position: 55% 50%"></picture></span>
+        <span class="ce-text"><span class="ce-label">Next chapter</span><span class="ce-title">Strategy at Grab</span><span class="ce-sub">Grab (Cambodia) Co., Ltd.</span></span>
+        <span class="ce-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-in">
+      <span>&copy; 2026 Rita Ly</span>
+      <p class="site-updated">Website last updated on <time datetime="2026-12-24">24 December 2026</time></p>
+    </div>
+  </footer>
+</div>
+
+<!-- the photo / video viewer used by every gallery on this page -->
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <button class="prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="viewer-box">
+    <video controls playsinline hidden></video>
+    <p class="viewer-cap"></p>
+  </div>
+  <button class="next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+</div>
+
+<script src="assets/js/site.js"></script>
+<i id="page-end" hidden></i>
+</body>
+</html>

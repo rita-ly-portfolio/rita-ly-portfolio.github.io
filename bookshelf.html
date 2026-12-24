@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Bookshelf — RITA LY</title>
+<meta name="description" content="Rita Ly’s bookshelf: the books she is reading, wants to read and has read.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://rita-ly-portfolio.github.io/bookshelf.html">
+<!-- what LinkedIn, Telegram, WhatsApp and Facebook show when someone shares the link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rita Ly’s Portfolio">
+<meta property="og:title" content="My Bookshelf — RITA LY">
+<meta property="og:description" content="Rita Ly’s bookshelf: the books she is reading, wants to read and has read.">
+<meta property="og:url" content="https://rita-ly-portfolio.github.io/bookshelf.html">
+<meta property="og:image" content="https://rita-ly-portfolio.github.io/assets/share.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Rita Ly in her graduation cap, beside the words “Welcome to Rita Ly’s Portfolio”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+  /* runs before the page paints: notes that scripts work and applies the saved light/dark choice. Coming from another
+     page of the site, the last picture of the old page (out of focus, almost gone) stays on the screen until this one is
+     complete (#page-end); then this one comes into focus (part 5 of site.css, part 3 of site.js) */
+  (function (d) {
+    d.classList.add("js");
+    /* the letters and icons come from Google and Cloudflare. On a network where one of them never answers (some offices block them), the
+       page would stay empty: after 3 seconds it shows without them, and they join it if they still come */
+    setTimeout(function () {
+      [].forEach.call(document.querySelectorAll('link[rel="stylesheet"][href^="https:"]'), function (l) {
+        if (l.sheet) return;
+        l.onload = function () { l.onload = null; l.media = "all"; };
+        l.media = "print";
+      });
+    }, 3000);
+    /* dark for everyone, unless this visitor has pressed the sun button before */
+    try { if (localStorage.getItem("theme-choice") === "light") { d.removeAttribute("data-theme"); document.querySelector('meta[name="theme-color"]').content = "#ffffff"; } } catch (e) {}
+    var pressed = false, nav = window.navigation && navigation.activation;      /* pressed: site.js notes it when a link of the site is pressed */
+    try { pressed = sessionStorage.getItem("inside") === "1"; sessionStorage.removeItem("inside"); } catch (e) {}
+    if (pressed || (nav && nav.from)) {
+      d.classList.add("inside");
+      var l = document.createElement("link");
+      l.rel = "expect"; l.href = "#page-end"; l.setAttribute("blocking", "render");
+      document.head.appendChild(l);
+    }
+    if (location.hash.length > 1) d.classList.add("at-place");
+    /* Safari starts the clock of a movement before its first picture is on the screen, and the page would jump in half sharp: there the
+       movement waits until the pictures come regularly (two in a row on time; 0.3s at most) */
+    if (/Apple/.test(navigator.vendor)) {
+      d.classList.add("hold");
+      var began = 0, last = 0, onTime = 0;
+      requestAnimationFrame(function look(t) {
+        onTime = last && t - last < 34 ? onTime + 1 : 0;
+        last = t; began = began || t;
+        if (onTime === 2 || t - began > 300) d.classList.remove("hold"); else requestAnimationFrame(look);
+      });
+    }
+    /* back and forward: there the browser blends the two pages itself, so this one does not come into focus a second time */
+    window.addEventListener("pagereveal", function (e) {
+      d.classList.remove("still");
+      if (!e.viewTransition) return;
+      window.pageMove = e.viewTransition;      /* a press during the movement ends it (site.js, part 3) */
+      d.classList.add("settled");
+    });
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,300..700;1,300..500&amp;display=swap">
+<!-- the same link as on Home, on all six pages: the letters of a page are then already there when it opens from another one. Only the letters a page uses are downloaded -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Khmer:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="pg-books">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="read-progress" aria-hidden="true"></div>
+<div id="topbar" aria-hidden="true"></div>
+
+<!-- RLy monogram + name. Links home with a #hash so the greeting does not replay. -->
+<a href="index.html#about" id="logo" aria-label="Rita Ly, home">
+  <span class="mark" aria-hidden="true"><i>R</i><i>L</i><span class="y">y</span></span>
+  <span class="name">RITA <b>LY</b></span>
+</a>
+
+<button class="soc" id="theme-btn" type="button" aria-label="Switch to light mode" title="Light mode"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+<button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+
+<div id="social">
+  <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+</div>
+
+<nav id="menu" aria-label="Main">
+  <a class="m" href="index.html#about-rita">About Rita</a>
+  <div class="grp">
+    <a class="m" href="index.html#experiences">Professional Experiences</a>
+    <div class="subs">
+      <a class="s s-all" href="index.html#experiences">View all</a>
+      <a class="s" href="marketing-intern-cp-all.html">Marketing Intern</a>
+      <a class="s" href="cfa-research-challenge.html">CFA Research Challenge</a>
+      <a class="s" href="grab-cambodia.html">Strategy at Grab</a>
+    </div>
+  </div>
+  <a class="m" href="index.html#volunteering">Volunteering</a>
+  <a class="m" href="index.html#certifications">Certifications</a>
+  <a class="m active" href="bookshelf.html" aria-current="page">Bookshelf</a>
+  <a class="m" href="travels.html">Travels &amp; Arts</a>
+  <div class="menu-social">
+    <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <main class="stage" id="main">
+
+    <section class="chapter-head">
+      <h1>My Bookshelf</h1>
+    </section>
+
+    <!-- her photo and her words side by side, like the opening of the Marketing page (Rita 2026-12-23). The photo is a film scan, shown whole
+         but for the thin black edge of the film at the very bottom; pressed, it opens in the viewer -->
+    <div class="story" data-gallery>
+      <figure><button class="zoom r-2-3" type="button" data-lightbox data-full="media/optimized/bookshelf/rita-reading-738.jpg"><picture><source type="image/avif" srcset="media/optimized/bookshelf/rita-reading-440.avif 440w, media/optimized/bookshelf/rita-reading-660.avif 660w, media/optimized/bookshelf/rita-reading-738.avif 738w" sizes="(min-width: 620px) 220px, min(calc(100vw - 44px), 460px)"><img src="media/optimized/bookshelf/rita-reading-440.jpg" srcset="media/optimized/bookshelf/rita-reading-440.jpg 440w, media/optimized/bookshelf/rita-reading-738.jpg 738w" sizes="(min-width: 620px) 220px, min(calc(100vw - 44px), 460px)" width="738" height="1127" alt="Rita reading a book in a cane armchair, beside a large monstera plant" fetchpriority="high" decoding="async" style="object-position: 50% 0"></picture></button></figure>
+      <div class="story-text">
+        <p>My reading taste rarely stays in one lane. I enjoy picking up books across all sorts of genres and exploring different ideas, from philosophy and life’s big questions to novels, fiction, and stories that open up new <span class="nb">perspectives.</span></p>
+        <p>I love getting lost in worlds beyond my own, while also finding ways to better understand the world we live in. Whether it’s discovering something thought-provoking, seeing life through a different lens and narratives, or simply appreciating the beauty in the little things, I find something interesting in all kinds of books.</p>
+      </div>
+      <p class="story-more">Here, you’ll find a little bit of everything I’m currently reading, what I’ve read, and all the books I’m looking forward to exploring next.</p>
+    </div>
+
+    <!-- the bookshelf's own note: assets/js/bookshelf.js turns the date into "12 minutes ago" and keeps it right. The date of the whole website is at the bottom of the page -->
+    <p class="shelf-updated wide waiting" id="shelf-updated">This bookshelf was last updated <time datetime="2026-12-24T08:44:54Z">on 24 December 2026</time></p>
+
+    <!-- Everything between the two "books" lines is written by tools/bookshelf_save.py: do not edit it by hand.
+         It is the last saved copy of the shelves. assets/js/bookshelf.js then asks for the newest list, which a small
+         program reads from Goodreads twice an hour, and puts it in place. If that fails, this copy stays. -->
+    <!-- books:start -->
+    <div id="shelves" class="wide" data-synced="2026-12-24T08:44:54Z">
+      <section class="shelf" data-shelf="reading">
+        <div class="shelf-head"><h2>Currently Reading <span class="shelf-count" data-count="1" data-count-of="reading">1</span></h2></div>
+        <div class="shelf-row" role="region" aria-label="Currently Reading"><ul class="books">
+          <li class="book" data-book="124929073|124929073-1680249972.jpg|0"><img class="cover" src="media/bookshelf/124929073-1680249972.jpg" width="312" height="478" alt="The Invisible Leader: ผู้นำล่องหน, by นครินทร์ วนกิจไพบูลย์" loading="lazy" decoding="async" draggable="false"></li>
+        </ul></div>
+      </section>
+      <section class="shelf" data-shelf="read">
+        <div class="shelf-head"><h2>Recently Read <span class="shelf-count" data-count="55" data-count-of="read">55</span></h2></div>
+        <div class="shelf-row" role="region" aria-label="Recently Read"><ul class="books">
+          <li class="book" data-book="123173649|123173649-1677908190.jpg|4"><img class="cover" src="media/bookshelf/123173649-1677908190.jpg" width="400" height="640" alt="Loathing You, by Amina Khan" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="209392005|209392005-1709374707.jpg|4"><img class="cover" src="media/bookshelf/209392005-1709374707.jpg" width="436" height="640" alt="ไม่สนว่าเก่งมาจากไหน, by ทิม พิธา" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="53642699|53642699-1590806892.jpg|5"><img class="cover" src="media/bookshelf/53642699-1590806892.jpg" width="427" height="640" alt="The Mountain Is You: Transforming Self-Sabotage Into Self-Mastery, by Brianna Wiest" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="24702467|24702467-1422305387.jpg|5"><img class="cover" src="media/bookshelf/24702467-1422305387.jpg" width="318" height="462" alt="Aphorisms on Love and Hate, by Friedrich Nietzsche" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="55081951|55081951-1598202289.jpg|0"><img class="cover" src="media/bookshelf/55081951-1598202289.jpg" width="434" height="640" alt="Behind A Perfect Smile, by Chanleakna Chuong" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="61423704|61423704-1657507281.jpg|5"><img class="cover" src="media/bookshelf/61423704-1657507281.jpg" width="360" height="525" alt="งานที่ใช่หาง่ายกว่าที่คิด, by อานนทวงศ์ มฤคพิทักษ์" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="100697520|100697520-1686091505.jpg|5"><img class="cover" src="media/bookshelf/100697520-1686091505.jpg" width="397" height="640" alt="The Way Forward, by Yung Pueblo" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="35959533|35959533-1516197202.jpg|4"><img class="cover" src="media/bookshelf/35959533-1516197202.jpg" width="452" height="640" alt="Politics for Beginners, by Alex Frith" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="tff9f9b17cb||0"><div class="cover plain"><b>សមាធិដើម្បីថាមពលជីវិត</b><small>Noem Chhunny</small></div></li>
+          <li class="book" data-book="62047992|62047992-1671208761.jpg|2"><img class="cover" src="media/bookshelf/62047992-1671208761.jpg" width="425" height="640" alt="Days at the Morisaki Bookshop, by Satoshi Yagisawa" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 2 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="38734902|38734902-1543351169.jpg|5"><img class="cover" src="media/bookshelf/38734902-1543351169.jpg" width="342" height="500" alt="Business For Beginners, by Lara Bryan" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="1572117|1572117-1185353186.jpg|0"><img class="cover" src="media/bookshelf/1572117-1185353186.jpg" width="316" height="500" alt="Great Expectations, by Clare West" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="49083463|49083463-1595213545.jpg|5"><img class="cover" src="media/bookshelf/49083463-1595213545.jpg" width="284" height="400" alt="Economics for Beginners, by Lara Bryan" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="1617|1617-1709507006.jpg|4"><img class="cover" src="media/bookshelf/1617-1709507006.jpg" width="425" height="640" alt="Night, by Elie Wiesel" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="22822858|22822858-1446469353.jpg|5"><img class="cover" src="media/bookshelf/22822858-1446469353.jpg" width="421" height="640" alt="A Little Life, by Hanya Yanagihara" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="52062171|52062171-1583034676.jpg|2"><img class="cover" src="media/bookshelf/52062171-1583034676.jpg" width="422" height="640" alt="A New Sun Rises Over the Old Land: A Novel of Sihanouk’s Cambodia, by Suon Sorin" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 2 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="197027786|197027786-1692208980.jpg|4"><img class="cover" src="media/bookshelf/197027786-1692208980.jpg" width="417" height="600" alt="The Twenties&#x27; ache, by อรัชพร โภคินภากร" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="23215085|23215085-1410834894.jpg|2"><img class="cover" src="media/bookshelf/23215085-1410834894.jpg" width="318" height="469" alt="Tum Teav: A Translation and Analysis of a Cambodian Literary Classic, by George Chigas" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 2 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="32620332|32620332-1664458703.jpg|5"><img class="cover" src="media/bookshelf/32620332-1664458703.jpg" width="424" height="640" alt="The Seven Husbands of Evelyn Hugo, by Taylor Jenkins Reid" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="1607446|1607446-1440320977.jpg|5"><img class="cover" src="media/bookshelf/1607446-1440320977.jpg" width="323" height="499" alt="The Five Secrets You Must Discover Before You Die, by John B. Izzo" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="783127|783127-1442369818.jpg|0"><img class="cover" src="media/bookshelf/783127-1442369818.jpg" width="326" height="500" alt="The 7 Habits of Highly Effective Teens: The Ultimate Teenage Success Guide, by Sean Covey" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="44150384|44150384-1570974703.jpg|5"><img class="cover" src="media/bookshelf/44150384-1570974703.jpg" width="420" height="640" alt="7 Secrets to Investing Like Warren Buffett, by Mary Buffett" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="39289672|39289672-1521131709.jpg|0"><img class="cover" src="media/bookshelf/39289672-1521131709.jpg" width="299" height="500" alt="Hollywood Level 1 Factfiles Oxford Bookworms Library, by Janet Hardy-Gould" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="150865|150865-1172219658.jpg|0"><img class="cover" src="media/bookshelf/150865-1172219658.jpg" width="388" height="500" alt="Titanic, by Tim Vicary" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="8529|8529-1388265764.jpg|0"><img class="cover" src="media/bookshelf/8529-1388265764.jpg" width="293" height="475" alt="Reflex, by Dick Francis" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="1985416|1985416-1607101557.jpg|0"><img class="cover" src="media/bookshelf/1985416-1607101557.jpg" width="284" height="400" alt="The customs of Cambodia, by Zhou Daguan" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="32468495|32468495-1475674294.jpg|4"><img class="cover" src="media/bookshelf/32468495-1475674294.jpg" width="324" height="500" alt="Pillow Thoughts, by Courtney Peppernell" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="42785088|42785088-1553610009.jpg|4"><img class="cover" src="media/bookshelf/42785088-1553610009.jpg" width="400" height="640" alt="Mending the Mind, by Courtney Peppernell" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="114737|114737-1441506303.jpg|3"><img class="cover" src="media/bookshelf/114737-1441506303.jpg" width="300" height="445" alt="It&#x27;s Not How Good You Are, It&#x27;s How Good You Want To Be, by Paul Arden" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 3 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="4865|4865-1442726934.jpg|2"><img class="cover" src="media/bookshelf/4865-1442726934.jpg" width="410" height="640" alt="How to Win Friends &amp; Influence People, by Dale Carnegie" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 2 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="33208115|33208115-1499862908.jpg|3"><img class="cover" src="media/bookshelf/33208115-1499862908.jpg" width="420" height="640" alt="Love Her Wild, by Atticus ." loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 3 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="41881472|41881472-1581527774.jpg|4"><img class="cover" src="media/bookshelf/41881472-1581527774.jpg" width="319" height="500" alt="The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness, by Morgan Housel" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="55851105|55851105-1604600954.jpg|2"><img class="cover" src="media/bookshelf/55851105-1604600954.jpg" width="447" height="640" alt="ជួបគ្នា១៥ឆ្នាំក្រោយ/See You In 15 Years, by Manith J." loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 2 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="33133393||5"><div class="cover plain"><b>ONE MISSION: Something you knew isn&#x27;t something you know</b><small>Manith J.</small></div><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="34611871|34611871-1489735136.jpg|5"><img class="cover" src="media/bookshelf/34611871-1489735136.jpg" width="445" height="640" alt="ONE MISSION: Inner Slave, by Manith J." loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="36215278|36215278-1505039188.jpg|5"><img class="cover" src="media/bookshelf/36215278-1505039188.jpg" width="447" height="640" alt="The Lake House/ផ្ទះកណ្ដាលបឹង, by Manith J." loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="55782639|55782639-1606923742.jpg|2"><img class="cover" src="media/bookshelf/55782639-1606923742.jpg" width="467" height="640" alt="Set Boundaries, Find Peace: A Guide to Reclaiming Yourself, by Nedra Glover Tawwab" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 2 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="1303|1303-1694722764.jpg|3"><img class="cover" src="media/bookshelf/1303-1694722764.jpg" width="450" height="640" alt="The 48 Laws of Power, by Robert Greene" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 3 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="8215872|8215872-1328317059.jpg|5"><img class="cover" src="media/bookshelf/8215872-1328317059.jpg" width="184" height="280" alt="Being in Love: How to Love with Awareness and Relate Without Fear, by Osho" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="t157a9f5d0a||0"><div class="cover plain"><b>Lionhearted</b><small>Luy Ung Techhong</small></div></li>
+          <li class="book" data-book="teeeae840c4||0"><div class="cover plain"><b>Kampuchea rocks</b><small>Techhong Luy Ung</small></div></li>
+          <li class="book" data-book="28257707|28257707-1465761302.jpg|5"><img class="cover" src="media/bookshelf/28257707-1465761302.jpg" width="267" height="400" alt="The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life, by Mark Manson" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="29864343|29864343-1493727003.jpg|5"><img class="cover" src="media/bookshelf/29864343-1493727003.jpg" width="421" height="640" alt="Rich People Problems, by Kevin Kwan" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="16085481|16085481-1364852559.jpg|5"><img class="cover" src="media/bookshelf/16085481-1364852559.jpg" width="313" height="475" alt="Crazy Rich Asians, by Kevin Kwan" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="22674105|22674105-1419179404.jpg|5"><img class="cover" src="media/bookshelf/22674105-1419179404.jpg" width="263" height="400" alt="China Rich Girlfriend, by Kevin Kwan" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="37767119|37767119-1514564197.jpg|5"><img class="cover" src="media/bookshelf/37767119-1514564197.jpg" width="332" height="500" alt="13 Things Mentally Strong People Don&#x27;t Do: Take Back Your Power, Embrace Change, Face Your Fears, and Train Your Brain for Happiness and Success, by Amy Morin" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 5 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="40121378|40121378-1655988385.jpg|4"><img class="cover" src="media/bookshelf/40121378-1655988385.jpg" width="311" height="471" alt="Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones, by James Clear" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+          <li class="book" data-book="40398728|40398728-1528258078.jpg|4"><img class="cover" src="media/bookshelf/40398728-1528258078.jpg" width="313" height="500" alt="Pillow Thoughts II: Healing the Heart, by Courtney Peppernell" loading="lazy" decoding="async" draggable="false"><span class="stars" role="img" aria-label="My rating: 4 out of 5"><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star off" aria-hidden="true"></i></span></li>
+        </ul></div>
+      </section>
+      <section class="shelf" data-shelf="want">
+        <div class="shelf-head"><h2>Want to Read <span class="shelf-count" data-count="34" data-count-of="want">34</span></h2></div>
+        <div class="shelf-row" role="region" aria-label="Want to Read"><ul class="books">
+          <li class="book" data-book="17607|17607-1757107647.jpg|0"><img class="cover" src="media/bookshelf/17607-1757107647.jpg" width="415" height="640" alt="All About Love: New Visions, by bell hooks" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="6900|6900-1423763749.jpg|0"><img class="cover" src="media/bookshelf/6900-1423763749.jpg" width="304" height="475" alt="Tuesdays with Morrie: An Old Man, a Young Man, and Life&#x27;s Greatest Lesson, by Mitch Albom" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="197144545|197144545-1692845844.jpg|0"><img class="cover" src="media/bookshelf/197144545-1692845844.jpg" width="421" height="640" alt="Lies and Weddings, by Kevin Kwan" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="27793819|27793819-1447193500.jpg|0"><img class="cover" src="media/bookshelf/27793819-1447193500.jpg" width="320" height="500" alt="Madonna in a Fur Coat, by Sabahattin Ali" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="252705579|252705579-1779779890.jpg|0"><img class="cover" src="media/bookshelf/252705579-1779779890.jpg" width="440" height="640" alt="อยากเป็นคนธรรมดา ไม่ต้องอ่าน, by CK Cheong" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="80336|80336-1789738646.jpg|0"><img class="cover" src="media/bookshelf/80336-1789738646.jpg" width="429" height="640" alt="Distinction, by Pierre Bourdieu" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="36336078|36336078-1519203520.jpg|0"><img class="cover" src="media/bookshelf/36336078-1519203520.jpg" width="417" height="640" alt="Call Me By Your Name, by André Aciman" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="905|905-1750018611.jpg|0"><img class="cover" src="media/bookshelf/905-1750018611.jpg" width="412" height="640" alt="The Inner Game of Tennis: The Classic Guide to the Mental Side of Peak Performance, by W. Timothy Gallwey" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="50623864|50623864-1584633432.jpg|0"><img class="cover" src="media/bookshelf/50623864-1584633432.jpg" width="421" height="640" alt="The Invisible Life of Addie LaRue, by V.E. Schwab" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="223296322|223296322-1757336155.jpg|0"><img class="cover" src="media/bookshelf/223296322-1757336155.jpg" width="424" height="640" alt="Manage Yourself to Lead Others: Why Great Leadership Begins with Self-Understanding, by Margaret C. Andrews" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="242590342|242590342-1760062298.jpg|0"><img class="cover" src="media/bookshelf/242590342-1760062298.jpg" width="436" height="640" alt="The Future of Thailand อนาคตประเทศไทย, by พิธา ลิ้มเจริญรัตน์" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="235278413|235278413-1748501441.jpg|0"><img class="cover" src="media/bookshelf/235278413-1748501441.jpg" width="441" height="640" alt="The almost prime minister, by พิธา ลิ้มเจริญรัตน์" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="18144590|18144590-1654371463.jpg|0"><img class="cover" src="media/bookshelf/18144590-1654371463.jpg" width="423" height="640" alt="The Alchemist, by Paulo Coelho" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="75715117|75715117-1673383464.jpg|0"><img class="cover" src="media/bookshelf/75715117-1673383464.jpg" width="255" height="391" alt="Sunburn, by Chloe Michelle Howarth" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="220817728|220817728-1730469032.jpg|0"><img class="cover" src="media/bookshelf/220817728-1730469032.jpg" width="421" height="640" alt="Atmosphere, by Taylor Jenkins Reid" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="13136124|13136124-1621252368.jpg|0"><img class="cover" src="media/bookshelf/13136124-1621252368.jpg" width="260" height="400" alt="The Dealmaker: Lessons from a Life in Private Equity, by Guy Hands" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="40539136|40539136-1555155235.jpg|0"><img class="cover" src="media/bookshelf/40539136-1555155235.jpg" width="418" height="640" alt="Lie With Me, by Philippe Besson" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="13238705|13238705-1349156281.jpg|0"><img class="cover" src="media/bookshelf/13238705-1349156281.jpg" width="317" height="475" alt="Why &quot;A&quot; Students Work for &quot;C&quot; Students and &quot;B&quot; Students Work for the Government: Rich Dad&#x27;s Guide to Financial Education for Parents, by Robert T. Kiyosaki" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="1772910|1772910-1450699039.jpg|0"><img class="cover" src="media/bookshelf/1772910-1450699039.jpg" width="318" height="474" alt="White Nights, by Fyodor Dostoevsky" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="41150487|41150487-1566742512.jpg|0"><img class="cover" src="media/bookshelf/41150487-1566742512.jpg" width="417" height="640" alt="Red, White &amp; Royal Blue, by Casey McQuiston" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="56623597|56623597-1611556648.jpg|0"><img class="cover" src="media/bookshelf/56623597-1611556648.jpg" width="285" height="400" alt="Healing Is the New High: A Guide to Overcoming Emotional Turmoil and Finding Freedom: THE #1 SUNDAY TIMES BESTSELLER, by Vex King" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="30780006|30780006-1579340833.jpg|0"><img class="cover" src="media/bookshelf/30780006-1579340833.jpg" width="459" height="640" alt="The Things You Can See Only When You Slow Down: How to Be Calm in a Busy World, by Haemin Sunim" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="4015896|4015896-1349127694.jpg|0"><img class="cover" src="media/bookshelf/4015896-1349127694.jpg" width="284" height="400" alt="The Concise 33 Strategies Of War, by Robert Greene" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="55922538|55922538-1605627401.jpg|0"><img class="cover" src="media/bookshelf/55922538-1605627401.jpg" width="354" height="499" alt="The Concise Laws of Human Nature, by Robert Greene" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="21192565|21192565-1394298376.jpg|0"><img class="cover" src="media/bookshelf/21192565-1394298376.jpg" width="318" height="456" alt="The Concise Mastery, by Robert Greene" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="23692271|23692271-1703329310.jpg|0"><img class="cover" src="media/bookshelf/23692271-1703329310.jpg" width="421" height="640" alt="Sapiens: A Brief History of Humankind, by Yuval Noah Harari" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="7108725|7108725-1360936414.jpg|0"><img class="cover" src="media/bookshelf/7108725-1360936414.jpg" width="265" height="400" alt="Start with Why: How Great Leaders Inspire Everyone to Take Action, by Simon Sinek" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="2493|2493-1327942880.jpg|0"><img class="cover" src="media/bookshelf/2493-1327942880.jpg" width="295" height="475" alt="The Time Machine, by H.G. Wells" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="49994260|49994260-1577478589.jpg|0"><img class="cover" src="media/bookshelf/49994260-1577478589.jpg" width="333" height="500" alt="Limitless: Upgrade Your Brain, Learn Anything Faster, and Unlock Your Exceptional Life, by Jim Kwik" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="54785515|54785515-1627425434.jpg|0"><img class="cover" src="media/bookshelf/54785515-1627425434.jpg" width="417" height="640" alt="Four Thousand Weeks: Time Management for Mortals, by Oliver Burkeman" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="11208933|11208933-1328107379.jpg|0"><img class="cover" src="media/bookshelf/11208933-1328107379.jpg" width="197" height="280" alt="The Why Cafe, by John P. Strelecky" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="39101777|39101777-1583763517.jpg|0"><img class="cover" src="media/bookshelf/39101777-1583763517.jpg" width="640" height="640" alt="Surrounded by Idiots, by Thomas Erikson" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="52529|52529-1659289885.jpg|0"><img class="cover" src="media/bookshelf/52529-1659289885.jpg" width="310" height="400" alt="The Secret, by Rhonda Byrne" loading="lazy" decoding="async" draggable="false"></li>
+          <li class="book" data-book="69571|69571-1757619021.jpg|0"><img class="cover" src="media/bookshelf/69571-1757619021.jpg" width="390" height="640" alt="Rich Dad Poor Dad: What the Rich Teach Their Kids About Money—That the Poor and Middle Class Do Not!, by Robert T. Kiyosaki" loading="lazy" decoding="async" draggable="false"></li>
+        </ul></div>
+      </section>
+    </div>
+    <!-- books:end -->
+
+    <nav class="chapter-end" aria-label="More pages">
+      <a class="ce-prev" href="index.html#certifications"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Certifications</a>
+      <a class="ce-next" href="travels.html">
+        <span class="ce-thumb ce-globe"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i></span>
+        <span class="ce-text"><span class="ce-label">Next chapter</span><span class="ce-title">My Travels &amp; Arts</span></span>
+        <span class="ce-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-in">
+      <span>&copy; 2026 Rita Ly</span>
+      <p class="site-updated">Website last updated on <time datetime="2026-12-24">24 December 2026</time></p>
+    </div>
+  </footer>
+</div>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <button class="prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="viewer-box">
+    <video controls playsinline hidden></video>
+    <p class="viewer-cap"></p>
+  </div>
+  <button class="next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+</div>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/bookshelf.js"></script>
+<script src="assets/js/globe.js"></script>
+<i id="page-end" hidden></i>
+</body>
+</html>

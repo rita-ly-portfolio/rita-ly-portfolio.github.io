@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITA LY</title>
+<meta name="description" content="Rita Ly, business strategist in Phnom Penh, Cambodia: experiences, professional journey, volunteering and certifications.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://rita-ly-portfolio.github.io/">
+<!-- what LinkedIn, Telegram, WhatsApp and Facebook show when someone shares the link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rita Ly’s Portfolio">
+<meta property="og:title" content="Rita Ly’s Portfolio">
+<meta property="og:description" content="Business Strategist | Growth &amp; Innovation Enthusiast">
+<meta property="og:url" content="https://rita-ly-portfolio.github.io/">
+<meta property="og:image" content="https://rita-ly-portfolio.github.io/assets/share.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Rita Ly in her graduation cap, beside the words “Welcome to Rita Ly’s Portfolio”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+  /* runs before the page paints: notes that scripts work and applies the saved light/dark choice. Coming from another
+     page of the site, the last picture of the old page (out of focus, almost gone) stays on the screen until this one is
+     complete (#page-end); then this one comes into focus (part 5 of site.css, part 3 of site.js) */
+  (function (d) {
+    d.classList.add("js");
+    /* the letters and icons come from Google and Cloudflare. On a network where one of them never answers (some offices block them), the
+       page would stay empty: after 3 seconds it shows without them, and they join it if they still come */
+    setTimeout(function () {
+      [].forEach.call(document.querySelectorAll('link[rel="stylesheet"][href^="https:"]'), function (l) {
+        if (l.sheet) return;
+        l.onload = function () { l.onload = null; l.media = "all"; };
+        l.media = "print";
+      });
+    }, 3000);
+    /* dark for everyone, unless this visitor has pressed the sun button before */
+    try { if (localStorage.getItem("theme-choice") === "light") { d.removeAttribute("data-theme"); document.querySelector('meta[name="theme-color"]').content = "#ffffff"; } } catch (e) {}
+    var calm = false;
+    try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    /* the greeting plays once per visit: not when arriving at a #section, not after it has played,
+       and not for people who ask their device to reduce motion */
+    var greet = false;
+    try { greet = !location.hash && sessionStorage.getItem("greeted") !== "1" && !calm; } catch (e) {}
+    if (greet) d.classList.add("greeting-on", "intro");
+    else d.classList.add("no-greet");
+    var pressed = false, nav = window.navigation && navigation.activation;      /* pressed: site.js notes it when a link of the site is pressed */
+    try { pressed = sessionStorage.getItem("inside") === "1"; sessionStorage.removeItem("inside"); } catch (e) {}
+    if (pressed || (nav && nav.from)) {
+      d.classList.add("inside");
+      var l = document.createElement("link");
+      l.rel = "expect"; l.href = "#page-end"; l.setAttribute("blocking", "render");
+      document.head.appendChild(l);
+    }
+    if (location.hash.length > 1) d.classList.add("at-place");
+    /* Safari starts the clock of a movement before its first picture is on the screen, and the page would jump in half sharp: there the
+       movement waits until the pictures come regularly (two in a row on time; 0.3s at most) */
+    if (/Apple/.test(navigator.vendor)) {
+      d.classList.add("hold");
+      var began = 0, last = 0, onTime = 0;
+      requestAnimationFrame(function look(t) {
+        onTime = last && t - last < 34 ? onTime + 1 : 0;
+        last = t; began = began || t;
+        if (onTime === 2 || t - began > 300) d.classList.remove("hold"); else requestAnimationFrame(look);
+      });
+    }
+    /* back and forward: there the browser blends the two pages itself, so this one does not come into focus a second time */
+    window.addEventListener("pagereveal", function (e) {
+      d.classList.remove("still");
+      if (!e.viewTransition) return;
+      window.pageMove = e.viewTransition;      /* a press during the movement ends it (site.js, part 3) */
+      d.classList.add("settled");
+    });
+  })(document.documentElement);
+</script>
+<noscript><style>#greeting { display: none; }</style></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,300..700;1,300..500&amp;display=swap">
+<!-- the first live site's fonts: Caveat (greeting), Cormorant Garamond and Inter (logo, interests, languages, the Professional Experiences opening) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Khmer:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="pg-home">
+
+<!-- Multilingual greeting, in the first live site's lettering (Caveat): Khmer, Thai, Malay, Arabic, French, German,
+     Mandarin, English, then "Nice to meet you here!" and the smile. The words and their timing are in part 4 of
+     assets/js/site.js. Then the white page opens like a pair of cloth curtains. The logo stands in its corner all the while. -->
+<div id="greeting">
+  <span class="cur cur-l" aria-hidden="true"></span>
+  <span class="cur cur-r" aria-hidden="true"></span>
+  <span class="seam" aria-hidden="true"></span>
+  <span id="greet-word" aria-hidden="true"></span>
+  <button id="greet-skip" type="button">click to skip</button>
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="read-progress" aria-hidden="true"></div>
+<div id="topbar" aria-hidden="true"></div>
+
+<!-- RLy monogram + name. Links home with a #hash so the greeting does not replay. -->
+<a href="#about" id="logo" aria-label="Rita Ly, home">
+  <span class="mark" aria-hidden="true"><i>R</i><i>L</i><span class="y">y</span></span>
+  <span class="name">RITA <b>LY</b></span>
+</a>
+
+<button class="soc" id="theme-btn" type="button" aria-label="Switch to light mode" title="Light mode"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+<button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+
+<div id="social">
+  <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+</div>
+
+<nav id="menu" aria-label="Main">
+  <a class="m active" href="#about-rita">About Rita</a>
+  <div class="grp">
+    <a class="m" href="#experiences">Professional Experiences</a>
+    <div class="subs">
+      <a class="s s-all" href="#experiences">View all</a>
+      <a class="s" href="marketing-intern-cp-all.html">Marketing Intern</a>
+      <a class="s" href="cfa-research-challenge.html">CFA Research Challenge</a>
+      <a class="s" href="grab-cambodia.html">Strategy at Grab</a>
+    </div>
+  </div>
+  <a class="m" href="#volunteering">Volunteering</a>
+  <a class="m" href="#certifications">Certifications</a>
+  <a class="m" href="bookshelf.html">Bookshelf</a>
+  <a class="m" href="travels.html">Travels &amp; Arts</a>
+  <div class="menu-social">
+    <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <main class="stage" id="main">
+
+    <!-- 01 · ABOUT -->
+    <section id="about" class="hero">
+      <p class="eyebrow">Welcome to</p>
+      <h1>Rita Ly<span class="hero-s">’s</span></h1>
+      <p class="hero-sub">Portfolio</p>
+      <p class="hero-role">Business Strategist <span aria-hidden="true">|</span> Growth &amp; Innovation Enthusiast</p>
+      <p class="hero-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Phnom Penh, Cambodia<span class="hero-time" hidden><span class="ht-line" aria-hidden="true">|</span><i class="fa-solid fa-clock" aria-hidden="true"></i><time id="cambodia-time"></time> local time (GMT+7)</span></p>
+
+      <div class="rule" aria-hidden="true"></div>
+
+      <h2 class="about-title" id="about-rita">About Rita</h2>
+      <div class="about-flow">
+        <figure class="about-photo">
+          <picture><source type="image/avif" srcset="media/optimized/about/rita-480.avif 480w, media/optimized/about/rita-800.avif 800w, media/optimized/about/rita-1200.avif 1200w, media/optimized/about/rita-1600.avif 1600w" sizes="(min-width: 620px) 264px, min(calc(120vw - 64px), 408px)"><img src="media/optimized/about/rita-480.jpg" srcset="media/optimized/about/rita-480.jpg 480w, media/optimized/about/rita-800.jpg 800w, media/optimized/about/rita-1200.jpg 1200w, media/optimized/about/rita-1600.jpg 1600w" sizes="(min-width: 620px) 264px, min(calc(120vw - 64px), 408px)" width="1600" height="2000" alt="Rita Ly in her University of Arizona graduation stole" fetchpriority="high" decoding="async"></picture>
+        </figure>
+        <div class="about-side">
+        <p>Rita is a business-minded individual passionate about exploring innovative business models, driving strategic initiatives, and identifying growth opportunities that create meaningful impact.</p>
+        <p>She is particularly motivated by initiatives that foster economic empowerment and create lasting value for <span class="nb">communities.</span></p>
+        </div>
+        <p class="about-after">This website brings together a little of who she is, both professionally and personally. Beyond her projects, achievements, and professional experiences, you’re also welcome to explore her personal interests, passions, and the little things she enjoys outside of work. Feel free to take a look around and get to know a little more about her along the <span class="nowrap-end">way! <svg class="text-smile" role="img" aria-label="smiling face" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="22" cy="22" r="19"/><path d="M13.5 25.5c2.7 3.4 5.5 5.1 8.5 5.1s5.8-1.7 8.5-5.1"/><circle cx="15.5" cy="17.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="28.5" cy="17.5" r="1.5" fill="currentColor" stroke="none"/></svg></span></p>
+      </div>
+
+      <!-- interests + languages: the first live site's own, unchanged -->
+      <div class="interests" aria-label="Personal interests">
+        <span class="int-label">Personal<b>Interests</b></span>
+        <div class="int-track">
+          <div class="int-belt">
+          <ul class="int-list"><li><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Community-focused Initiatives</li><li><i class="fa-solid fa-chess-knight" aria-hidden="true"></i>Strategy &amp; Innovations</li><li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Financial Investments</li><li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Communication Arts</li><li><i class="fa-solid fa-language" aria-hidden="true"></i>Languages</li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i>Education</li><li><i class="fa-solid fa-person-running" aria-hidden="true"></i>Sports</li></ul>
+          <ul class="int-list" aria-hidden="true"><li><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Community-focused Initiatives</li><li><i class="fa-solid fa-chess-knight" aria-hidden="true"></i>Strategy &amp; Innovations</li><li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Financial Investments</li><li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>Communication Arts</li><li><i class="fa-solid fa-language" aria-hidden="true"></i>Languages</li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i>Education</li><li><i class="fa-solid fa-person-running" aria-hidden="true"></i>Sports</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="langs" aria-label="Languages">
+        <span class="int-label">Spoken<b>Languages</b></span>
+        <ul class="lang-list">
+          <li class="lang">
+            <span class="lg-native" lang="km">ខ្មែរ</span>
+            <span class="lg-name">Central Khmer</span>
+            <span class="lg-level">Native or bilingual</span>
+            <span class="meter" role="img" aria-label="Central Khmer: Native or bilingual proficiency, 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          </li>
+          <li class="lang">
+            <span class="lg-native" lang="en">English</span>
+            <span class="lg-name">English</span>
+            <span class="lg-level">Full professional</span>
+            <span class="meter" role="img" aria-label="English: Full professional proficiency, 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          </li>
+          <li class="lang">
+            <span class="lg-native" lang="th">ไทย</span>
+            <span class="lg-name">Thai</span>
+            <span class="lg-level">Limited working</span>
+            <span class="meter" role="img" aria-label="Thai: Limited working proficiency, 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCES: first the perspective they add up to, then the timeline, oldest to
+         newest. Each story faces its photograph; the two degrees share one stop with the portrait between them. -->
+    <section id="experiences" class="chapter wide">
+      <header class="chapter-head">
+        <h2>Professional Experiences</h2>
+      </header>
+
+      <div id="perspective" class="statement">
+        <p class="st-text"><span class="st-lead">Bringing all these experiences together has shaped <em>the way Rita understands and approaches business.</em></span> <span class="st-more">From starting as a business student to getting involved in different practical experiences, each opportunity has given her a different perspective on how businesses <b>operate</b>, <b>grow</b>, and <b>create value</b>.</span></p>
+      </div>
+
+      <div id="journey" class="journey">
+        <div class="track" data-track="journey" data-gallery>
+
+          <div class="j-year" data-stop><span class="stop-anchor" aria-hidden="true"></span><b>2022</b></div>
+
+          <article class="j-photo photo-right" data-stop>
+            <span class="j-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span><span class="j-tag">Award</span>
+            <button class="j-shot r-3-2" type="button" data-lightbox data-full="media/optimized/journey/business-model-competition-2560.jpg" data-cap="AUPP Business Model Competition, April 2022"><picture><source type="image/avif" srcset="media/optimized/journey/business-model-competition-480.avif 480w, media/optimized/journey/business-model-competition-800.avif 800w, media/optimized/journey/business-model-competition-1200.avif 1200w, media/optimized/journey/business-model-competition-1600.avif 1600w, media/optimized/journey/business-model-competition-2048.avif 2048w, media/optimized/journey/business-model-competition-2560.avif 2560w, media/optimized/journey/business-model-competition-3840.avif 3840w" sizes="(min-width: 688px) 378px, min(calc(100vw - 90px), 460px)"><img src="media/optimized/journey/business-model-competition-800.jpg" srcset="media/optimized/journey/business-model-competition-800.jpg 800w, media/optimized/journey/business-model-competition-1600.jpg 1600w, media/optimized/journey/business-model-competition-2560.jpg 2560w" sizes="(min-width: 688px) 378px, min(calc(100vw - 90px), 460px)" width="3840" height="2560" alt="The team presenting on stage at the AUPP Business Model Competition" loading="lazy" decoding="async"></picture></button>
+            <div class="j-text">
+              <p class="j-when">Feb – Apr 2022 <span class="j-type"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Award</span></p>
+              <h4 class="j-title">AUPP Business Club Competition</h4>
+              <p class="j-role">Chief Executive Officer <span class="j-more"><b>Top 3</b></span></p>
+              <p class="j-story"><span class="snt">During her university years, while learning business theories in the classroom, she also had the opportunity to put her knowledge into practice by developing a unique business model that was new to the <span class="nb">Cambodian</span> market and different from what was commonly seen in other markets.</span> <span class="snt">She led a team in a <span class="nb">Business</span> Model <span class="nb">Competition,</span> where they achieved a <strong class="drawn">Top 3<svg viewBox="0 0 48 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 4.2C9 2.2 17 1.8 25 2.4c7.5 .6 14 .5 21.5 -.9"/><path pathLength="1" d="M5 8.3c8 -2.2 16 -2.7 23.5 -1.9 5 .5 9.5 .3 14 -.7"/></svg></strong> finish.</span></p>
+            </div>
+          </article>
+
+          <div class="j-duo">
+            <article class="j-item right" data-stop>
+              <span class="j-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span><span class="j-tag">Experience</span>
+              <div class="j-text">
+                <p class="j-when">Feb 2022 – Mar 2023 <span class="j-type"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Experience</span></p>
+                <h4 class="j-title">Student Tutor</h4>
+                <p class="j-role">American University of Phnom&nbsp;Penh <span class="j-more">Freelance</span></p>
+              </div>
+            </article>
+
+            <div class="j-year" data-stop><span class="stop-anchor" aria-hidden="true"></span><b>2023</b></div>
+
+            <article class="j-item left" data-stop>
+              <span class="j-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span><span class="j-tag">Experience</span>
+              <div class="j-text">
+                <p class="j-when">Apr 2023 – Feb 2025 <span class="j-type"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Experience</span></p>
+                <h4 class="j-title">Operations Assistant</h4>
+                <p class="j-role">Kim Thavy Construction Material <span class="j-more">Part‑time</span></p>
+                <p class="j-story"><span class="snt">She also gained hands-on experience as a <span class="nb">part-time</span> <span class="nb">Operations</span> Assistant in a wholesale and retail business alongside her university studies.</span> <span class="snt">Through her involvement in <span class="nb">day-to-</span>day operations, from inventory and pricing coordination to sales and order fulfillment, she gained firsthand experience in understanding how different parts of a business come together and operate from one stage to another.</span></p>
+              </div>
+            </article>
+          </div>
+
+          <div class="j-year" data-stop><span class="stop-anchor" aria-hidden="true"></span><b>2024</b></div>
+
+          <article class="j-photo photo-left" data-stop>
+            <span class="j-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span><span class="j-tag">Experience</span>
+            <button class="j-shot r-3-4" type="button" data-lightbox data-full="media/optimized/journey/marketing-intern-2560.jpg" data-cap="With the marketing team at 7-Eleven Cambodia, July 2024"><picture><source type="image/avif" srcset="media/optimized/journey/marketing-intern-480.avif 480w, media/optimized/journey/marketing-intern-800.avif 800w, media/optimized/journey/marketing-intern-1200.avif 1200w, media/optimized/journey/marketing-intern-1600.avif 1600w, media/optimized/journey/marketing-intern-2048.avif 2048w, media/optimized/journey/marketing-intern-2560.avif 2560w, media/optimized/journey/marketing-intern-4032.avif 4032w" sizes="(min-width: 688px) 673px, min(calc(178vw - 160px), 818px)"><img src="media/optimized/journey/marketing-intern-800.jpg" srcset="media/optimized/journey/marketing-intern-800.jpg 800w, media/optimized/journey/marketing-intern-1600.jpg 1600w, media/optimized/journey/marketing-intern-2560.jpg 2560w" sizes="(min-width: 688px) 673px, min(calc(178vw - 160px), 818px)" width="4032" height="3024" alt="Rita and the marketing team at 7-Eleven Cambodia with her internship certificate" loading="lazy" decoding="async" style="object-position: 49% 50%"></picture></button>
+            <div class="j-text">
+              <p class="j-when">Jun – Jul 2024 <span class="j-type"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Experience</span></p>
+              <h4 class="j-title"><a href="marketing-intern-cp-all.html">Marketing Intern</a></h4>
+              <p class="j-role"><span class="j-one">CP ALL (CAMBODIA) CO., LTD.&nbsp;- <span class="nb">7-Eleven Cambodia</span></span></p>
+              <p class="j-story"><span class="snt">She also had the opportunity to explore the digital side of business through her marketing internship at <span class="nb">7-Eleven</span> <span class="nb">Cambodia.</span></span> <span class="snt">This experience helped her understand the growing value of digital marketing, creative design, and audience engagement in today’s digital world.</span></p>
+              <a class="btn" href="marketing-intern-cp-all.html">See more of my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="j-photo photo-right" data-stop>
+            <span class="j-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span><span class="j-tag">Award</span>
+            <button class="j-shot r-3-4" type="button" data-lightbox data-full="media/optimized/cfa/cfa-03-2560.jpg" data-cap="Receiving the First Runner-Up award on stage"><picture><source type="image/avif" srcset="media/optimized/cfa/cfa-03-480.avif 480w, media/optimized/cfa/cfa-03-800.avif 800w, media/optimized/cfa/cfa-03-1200.avif 1200w, media/optimized/cfa/cfa-03-1600.avif 1600w, media/optimized/cfa/cfa-03-2048.avif 2048w, media/optimized/cfa/cfa-03-2560.avif 2560w, media/optimized/cfa/cfa-03-3840.avif 3840w" sizes="(min-width: 688px) 757px, min(calc(200vw - 180px), 920px)"><img src="media/optimized/cfa/cfa-03-800.jpg" srcset="media/optimized/cfa/cfa-03-800.jpg 800w, media/optimized/cfa/cfa-03-1600.jpg 1600w, media/optimized/cfa/cfa-03-2560.jpg 2560w" sizes="(min-width: 688px) 757px, min(calc(200vw - 180px), 920px)" width="3840" height="2560" alt="Receiving the First Runner-Up award on stage at the CFA Research Challenge" loading="lazy" decoding="async" style="object-position: 45% 50%"></picture></button>
+            <div class="j-text">
+              <p class="j-when">Oct 2024 – Feb 2025 <span class="j-type"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Award</span></p>
+              <h4 class="j-title"><a href="cfa-research-challenge.html">CFA Research Challenge</a></h4>
+              <p class="j-role">Equity Research Analyst <span class="j-more"><b>First Runner-Up</b></span></p>
+              <p class="j-story"><span class="snt">Her interest in analytical and strategic thinking developed further through the CFA <span class="nb">Research</span> <span class="nb">Challenge,</span> where her team placed <strong class="drawn">First Runner-Up<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 4.4C18 2.4 38 1.7 60 2.3c20 .6 39 .7 58.5 -1"/><path pathLength="1" d="M9 8.4c20 -2.3 42 -2.9 62 -2.1 14 .5 26 .4 37 -.6"/></svg></strong> after conducting in-depth equity research and financial analysis on a publicly listed <span class="nb">Cambodian</span> company.</span> <span class="snt">Working with data, evaluating business performance, identifying potential risks, and developing investment recommendations strengthened her ability to turn complex information into useful business <span class="nb">insights.</span></span> <span class="snt">These skills became valuable when she joined Grab <span class="nb">Cambodia</span> as a <span class="nb">Strategy</span> <span class="nb">Specialist</span> shortly after <span class="nb">graduating.</span></span></p>
+              <a class="btn" href="cfa-research-challenge.html">See more of my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <!-- the dual degree: Arizona on the side of her Arizona diploma, AUPP on the side of her AUPP diploma -->
+          <section class="j-dual" data-stop aria-label="Dual bachelor’s degrees">
+            <span class="j-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span><span class="j-tag">Education</span>
+            <article class="jd-side jd-left">
+              <button class="j-shot r-5-7" type="button" data-lightbox data-full="media/optimized/journey/ua-grad-2286.jpg" data-cap="University of Arizona graduation"><picture><source type="image/avif" srcset="media/optimized/journey/ua-grad-480.avif 480w, media/optimized/journey/ua-grad-800.avif 800w, media/optimized/journey/ua-grad-1200.avif 1200w, media/optimized/journey/ua-grad-1600.avif 1600w, media/optimized/journey/ua-grad-2048.avif 2048w, media/optimized/journey/ua-grad-2286.avif 2286w" sizes="(min-width: 688px) 315px, min(calc(100vw - 90px), 400px)"><img src="media/optimized/journey/ua-grad-800.jpg" srcset="media/optimized/journey/ua-grad-800.jpg 800w, media/optimized/journey/ua-grad-1600.jpg 1600w, media/optimized/journey/ua-grad-2286.jpg 2286w" sizes="(min-width: 688px) 315px, min(calc(100vw - 90px), 400px)" width="2286" height="3200" alt="Rita congratulated on stage at her University of Arizona graduation" loading="lazy" decoding="async"></picture></button>
+              <div class="j-text">
+                <p class="j-when">December 2024 <span class="j-type"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Education</span></p>
+                <h4 class="j-title">University of Arizona</h4>
+                <p class="j-role">Eller College of Management <span class="j-more">BS Business Administration</span></p>
+                <ul class="j-list">
+                  <li>Magna Cum Laude</li>
+                  <li>Dean’s List — Full Time, Spring 2024</li>
+                  <li>Dean’s List — Half Time, Fall 2024</li>
+                </ul>
+              </div>
+            </article>
+            <figure class="jd-mid">
+              <button class="j-shot r-2-3" type="button" data-lightbox data-full="media/optimized/journey/dual-degree-2560.jpg" data-cap="Both diplomas: University of Arizona and American University of Phnom Penh"><picture><source type="image/avif" srcset="media/optimized/journey/dual-degree-480.avif 480w, media/optimized/journey/dual-degree-800.avif 800w, media/optimized/journey/dual-degree-1200.avif 1200w, media/optimized/journey/dual-degree-1600.avif 1600w, media/optimized/journey/dual-degree-2048.avif 2048w, media/optimized/journey/dual-degree-2560.avif 2560w" sizes="(min-width: 688px) 294px, min(calc(100vw - 90px), 300px)"><img src="media/optimized/journey/dual-degree-800.jpg" srcset="media/optimized/journey/dual-degree-800.jpg 800w, media/optimized/journey/dual-degree-1600.jpg 1600w, media/optimized/journey/dual-degree-2560.jpg 2560w" sizes="(min-width: 688px) 294px, min(calc(100vw - 90px), 300px)" width="2560" height="3840" alt="Rita in her graduation gown holding both diplomas, the University of Arizona in one hand and the American University of Phnom Penh in the other" loading="lazy" decoding="async"></picture></button>
+              <figcaption class="jd-cap j-text">Dual Bachelor’s Degrees</figcaption>
+            </figure>
+            <article class="jd-side jd-right">
+              <button class="j-shot r-5-7" type="button" data-lightbox data-full="media/optimized/journey/aupp-grad-2560.jpg" data-cap="American University of Phnom Penh graduation, Class of 2025"><picture><source type="image/avif" srcset="media/optimized/journey/aupp-grad-480.avif 480w, media/optimized/journey/aupp-grad-800.avif 800w, media/optimized/journey/aupp-grad-1200.avif 1200w, media/optimized/journey/aupp-grad-1600.avif 1600w, media/optimized/journey/aupp-grad-2048.avif 2048w, media/optimized/journey/aupp-grad-2560.avif 2560w, media/optimized/journey/aupp-grad-3840.avif 3840w" sizes="(min-width: 1024px) 662px, min(calc(100vw - 90px), 400px)"><img src="media/optimized/journey/aupp-grad-800.jpg" srcset="media/optimized/journey/aupp-grad-800.jpg 800w, media/optimized/journey/aupp-grad-1600.jpg 1600w, media/optimized/journey/aupp-grad-2560.jpg 2560w" sizes="(min-width: 1024px) 662px, min(calc(100vw - 90px), 400px)" width="3840" height="2560" alt="Rita receiving her diploma on stage at the American University of Phnom Penh graduation" loading="lazy" decoding="async"></picture></button>
+              <div class="j-text">
+                <p class="j-when">January 2025 <span class="j-type"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Education</span></p>
+                <h4 class="j-title">American University of Phnom Penh</h4>
+                <p class="j-role">BS Business <span class="j-more"><a class="text-action" href="https://www.aupp.edu.kh/merit-and-full-scholarships-winners-for-spring-2021/" target="_blank" rel="noopener">Merit Scholarship <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></span></p>
+              </div>
+            </article>
+          </section>
+
+          <div class="j-year" data-stop><span class="stop-anchor" aria-hidden="true"></span><b>2025</b></div>
+
+          <article class="j-photo photo-left" data-stop>
+            <span class="j-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span><span class="j-tag">Experience</span>
+            <button class="j-shot r-3-4" type="button" data-lightbox data-full="media/optimized/grab/grab-01-2560.jpg" data-cap="At the Grab Cambodia office"><picture><source type="image/avif" srcset="media/optimized/grab/grab-01-480.avif 480w, media/optimized/grab/grab-01-800.avif 800w, media/optimized/grab/grab-01-1200.avif 1200w, media/optimized/grab/grab-01-1600.avif 1600w, media/optimized/grab/grab-01-2048.avif 2048w, media/optimized/grab/grab-01-2560.avif 2560w, media/optimized/grab/grab-01-3840.avif 3840w" sizes="(min-width: 688px) 673px, min(calc(178vw - 160px), 818px)"><img src="media/optimized/grab/grab-01-800.jpg" srcset="media/optimized/grab/grab-01-800.jpg 800w, media/optimized/grab/grab-01-1600.jpg 1600w, media/optimized/grab/grab-01-2560.jpg 2560w" sizes="(min-width: 688px) 673px, min(calc(178vw - 160px), 818px)" width="3840" height="2880" alt="Rita with a colleague at the Grab Cambodia office" loading="lazy" decoding="async" style="object-position: 55% 50%"></picture></button>
+            <div class="j-text">
+              <p class="j-when">Nov 2025 – Nov 2026 <span class="j-type"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Experience</span></p>
+              <h4 class="j-title"><a href="grab-cambodia.html">Strategy Specialist</a></h4>
+              <p class="j-role">Grab (Cambodia) Co., Ltd.</p>
+              <p class="j-story"><span class="snt">At Grab <span class="nb">Cambodia,</span> she managed five mobility products across the <span class="nb">Cambodian</span> market, approaching each product with the mindset of running a business while working with local stakeholders and regional teams.</span> <span class="snt">During her tenure, the combined portfolio <span class="tie">achieved </span><span class="nb"><strong class="drawn">68% growth in GMV<svg viewBox="0 0 130 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 4.4C20 2.5 42 1.8 65 2.4c22 .6 42 .6 63.5 -1.1"/><path pathLength="1" d="M8 8.3c22 -2.2 46 -2.8 68 -2 15 .5 28 .4 41 -.7"/></svg></strong>,</span> a <span class="nb"><strong class="drawn">2.4x increase in ride volume<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 3.4C32 1.7 64 1.9 98 2.8c34 .8 66 .3 100.5 -1.2"/><path pathLength="1" d="M14 8.5c33 -2.5 68 -2.9 102 -1.9 23 .6 44 .3 66 -.9"/></svg></strong>,</span> and a <span class="nb"><strong class="drawn">3.3x increase in driver supply<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 4.6C30 2.4 66 1.6 102 2.2c32 .5 63 .9 96.5 -.5"/><path pathLength="1" d="M7 8.2c35 -2 72 -2.6 106 -1.9 25 .5 47 .6 72 -.4"/></svg></strong>.</span></span> <span class="snt">Beyond that, she also initiated other projects that supported <span class="nb">company-</span>wide strategic initiatives, addressed business priorities, and contributed to broader organizational objectives in the market.</span></p>
+              <a class="btn" href="grab-cambodia.html">See more of my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <div class="j-end" data-stop><span class="stop-anchor" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLUNTEERING: follows the journey on the same page (its own page until 2026-12-19) -->
+    <section id="volunteering" class="chapter wide">
+      <header class="chapter-head">
+        <p class="eyebrow">Giving Back</p>
+        <h2>Volunteering &amp; Community</h2>
+        <p class="chapter-lede">Alongside her studies and work, she has given her time to education, community service and fundraising across Cambodia, from supporting online classes during <span class="nb">COVID-19</span> to painting homes for families in rural communities.</p>
+      </header>
+
+      <div class="metric-row two">
+        <div class="metric-item"><b data-count="8">8</b><span>Volunteer roles</span></div>
+        <div class="metric-item"><b>2014</b><span>Giving back since</span></div>
+      </div>
+
+      <!-- a heartbeat line runs past every role; a small heart leads it as you scroll (site.js, part 6) -->
+      <div class="track" data-track="vol">
+        <article class="v-item with-photo" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img src="media/vol/habitat.svg" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">Dec 2025</span><span>1 month</span><span>Social Services</span></p>
+              <h3>Community Service Volunteer</h3>
+              <span class="v-org">Habitat for Humanity Cambodia</span>
+              <p>Participated in Grab <span class="nb">Cambodia’s</span> LASA Day initiative in partnership with Habitat for <span class="nb">Humanity</span> <span class="nb">Cambodia,</span> helping paint newly built homes for four underprivileged families in rural <span class="nb">Cambodia.</span></p>
+              <div class="v-stat"><b data-count="4">4</b><span>Families’ homes painted</span></div>
+            </div>
+            <div class="v-photo"><button class="story-frame r-4-3" type="button" data-lightbox data-full="media/optimized/habitat/habitat-01-2048.jpg" data-cap="Rollers in hand and ready to paint"><picture><source type="image/avif" srcset="media/optimized/habitat/habitat-01-480.avif 480w, media/optimized/habitat/habitat-01-800.avif 800w, media/optimized/habitat/habitat-01-1200.avif 1200w, media/optimized/habitat/habitat-01-1600.avif 1600w, media/optimized/habitat/habitat-01-2048.avif 2048w" sizes="(min-width: 688px) 397px, min(calc(100vw - 112px), 640px)"><img src="media/optimized/habitat/habitat-01-800.jpg" srcset="media/optimized/habitat/habitat-01-800.jpg 800w, media/optimized/habitat/habitat-01-1600.jpg 1600w, media/optimized/habitat/habitat-01-2048.jpg 2048w" sizes="(min-width: 688px) 397px, min(calc(100vw - 112px), 640px)" width="2048" height="1536" alt="Volunteers in hard hats holding paint rollers in front of a Habitat Cambodia build site banner" loading="lazy" decoding="async"></picture><span class="story-cap">Rollers in hand and ready to paint</span></button></div>
+            <div class="v-more">
+              <div class="story-frames">
+                <div class="story-pair">
+                  <button class="story-frame r-3-2" type="button" data-lightbox data-full="media/optimized/habitat/habitat-02-2048.jpg" data-cap="A fresh coat of color on a brand-new home"><picture><source type="image/avif" srcset="media/optimized/habitat/habitat-02-480.avif 480w, media/optimized/habitat/habitat-02-800.avif 800w, media/optimized/habitat/habitat-02-1200.avif 1200w, media/optimized/habitat/habitat-02-1600.avif 1600w, media/optimized/habitat/habitat-02-2048.avif 2048w" sizes="(min-width: 561px) 430px, calc(100vw - 112px)"><img src="media/optimized/habitat/habitat-02-800.jpg" srcset="media/optimized/habitat/habitat-02-800.jpg 800w, media/optimized/habitat/habitat-02-1600.jpg 1600w, media/optimized/habitat/habitat-02-2048.jpg 2048w" sizes="(min-width: 561px) 430px, calc(100vw - 112px)" width="2048" height="1365" alt="The volunteer team smiling in front of a freshly painted mint-green home" loading="lazy" decoding="async"></picture><span class="story-cap">A fresh coat of color</span></button>
+                  <button class="story-frame r-3-2" type="button" data-lightbox data-full="media/optimized/habitat/habitat-03-2048.jpg" data-cap="Celebrating the handover with the community"><picture><source type="image/avif" srcset="media/optimized/habitat/habitat-03-480.avif 480w, media/optimized/habitat/habitat-03-800.avif 800w, media/optimized/habitat/habitat-03-1200.avif 1200w, media/optimized/habitat/habitat-03-1600.avif 1600w, media/optimized/habitat/habitat-03-2048.avif 2048w" sizes="(min-width: 561px) 430px, calc(100vw - 112px)"><img src="media/optimized/habitat/habitat-03-800.jpg" srcset="media/optimized/habitat/habitat-03-800.jpg 800w, media/optimized/habitat/habitat-03-1600.jpg 1600w, media/optimized/habitat/habitat-03-2048.jpg 2048w" sizes="(min-width: 561px) 430px, calc(100vw - 112px)" width="2048" height="1365" alt="Volunteers and residents throwing flower petals in celebration in front of a new home" loading="lazy" decoding="async"></picture><span class="story-cap">Celebrating the handover</span></button>
+                </div>
+                <button class="story-frame r-3-2" type="button" data-lightbox data-full="media/optimized/habitat/habitat-04-2048.jpg" data-cap="Welcoming a family into their new home"><picture><source type="image/avif" srcset="media/optimized/habitat/habitat-04-480.avif 480w, media/optimized/habitat/habitat-04-800.avif 800w, media/optimized/habitat/habitat-04-1200.avif 1200w, media/optimized/habitat/habitat-04-1600.avif 1600w, media/optimized/habitat/habitat-04-2048.avif 2048w" sizes="(min-width: 752px) 884px, min(calc(100vw - 112px), 640px)"><img src="media/optimized/habitat/habitat-04-800.jpg" srcset="media/optimized/habitat/habitat-04-800.jpg 800w, media/optimized/habitat/habitat-04-1600.jpg 1600w, media/optimized/habitat/habitat-04-2048.jpg 2048w" sizes="(min-width: 752px) 884px, min(calc(100vw - 112px), 640px)" width="2048" height="1536" alt="A family welcomed into their new home under a shower of flower petals" loading="lazy" decoding="async"></picture><span class="story-cap">Welcoming a family into their new home</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="v-item" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img class="round" src="media/optimized/logos/aupp.png" width="136" height="134" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">Feb – Apr 2024</span><span>3 months</span><span>Education</span></p>
+              <h3>Student Mentor</h3>
+              <span class="v-org">American University of Phnom Penh</span>
+              <p>Mentored incoming freshman students, helping them adapt to the <span class="nb">American-</span>based university study system and providing guidance throughout their transition into university life.</p>
+            </div>
+          </div>
+        </article>
+        <article class="v-item" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img class="wide-logo" src="media/optimized/logos/aupphs-fa.png" width="136" height="136" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">Oct 2021</span><span>Education</span></p>
+              <h3>Interpreter</h3>
+              <span class="v-org">AUPP High School-Foxcroft Academy</span>
+              <p>Interpreted English and Khmer in a parent-teacher <span class="nb">conference.</span></p>
+            </div>
+          </div>
+        </article>
+        <article class="v-item" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img class="round" src="media/optimized/logos/yvsd.jpg" width="136" height="136" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">Aug 2021</span><span>1 month</span><span>Education</span></p>
+              <h3>Report Writer</h3>
+              <span class="v-org">Youth Volunteer for Social Development (YVSD)</span>
+            </div>
+          </div>
+        </article>
+        <article class="v-item with-photo" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img src="media/vol/aiesec.svg" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">May – Jul 2021</span><span>3 months</span><span>Disaster &amp; Humanitarian Relief</span></p>
+              <h3>Fundraising Volunteer</h3>
+              <span class="v-org">AIESEC in Cambodia</span>
+              <p>Raised USD 2,500 under the “One <span class="nb">Package,</span> One Life” campaign to provide essential goods for the <span class="nb">Cambodian</span> Cyclo <span class="nb">Community</span> impacted by <span class="nb">COVID-19</span>.</p>
+              <div class="v-stat"><b data-count="2500" data-prefix="USD ">USD 2,500</b><span>Raised for the cyclo community</span></div>
+            </div>
+            <div class="v-photo"><button class="story-frame r-banner" type="button" data-lightbox data-full="media/optimized/vol/opol-banner-1200.jpg" data-cap="“One Package, One Life”: essential goods for the cyclo community"><picture><source type="image/avif" srcset="media/optimized/vol/opol-banner-600.avif 600w, media/optimized/vol/opol-banner-1200.avif 1200w" sizes="(min-width: 688px) 397px, min(calc(100vw - 112px), 640px)"><img src="media/optimized/vol/opol-banner-600.jpg" srcset="media/optimized/vol/opol-banner-600.jpg 600w, media/optimized/vol/opol-banner-1200.jpg 1200w" sizes="(min-width: 688px) 397px, min(calc(100vw - 112px), 640px)" width="1200" height="630" alt="Campaign feature of the One Package, One Life team with donated essential goods" loading="lazy" decoding="async"></picture><span class="story-cap">“One Package, One Life”</span></button></div>
+            <div class="v-more">
+              <div class="story-trio">
+                <div class="story-frame r-16-9 is-video">
+                <video controls playsinline preload="none" poster="media/vol/opol/opol-cyclo-poster.jpg">
+                <source src="media/vol/opol/opol-cyclo.mp4" type="video/mp4">
+                </video>
+                <span class="story-cap"><i class="fa-solid fa-play" aria-hidden="true"></i> On the ground with the cyclo community · 1:33</span>
+                </div>
+                <div class="story-frame r-3-4 is-video">
+                <video class="auto" muted loop playsinline controls preload="none" poster="media/vol/opol/opol-drinks-poster.jpg">
+                <source src="media/vol/opol/opol-drinks.mp4" type="video/mp4">
+                </video>
+                <span class="story-cap">Behind the scenes</span>
+                </div>
+                <div class="story-frame r-3-4 is-video">
+                <video class="auto" muted loop playsinline controls preload="none" poster="media/vol/opol/opol-street-poster.jpg">
+                <source src="media/vol/opol/opol-street.mp4" type="video/mp4">
+                </video>
+                <span class="story-cap">Making the rounds</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="v-item" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img class="round" src="media/optimized/logos/ccsp.png" width="136" height="136" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">Feb – May 2021</span><span>4 months</span><span>Education</span></p>
+              <h3>Poster Designer</h3>
+              <span class="v-org">Committee for Community Service Program (CCSP) at AUPP</span>
+              <p>Designed educational materials for community education initiatives during the <span class="nb">COVID-19</span> <span class="nb">pandemic.</span></p>
+            </div>
+            <div class="v-more">
+              <div class="made-note">
+                <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                <p>All designs below were created and edited by her.</p>
+              </div>
+              <div data-filter-root>
+              <div class="tab-bar" role="group" aria-label="Filter designs">
+              <button class="tab-btn on" type="button" data-filter="all" aria-pressed="true">All <em>16</em></button>
+              <button class="tab-btn" type="button" data-filter="study" aria-pressed="false">Study tips <em>6</em></button>
+              <button class="tab-btn" type="button" data-filter="covid" aria-pressed="false"><span class="nb">COVID-19</span> <em>2</em></button>
+              <button class="tab-btn" type="button" data-filter="women" aria-pressed="false">Women’s Day <em>6</em></button>
+              <button class="tab-btn" type="button" data-filter="moments" aria-pressed="false">Milestones <em>2</em></button>
+              </div>
+              <div class="design-feed">
+              <button class="photo-tile show-whole" type="button" data-lightbox data-cat="study" data-full="media/optimized/ccsp/study-1-940.jpg" data-cap="Study tips series &middot; 1"><picture><source type="image/avif" srcset="media/optimized/ccsp/study-1-400.avif 400w, media/optimized/ccsp/study-1-940.avif 940w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/study-1-400.jpg" srcset="media/optimized/ccsp/study-1-400.jpg 400w, media/optimized/ccsp/study-1-940.jpg 940w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="940" height="788" alt="Study tips social media post, part 1" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile show-whole" type="button" data-lightbox data-cat="study" data-full="media/optimized/ccsp/study-2-940.jpg" data-cap="Study tips series &middot; 2"><picture><source type="image/avif" srcset="media/optimized/ccsp/study-2-400.avif 400w, media/optimized/ccsp/study-2-940.avif 940w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/study-2-400.jpg" srcset="media/optimized/ccsp/study-2-400.jpg 400w, media/optimized/ccsp/study-2-940.jpg 940w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="940" height="788" alt="Study tips social media post, part 2" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile show-whole" type="button" data-lightbox data-cat="study" data-full="media/optimized/ccsp/study-3-940.jpg" data-cap="Study tips series &middot; 3"><picture><source type="image/avif" srcset="media/optimized/ccsp/study-3-400.avif 400w, media/optimized/ccsp/study-3-940.avif 940w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/study-3-400.jpg" srcset="media/optimized/ccsp/study-3-400.jpg 400w, media/optimized/ccsp/study-3-940.jpg 940w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="940" height="788" alt="Study tips social media post, part 3" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile show-whole" type="button" data-lightbox data-cat="study" data-full="media/optimized/ccsp/study-4-1124.jpg" data-cap="Study tips series &middot; 4"><picture><source type="image/avif" srcset="media/optimized/ccsp/study-4-400.avif 400w, media/optimized/ccsp/study-4-1124.avif 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/study-4-400.jpg" srcset="media/optimized/ccsp/study-4-400.jpg 400w, media/optimized/ccsp/study-4-1124.jpg 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1124" height="937" alt="Study tips social media post, part 4" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile motion" type="button" data-lightbox data-cat="moments" data-video="media/vol/ccsp/ccsp-1000-likes.mp4" data-cap="Animated thank-you post for 1,000 page likes" aria-label="Animated thank-you post for 1,000 page likes"><video class="auto" muted loop playsinline preload="none" src="media/vol/ccsp/ccsp-1000-likes.mp4" aria-hidden="true"></video><span class="media-badge"><i class="fa-solid fa-play" aria-hidden="true"></i> Motion</span></button>
+              <button class="photo-tile show-whole" type="button" data-lightbox data-cat="study" data-full="media/optimized/ccsp/study-5-1124.jpg" data-cap="Study tips series &middot; 5"><picture><source type="image/avif" srcset="media/optimized/ccsp/study-5-400.avif 400w, media/optimized/ccsp/study-5-1124.avif 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/study-5-400.jpg" srcset="media/optimized/ccsp/study-5-400.jpg 400w, media/optimized/ccsp/study-5-1124.jpg 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1124" height="917" alt="Study tips social media post, part 5" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile show-whole" type="button" data-lightbox data-cat="study" data-full="media/optimized/ccsp/study-6-1124.jpg" data-cap="Study tips series &middot; 6"><picture><source type="image/avif" srcset="media/optimized/ccsp/study-6-400.avif 400w, media/optimized/ccsp/study-6-1124.avif 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/study-6-400.jpg" srcset="media/optimized/ccsp/study-6-400.jpg 400w, media/optimized/ccsp/study-6-1124.jpg 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1124" height="930" alt="Study tips social media post, part 6" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="covid" data-full="media/optimized/ccsp/covid-1-1200.jpg" data-cap="COVID-19 vaccines explainer &middot; 1"><picture><source type="image/avif" srcset="media/optimized/ccsp/covid-1-400.avif 400w, media/optimized/ccsp/covid-1-1200.avif 1200w, media/optimized/ccsp/covid-1-1400.avif 1400w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/covid-1-400.jpg" srcset="media/optimized/ccsp/covid-1-400.jpg 400w, media/optimized/ccsp/covid-1-1200.jpg 1200w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1400" height="1400" alt="COVID-19 vaccines explainer post, part 1" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="covid" data-full="media/optimized/ccsp/covid-2-1200.jpg" data-cap="COVID-19 vaccines explainer &middot; 2"><picture><source type="image/avif" srcset="media/optimized/ccsp/covid-2-400.avif 400w, media/optimized/ccsp/covid-2-1200.avif 1200w, media/optimized/ccsp/covid-2-1400.avif 1400w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/covid-2-400.jpg" srcset="media/optimized/ccsp/covid-2-400.jpg 400w, media/optimized/ccsp/covid-2-1200.jpg 1200w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1400" height="1400" alt="COVID-19 vaccines explainer post, part 2" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile motion" type="button" data-lightbox data-cat="women" data-video="media/vol/ccsp/ccsp-womens-day-motion.mp4" data-cap="Animated International Women's Day post" aria-label="Animated International Women's Day post"><video class="auto" muted loop playsinline preload="none" src="media/vol/ccsp/ccsp-womens-day-motion.mp4" aria-hidden="true"></video><span class="media-badge"><i class="fa-solid fa-play" aria-hidden="true"></i> Motion</span></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="women" data-full="media/optimized/ccsp/women-1-1200.jpg" data-cap="International Women&rsquo;s Day: Women who made history"><picture><source type="image/avif" srcset="media/optimized/ccsp/women-1-400.avif 400w, media/optimized/ccsp/women-1-1200.avif 1200w, media/optimized/ccsp/women-1-2048.avif 2048w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/women-1-400.jpg" srcset="media/optimized/ccsp/women-1-400.jpg 400w, media/optimized/ccsp/women-1-1200.jpg 1200w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="2048" height="2048" alt="International Women's Day post: Women who made history and have changed the world" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="women" data-full="media/optimized/ccsp/women-2-996.jpg" data-cap="International Women&rsquo;s Day: Marie Curie"><picture><source type="image/avif" srcset="media/optimized/ccsp/women-2-400.avif 400w, media/optimized/ccsp/women-2-996.avif 996w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/women-2-400.jpg" srcset="media/optimized/ccsp/women-2-400.jpg 400w, media/optimized/ccsp/women-2-996.jpg 996w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="996" height="993" alt="International Women's Day post about Marie Curie" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="women" data-full="media/optimized/ccsp/women-3-1080.jpg" data-cap="International Women&rsquo;s Day: Coco Chanel"><picture><source type="image/avif" srcset="media/optimized/ccsp/women-3-400.avif 400w, media/optimized/ccsp/women-3-1080.avif 1080w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/women-3-400.jpg" srcset="media/optimized/ccsp/women-3-400.jpg 400w, media/optimized/ccsp/women-3-1080.jpg 1080w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1080" height="1080" alt="International Women's Day post about Coco Chanel" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="women" data-full="media/optimized/ccsp/women-4-1124.jpg" data-cap="International Women&rsquo;s Day: Queen Elizabeth II"><picture><source type="image/avif" srcset="media/optimized/ccsp/women-4-400.avif 400w, media/optimized/ccsp/women-4-1124.avif 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/women-4-400.jpg" srcset="media/optimized/ccsp/women-4-400.jpg 400w, media/optimized/ccsp/women-4-1124.jpg 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1124" height="1105" alt="International Women's Day post about Queen Elizabeth II" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="women" data-full="media/optimized/ccsp/women-5-800.jpg" data-cap="International Women&rsquo;s Day: Women empowerment"><picture><source type="image/avif" srcset="media/optimized/ccsp/women-5-400.avif 400w, media/optimized/ccsp/women-5-800.avif 800w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/women-5-400.jpg" srcset="media/optimized/ccsp/women-5-400.jpg 400w, media/optimized/ccsp/women-5-800.jpg 800w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="800" height="800" alt="Women empowerment illustration for International Women's Day" loading="lazy" decoding="async"></picture></button>
+              <button class="photo-tile" type="button" data-lightbox data-cat="moments" data-full="media/optimized/ccsp/new-year-1124.jpg" data-cap="Happy Khmer New Year greeting"><picture><source type="image/avif" srcset="media/optimized/ccsp/new-year-400.avif 400w, media/optimized/ccsp/new-year-1124.avif 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px"><img src="media/optimized/ccsp/new-year-400.jpg" srcset="media/optimized/ccsp/new-year-400.jpg 400w, media/optimized/ccsp/new-year-1124.jpg 1124w" sizes="(max-width: 560px) calc(50vw - 61px), (max-width: 1083px) calc(25vw - 38px), 211px" width="1124" height="1117" alt="Happy Khmer New Year greeting post" loading="lazy" decoding="async"></picture></button>
+              </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="v-item" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img class="round" src="media/optimized/logos/cdl.jpg" width="136" height="136" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">Sep – Dec 2020</span><span>4 months · 2 roles</span><span>Education</span></p>
+              <ul class="dual-roles" aria-label="Roles at Community for Distance Learning">
+              <li><h3>Elementary-Level Teacher Coordinator</h3></li>
+              <li><h3>Teacher Assistant</h3></li>
+              </ul>
+              <span class="v-org">Community for Distance Learning (CDL)</span>
+              <p>Supervised elementary-level teachers to enhance online education quality for the 600-student scholarship project across <span class="nb">Cambodia</span> during <span class="nb">COVID-19</span>.</p>
+              <div class="v-stat"><b data-count="600">600</b><span>Students in the scholarship project</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="v-item with-photo" data-stop>
+          <span class="v-seal stop-anchor" aria-hidden="true"><img class="round" src="media/optimized/logos/aii.png" width="136" height="136" alt=""></span>
+          <div class="v-body" data-gallery>
+            <div class="v-text">
+              <p class="v-meta"><span class="v-when">2014 &amp; 2015</span><span>Children</span></p>
+              <h3>Fundraising Volunteer</h3>
+              <span class="v-org">American Intercon Institute</span>
+              <p>Organized two fundraising events (2014 &amp; 2015) through F&amp;B sales to support orphans at The National Borey for Infants and Children, Phnom Penh.</p>
+              <div class="v-stat"><b data-count="2">2</b><span>Fundraising events</span></div>
+            </div>
+            <div class="v-photo"><button class="story-frame r-3-2" type="button" data-lightbox data-full="media/optimized/vol/aii-fundraising-2048.jpg" data-cap="With the children at The National Borey for Infants and Children"><picture><source type="image/avif" srcset="media/optimized/vol/aii-fundraising-480.avif 480w, media/optimized/vol/aii-fundraising-800.avif 800w, media/optimized/vol/aii-fundraising-1200.avif 1200w, media/optimized/vol/aii-fundraising-1600.avif 1600w, media/optimized/vol/aii-fundraising-2048.avif 2048w" sizes="(min-width: 688px) 397px, min(calc(100vw - 112px), 640px)"><img src="media/optimized/vol/aii-fundraising-800.jpg" srcset="media/optimized/vol/aii-fundraising-800.jpg 800w, media/optimized/vol/aii-fundraising-1600.jpg 1600w, media/optimized/vol/aii-fundraising-2048.jpg 2048w" sizes="(min-width: 688px) 397px, min(calc(100vw - 112px), 640px)" width="2048" height="1366" alt="Volunteers and children together on the steps at The National Borey for Infants and Children" loading="lazy" decoding="async"></picture><span class="story-cap">With the children at the National Borey</span></button></div>
+          </div>
+        </article>
+        <div class="v-end" data-stop><span class="stop-anchor" aria-hidden="true"><i class="fa-solid fa-heart"></i></span><p>…with more to give.</p></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS: follows Volunteering on the same page (its own page until 2026-12-19) -->
+    <section id="certifications" class="chapter wide">
+      <header class="chapter-head">
+        <p class="eyebrow">Lifelong Learning</p>
+        <h2>Licenses &amp; Certifications</h2>
+        <p class="chapter-lede">The courses and certificates she has completed along the way, from corporate finance and financial markets to web analytics, data and digital marketing.</p>
+      </header>
+
+      <div class="metric-row">
+        <div class="metric-item"><b data-count="14">14</b><span>Certificates</span></div>
+        <div class="metric-item"><b data-count="7">7</b><span>Institutions</span></div>
+        <div class="metric-item"><b>2021</b><span>Learning since</span></div>
+      </div>
+
+      <!-- a thread weaves from seal to seal; a small star leads it as you scroll (site.js, part 6) -->
+      <div class="track" data-track="certs">
+          <!-- one section per year: its oval stays at the top of the screen until the next year takes its place -->
+          <section class="c-year" data-stop>
+          <span class="c-spot stop-anchor" aria-hidden="true"></span>
+          <div class="c-chapter"><span class="c-pill"><b>2026</b><span>2 certificates</span></span></div>
+          <article class="c-item left" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img src="media/certs/penn.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">University of Pennsylvania</span>
+              <h3>Introduction to Corporate Finance</h3>
+              <span class="c-meta">Issued Jun 2026</span>
+            </div>
+          </article>
+          <article class="c-item right" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img src="media/certs/cambridge.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">University of Cambridge</span>
+              <h3>Foundations of Finance</h3>
+              <span class="c-meta">Issued Jun 2026</span>
+            </div>
+          </article>
+          </section>
+          <section class="c-year" data-stop>
+          <span class="c-spot stop-anchor" aria-hidden="true"></span>
+          <div class="c-chapter"><span class="c-pill"><b>2025</b><span>1 certificate</span></span></div>
+          <article class="c-item left" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img src="media/certs/yale.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Yale University</span>
+              <h3>Financial Markets</h3>
+              <span class="c-meta">Issued Oct 2025</span>
+            </div>
+          </article>
+          </section>
+          <section class="c-year" data-stop>
+          <span class="c-spot stop-anchor" aria-hidden="true"></span>
+          <div class="c-chapter"><span class="c-pill"><b>2022</b><span>1 certificate</span></span></div>
+          <article class="c-item right" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="round" src="media/optimized/logos/aupp.png" width="136" height="134" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">American University of Phnom Penh</span>
+              <h3>Training of Tutor</h3>
+              <span class="c-meta">Issued Apr 2022 · Skills: Tutoring</span>
+            </div>
+          </article>
+          </section>
+          <section class="c-year" data-stop>
+          <span class="c-spot stop-anchor" aria-hidden="true"></span>
+          <div class="c-chapter"><span class="c-pill"><b>Google</b><span>6 analytics courses</span></span></div>
+          <article class="c-item left" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="sm" src="media/certs/google.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Google</span>
+              <h3>Google Analytics for Beginners</h3>
+            </div>
+          </article>
+          <article class="c-item right" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="sm" src="media/certs/google.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Google</span>
+              <h3>Advanced Google Analytics</h3>
+            </div>
+          </article>
+          <article class="c-item left" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="sm" src="media/certs/google.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Google</span>
+              <h3>Introduction to Data Studio</h3>
+            </div>
+          </article>
+          <article class="c-item right" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="sm" src="media/certs/google.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Google</span>
+              <h3>Google Tag Manager Fundamentals</h3>
+            </div>
+          </article>
+          <article class="c-item left" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="sm" src="media/certs/google.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Google</span>
+              <h3>Google Analytics for Power Users</h3>
+            </div>
+          </article>
+          <article class="c-item right" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="sm" src="media/certs/google.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Google</span>
+              <h3>Getting Started With Google Analytics 360</h3>
+            </div>
+          </article>
+          </section>
+          <section class="c-year" data-stop>
+          <span class="c-spot stop-anchor" aria-hidden="true"></span>
+          <div class="c-chapter"><span class="c-pill"><b>2021</b><span>4 certificates</span></span></div>
+          <article class="c-item left" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img class="round" src="media/optimized/logos/cmu.png" width="136" height="136" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Chiang Mai University</span>
+              <h3>Data Science Essentials</h3>
+              <span class="c-meta">Issued Apr 2021</span>
+            </div>
+          </article>
+          <article class="c-item right" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img src="media/certs/accenture.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Accenture</span>
+              <h3>Digital Skills: Web Analytics</h3>
+              <span class="c-meta">Issued Apr 2021</span>
+            </div>
+          </article>
+          <article class="c-item left" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img src="media/certs/accenture.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Accenture</span>
+              <h3>Digital Skills: Digital Marketing</h3>
+              <span class="c-meta">Issued Apr 2021</span>
+            </div>
+          </article>
+          <article class="c-item right" data-stop>
+            <span class="c-seal stop-anchor" aria-hidden="true"><img src="media/certs/accenture.svg" alt=""></span>
+            <div class="t-card">
+              <span class="c-org">Accenture</span>
+              <h3>Digital Skills: Social Media</h3>
+              <span class="c-meta">Issued Apr 2021</span>
+            </div>
+          </article>
+          </section>
+          <div class="c-end" data-stop><span class="stop-anchor" aria-hidden="true"><i class="fa-solid fa-star"></i></span><p>…and still <span class="nb">learning.</span></p></div>
+      </div>
+    </section>
+
+    <section class="home-close">
+      <p>She is also always happy to connect with new people and exchange ideas. Feel free to reach out by <a class="inline-link" href="mailto:rita.ly0109@gmail.com">email</a> or on <a class="inline-link" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </section>
+
+    <nav class="chapter-end" aria-label="Next page">
+      <a class="ce-next" href="bookshelf.html">
+        <span class="ce-thumb ce-book"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+        <span class="ce-text"><span class="ce-label">Next chapter</span><span class="ce-title">My Bookshelf</span></span>
+        <span class="ce-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-in">
+      <span>&copy; 2026 Rita Ly</span>
+      <p class="site-updated">Website last updated on <time datetime="2026-12-24">24 December 2026</time></p>
+      <div class="footer-links">
+        <button id="replay-greeting" type="button">Say hello again</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- the photo viewer: every photograph of the timeline opens here, as large as the screen allows -->
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <button class="prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="viewer-box">
+    <video controls playsinline hidden></video>
+    <p class="viewer-cap"></p>
+  </div>
+  <button class="next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+</div>
+
+<script src="assets/js/little-rita.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/book.js"></script>
+<i id="page-end" hidden></i>
+</body>
+</html>

@@ -1,0 +1,2843 @@
+/* ==========================================================================
+   RITA LY — shared stylesheet (every page loads this one file)
+
+   Direction: quiet confidence. Pure white pages, warm hairlines, muted
+   antique gold. One typeface for everything, Literata (the face of
+   samir-kumar.com): weight, size and colour do the rest. Rita's favourite
+   parts of her first live site keep its own letters and colours: the logo,
+   the greeting, interests, languages, and the Professional Experiences opening. Grab
+   green appears only on grab-cambodia.html (class="theme-grab", from the TVC section down).
+
+    1  Tokens: colours, type, photo sizes     8  Career journey (home timeline)
+    2  Base, mouse dot                        9  Line tracks: Grab, Certifications, Volunteering
+    3  Frame: logo, menu, socials, top bar   10  Stories (photo + text), metrics, lists, notes
+    4  Canvas, footer, chapter end, prompt   11  Media: video, reels, photo groups
+    5  From page to page                    12  Photo / video viewer
+    6  Type, links, buttons, filter tags     13  My Bookshelf
+    7  Greeting, opening curtain, home page  14  My Travels & Arts (map, photographs)
+                                             15  Reduced motion and print
+
+   Easy changes: colours live in section 1 (light, then dark, then Grab).
+   ========================================================================== */
+
+
+/* ---------------------------------------------------------------- 1 TOKENS */
+:root {
+  --font: "Literata", Georgia, "Times New Roman", serif;
+  --font-mark: "Cormorant Garamond", Georgia, serif;   /* monogram, interests, languages, the perspective */
+  --font-sans: Inter, -apple-system, system-ui, sans-serif;   /* the first live site's labels and big gold title */
+
+  /* light (the sun button) */
+  --bg: #ffffff;
+  --bg-warm: #faf7f1;          /* photo mats */
+  --bar: rgba(255, 255, 255, 0.9);
+  --ink: #1b1917;              /* headings, strong text */
+  --ink-2: #000000;             /* every paragraph: black (white in dark). Grey is only for short lines: dates, labels, captions */
+  --tag: #3f3b35;              /* the filter tags */
+  --muted: #6f695f;            /* dates, captions, menu */
+  --soft: #aaa398;             /* decorative numerals only */
+  --note: var(--muted);        /* the two "last updated" notes: the same grey in the footer and under the bookshelf's title, light and dark */
+  --line: #ece7de;             /* 1px hairlines */
+  --line-strong: #d7cfc2;
+  --gold: #a88744;             /* monogram, lines, dots */
+  --gold-deep: #85672a;        /* gold text (passes contrast) */
+  --gold-soft: #f2eadb;        /* selection, washes */
+  --gold-glow: #e6cf9b;        /* the light around a moving marker */
+  --seal: #ffffff;             /* the disc behind each logo */
+  --seal-ink: #48443e;
+  --shade: rgba(20, 18, 16, 0.72);
+  --scrim: rgba(16, 15, 13, 0.94);
+  --on-shade: #ffffff;
+  --viewer-accent: #c8a762;
+  --shadow: rgba(27, 25, 23, 0.12);
+  --curtain-edge: rgba(27, 25, 23, 0.07);
+  --fold-line: #a3a3a3;        /* the opening curtain: the fine grey line of a fold, and the pale one beside it */
+  --fold-shade: #cfcfcf;
+  --video-bg: #141311;
+  --dot: #aab2ac;              /* the mouse dot, and the disc it becomes */
+  --dot-big: rgba(198, 160, 82, 0.26);
+
+  /* LinkedIn + Gmail take their own brand colours on hover */
+  --li-blue: #0a66c2;
+  --on-brand: #ffffff;
+  --gm-bg: #ffffff;
+  --gm-blue: #4285f4;
+  --gm-green: #34a853;
+  --gm-yellow: #fbbc04;
+  --gm-red: #ea4335;
+  --gm-red-deep: #c5221f;
+
+  /* the black S-Class on the Grab page, seen from above, and its gold sparkles */
+  --car-body: #0d0e10;
+  --car-deep: #050506;
+  --car-shine: #4d525a;        /* light along the shoulders */
+  --car-edge: #000000;
+  --car-chrome: #d5d9de;
+  --car-glass: #27303a;
+  --car-glass-2: #71808f;
+  --car-tyre: #17181a;
+  --car-light: #fdf6e0;
+  --car-tail: #d8222c;
+  --car-leather: #d9b98c;
+  --spark: #c9962e;
+  --spark-pale: #e6c26a;
+
+  /* the world map (travels.html): land, the countries Rita has been to, the towns on them */
+  --land: #e9e4da;
+  --land-edge: #ffffff;        /* the fine line between two countries: the page itself shows through */
+  --place: #b8964f;            /* a country Rita has been to */
+  --place-lit: #cfad63;        /* the same, under the mouse */
+  --place-glow: rgba(200, 160, 80, 0.55);
+  --pin: #1b1917;              /* a town: a dark point on the gold */
+  --pin-halo: rgba(255, 255, 255, 0.92);      /* keeps a town's name readable on the map */
+  --pin-glow: rgba(255, 255, 255, 0);
+  --pin-ring: rgba(255, 255, 255, 0.75);
+  --plane-a: #86672a;          /* the gold airliner of My Travels: its edges, its body, its light, its cockpit, its shadow */
+  --plane-b: #c4a258;
+  --plane-c: #f6e9c6;
+  --plane-glass: #2f2c27;
+  --plane-shadow: rgba(27, 25, 23, 0.3);
+  --globe-sea: #f1e8d6;        /* the little Earth on the Bookshelf's next-chapter card (globe.js) */
+  --globe-sea-edge: #fffdf8;
+  --globe-land: #b8964f;
+  --globe-rim: rgba(134, 103, 42, 0.55);
+  --globe-halo: rgba(200, 160, 80, 0.22);
+  --globe-dusk: rgba(94, 70, 24, 0.34);
+  --book-page: #fffdf6;        /* the little book on Home's next-chapter card (book.js) */
+  --book-shade: #b59a62;
+  --book-line: #c4a258;
+  --book-edge: #d8c49a;
+  --book-cover: #a8823c;
+  --book-cover-edge: #86672a;
+
+  /* type: the reference's scale (28/32/36 headings, 18/29 reading text, 14 for details) */
+  --fs-hero: clamp(3rem, 13vw, 5.5rem);        /* 48–88px */
+  --fs-h1: clamp(2.25rem, 8.6vw, 3.5rem);      /* 36–56px */
+  --fs-h2: clamp(1.75rem, 5vw, 2.25rem);       /* 28–36px */
+  --fs-body: 1.125rem;         /* 18px */
+  --fs-small: 1rem;            /* 16px */
+  --fs-caption: 0.9375rem;     /* 15px */
+  --fs-label: 0.875rem;        /* 14px */
+  --lh-text: 1.625;
+  --light: 300;                /* reading text and large titles */
+  --book: 350;                 /* reading text at 16px and below */
+  --regular: 400;
+  --medium: 500;
+  --tight: -0.025em;           /* headings */
+
+  /* photographs: measured on samir-kumar.com and reproduced.
+     Beside a text (his About): 220 × 330, shape 2:3, 32px from the words.
+     In a showcase: 378px, one side of the first live site's timeline. */
+  --portrait: 220px;
+  --photo-gap: 32px;
+  --shot: 378px;
+  --shot-gap: 24px;
+  --photo-radius: 6px;
+
+  /* spacing: one steady rhythm, so a page reads as a single continuous scroll.
+     (The first live site is the yardstick: no gap here is wider than the same gap there.) */
+  --gap-section: clamp(64px, 6.6vw, 92px);    /* before a new section */
+  --gap-block: clamp(30px, 3.2vw, 44px);      /* between blocks of one section */
+
+  /* layout */
+  --edge: clamp(24px, 3.6vw, 48px);   /* how far the corner pieces sit from the window edge */
+  /* titles and text keep the live site's column; timelines and galleries open out to --wide
+     (from 1181px up --wide is set with .stage in part 5-6, to keep clear of the menu) */
+  --measure: 592px;                   /* titles, reading text, photo stories, footer */
+  --wide: 900px;                      /* timelines and galleries only */
+  --gutter: 28px;
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-focus: cubic-bezier(0.2, 0.7, 0.2, 1);     /* a page coming into focus (the first live site's own curve) */
+
+  color-scheme: light;
+}
+
+/* dark (default: every page starts with data-theme="dark") */
+:root[data-theme="dark"] {
+  --bg: #121110;
+  --bg-warm: #1a1917;
+  --bar: rgba(18, 17, 16, 0.9);
+  --ink: #f4f0e8;
+  --ink-2: #ffffff;
+  --tag: #cfc9be;
+  --muted: #9d978b;
+  --soft: #6a645b;
+  --line: #2a2723;
+  --line-strong: #403a33;
+  --gold: #c8a762;
+  --gold-deep: #dfc183;
+  --gold-soft: #2e281c;
+  --gold-glow: #6f5a2e;
+  --seal: #f4f0e8;
+  --shade: rgba(10, 9, 8, 0.78);
+  --scrim: rgba(8, 8, 7, 0.96);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --curtain-edge: rgba(0, 0, 0, 0.4);
+  --fold-line: #77746f;
+  --fold-shade: #4a4845;
+  --dot: #6b746f;
+  --dot-big: rgba(217, 184, 120, 0.3);
+  --car-edge: #8b9097;         /* a fine silver edge, so the black car shows on the dark page */
+  --spark: #dfb65c;
+  --spark-pale: #f7e2ac;
+  --land: #2d2a25;
+  --land-edge: #121110;
+  --place: #c8a762;
+  --place-lit: #e2c482;
+  --place-glow: rgba(226, 196, 130, 0.5);
+  --pin: #fffaf0;              /* a town: a small light, as at night */
+  --pin-halo: rgba(18, 17, 16, 0.9);
+  --pin-glow: rgba(255, 238, 196, 0.6);
+  --pin-ring: rgba(18, 17, 16, 0.62);
+  --plane-a: #9b7c3b;
+  --plane-b: #dcbb77;
+  --plane-c: #fff4d8;
+  --plane-glass: #23211e;
+  --plane-shadow: rgba(0, 0, 0, 0.6);
+  --globe-sea: #1c1a16;
+  --globe-sea-edge: #37322a;
+  --globe-land: #b99654;
+  --globe-rim: rgba(220, 187, 119, 0.5);
+  --globe-halo: rgba(220, 187, 119, 0.2);
+  --globe-dusk: rgba(0, 0, 0, 0.62);
+  --book-page: #f3e6c8;
+  --book-shade: #6b5227;
+  --book-line: #b08d4a;
+  --book-edge: #cdb889;
+  --book-cover: #8a6a2f;
+  --book-cover-edge: #c4a258;
+  color-scheme: dark;
+}
+
+/* Grab green: on the Grab page, from the TVC section (after the first-year results, which are gold) down (class="theme-grab" on those parts) */
+.theme-grab {
+  --grab: #007a3d;             /* green text */
+  --grab-line: #00944a;        /* green lines and dots */
+  --grab-soft: #eaf4ee;
+  --grab-tint: #cfe2d6;
+}
+:root[data-theme="dark"] .theme-grab {
+  --grab: #2ac171;
+  --grab-line: #3ad282;
+  --grab-soft: #14231a;
+  --grab-tint: #233c2e;
+}
+
+
+/* ------------------------------------------------------------------ 2 BASE */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scrollbar-gutter: stable;              /* nothing moves sideways when the scroll bar comes or goes (Windows) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* The visitor's mouse, exactly as on the first live site: a small grey dot that trails the hand and swells
+   into a see-through gold disc over anything that can be pressed (moved by part 13 of site.js). */
+html.dot-on,
+html.dot-on * { cursor: none !important; }
+#cursor-dot {
+  position: fixed; top: 0; left: 0; z-index: 400;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--dot);
+  pointer-events: none; opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity .4s ease, width .22s, height .22s, background .22s;
+}
+#cursor-dot.big { width: 34px; height: 34px; background: var(--dot-big); }
+@media (hover: none) { #cursor-dot { display: none; } }
+
+/* The parts brought back from the first live site wear its own colours, light and dark. */
+#logo, #greeting, #read-progress, .interests, .langs, .chapter-head, .statement {
+  --ink: #1a1a18; --muted: #6f7a74; --soft: #aab2ac; --line: #e9eeeb;
+  --gold: #c6a052; --gold-deep: #9d7b33; --gold-glow: #f3dca0;
+}
+[data-theme="dark"] :is(#logo, #greeting, #read-progress, .interests, .langs, .chapter-head, .statement) {
+  --ink: #f5f4ef; --muted: #97a19b; --soft: #6b746f; --line: #2b312e;
+  --gold: #d9b878; --gold-deep: #e3c68d; --gold-glow: #ffe7ad;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: var(--light);
+  line-height: var(--lh-text);
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+img, video, svg { max-width: 100%; }
+img { height: auto; }
+/* <picture> only chooses the best file (AVIF or JPEG, in the right width). It adds no box
+   of its own, so every rule written for an img inside it works exactly as before. */
+picture { display: contents; }
+source { display: none; }       /* never a box of its own (it would take a cell in a grid) */
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, h4 { font-weight: var(--regular); letter-spacing: var(--tight); text-wrap: balance; }
+p { text-wrap: pretty; }
+/* Paragraphs stand even on both sides, left and right, on every device (Rita 2026-12-24). Only paragraphs: titles, dates, labels,
+   captions and centred lines keep their own place. A long word (9 letters or more) may be divided with a small dash at the
+   end of a line, as in a book: without that, two or three words were pulled across a whole phone line with holes between them.
+   Names and the last word of a paragraph stay whole (.nb). "wrap", because "pretty" keeps lines short on purpose and the holes grow */
+.about-flow p, .j-story, .v-text > p:not([class]), .story-text p, .story-more, .duty-list li, .pull,
+.g-item .t-card p, .block-cap, .disclaimer-box p, .art-words {
+  text-align: justify; text-wrap: wrap;
+  -webkit-hyphens: auto; hyphens: auto;
+  -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: var(--divide, 9 4 3);      /* the first two: older iPhones */
+}
+@media (max-width: 380px) { :root { --divide: 8 4 3; } }      /* a narrow phone holds fewer words on a line: from 8 letters */
+@container journey ((min-width: 640px) and (max-width: 705px)) { .j-story { --divide: 8 4 3; } }      /* so does the journey on a small tablet and in a window of 1181 to 1300px */
+b, strong { font-weight: var(--medium); }
+
+::selection { background: var(--gold-soft); color: var(--ink); }
+:focus-visible { outline: 1.5px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+[hidden] { display: none !important; }
+.nb { white-space: nowrap; }      /* a name that must not break across two lines */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; left: 16px; top: -64px; z-index: 300;
+  padding: 8px 14px; border-radius: 3px;
+  background: var(--ink); color: var(--bg);
+  font-size: 14px; font-weight: var(--medium); text-decoration: none;
+  transition: top 200ms ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* jump targets clear the fixed top bar on phones and tablets */
+[id] { scroll-margin-top: 88px; }
+#about { scroll-margin-top: 240px; }  /* the logo link lands at the very top */
+#about-rita { scroll-margin-top: 40px; }   /* the menu's About Rita: the heading on top, the welcome out of view */
+@media (max-width: 1180px) { #about-rita { scroll-margin-top: 82px; } }   /* below the top bar */
+
+
+/* ------------------------------------------------------------ 3 FRAME */
+/* reading line along the very top */
+#read-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 120;
+  height: 2px;
+  background: var(--gold);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* the RLy monogram, as on the first live site: upright R and L, and a gilded italic y whose tail sweeps beneath */
+#logo {
+  position: fixed; top: 34px; left: var(--edge); z-index: 60;
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-family: var(--font-sans); font-weight: 400; line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-decoration: none;
+}
+#logo .mark { display: flex; align-items: baseline; line-height: .9; font-family: var(--font-mark); }
+#logo .mark i { font-style: normal; font-weight: 300; font-size: 42px; color: var(--gold); }
+#logo .mark i + i { margin-left: -.17em; }
+#logo .mark .y {
+  font-style: italic; font-weight: 400; font-size: 50px; line-height: .9;
+  padding: .06em .16em .62em .02em; margin: 0 -.1em -.62em -.07em;
+  background: linear-gradient(115deg, var(--gold-deep) 0%, var(--gold) 34%, var(--gold-glow) 50%, var(--gold) 66%, var(--gold-deep) 100%);
+  background-size: 260% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+#logo:hover .mark .y { background-position: 0 0; }
+#logo .name {
+  margin-top: 12px;
+  font-size: 9px; font-weight: 600; letter-spacing: .42em;
+  color: var(--gold-deep); transition: color .25s;
+}
+#logo .name b { font-weight: 600; color: var(--gold-deep); }
+#logo:hover .name { color: var(--gold); }
+
+/* round icon buttons: theme switch + LinkedIn + email */
+.soc {
+  position: relative;
+  width: 36px; height: 36px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: var(--bg); color: var(--muted);
+  font-size: 13px; text-decoration: none; cursor: pointer;
+  transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease,
+              transform 260ms var(--ease), box-shadow 260ms ease;
+}
+.soc:hover { color: var(--ink); border-color: var(--gold); }
+.soc .gmail { display: block; width: 14px; height: 11px; }
+.soc .gmail path { fill: currentColor; transition: fill 240ms ease; }
+.soc.li:hover {
+  background: var(--li-blue); border-color: var(--li-blue); color: var(--on-brand);
+  transform: translateY(-2px); box-shadow: 0 8px 18px var(--shadow);
+}
+.soc.gm:hover {
+  background: var(--gm-bg); border-color: var(--line-strong);
+  transform: translateY(-2px); box-shadow: 0 8px 18px var(--shadow);
+}
+.soc.gm:hover .g1 { fill: var(--gm-blue); }
+.soc.gm:hover .g2 { fill: var(--gm-green); }
+.soc.gm:hover .g3 { fill: var(--gm-yellow); }
+.soc.gm:hover .g4 { fill: var(--gm-red); }
+.soc.gm:hover .g5 { fill: var(--gm-red-deep); }
+
+#theme-btn { position: fixed; top: 40px; right: var(--edge); z-index: 70; }
+
+/* LinkedIn + email (bottom left), standing on a fading hairline */
+#social {
+  position: fixed; left: var(--edge); bottom: 0; z-index: 60;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+#social::after {
+  content: ""; width: 1px; height: 64px; margin-top: 2px;
+  background: linear-gradient(180deg, var(--line-strong), transparent);
+}
+
+/* menu (middle right) with the Professional Experiences chapters on a thin rail */
+#menu {
+  position: fixed; right: var(--edge); top: 50%; z-index: 50;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+#menu .m {
+  position: relative;
+  padding: 5px 0;
+  font-size: 14px; font-weight: var(--regular); line-height: 1.4; white-space: nowrap;
+  color: var(--muted); text-decoration: none;
+  transition: color 220ms ease;
+}
+#menu .m::before {               /* a short gold dash stands outside the active chapter */
+  content: ""; position: absolute; left: -17px; top: 50%;
+  width: 10px; height: 1px;
+  background: var(--gold);
+  transform: scaleX(0); transform-origin: 100% 50%;
+  transition: transform 360ms var(--ease);
+}
+#menu .m:hover,
+#menu .m.active { color: var(--ink); }
+#menu .m.active::before { transform: none; }
+#menu .subs {
+  display: flex; flex-direction: column;
+  margin: 2px 0 8px 5px;
+  border-left: 1px solid var(--line);
+}
+#menu .s {
+  position: relative;
+  padding: 4px 0 4px 15px;
+  font-size: 13.5px; font-weight: var(--regular); line-height: 1.4; white-space: nowrap;
+  color: var(--muted); text-decoration: none;
+  transition: color 200ms ease, transform 220ms var(--ease);
+}
+#menu .s::before {
+  content: ""; position: absolute; left: -1px; top: 50%;
+  width: 1.5px; height: 0;
+  background: var(--gold);
+  transform: translateY(-50%);
+  transition: height 280ms var(--ease);
+}
+#menu .s:hover,
+#menu .s.over { color: var(--ink); transform: translateX(3px); }      /* .over: the mouse was already here when the page opened (part 13 of site.js) */
+#menu .s.active { color: var(--ink); }
+#menu .s:hover::before,
+#menu .s.active::before { height: 58%; }
+#menu .menu-social { display: none; }
+#menu .grp { display: flex; flex-direction: column; align-items: flex-start; }      /* Professional Experiences + its three pages */
+/* A row can be pressed anywhere across the menu, from its dash to the end of the longest row, not only on its own letters (Rita 2026-12-23:
+   "hard to actually click on it") */
+@media (min-width: 1181px) {
+  #menu, #menu .grp { align-items: stretch; }
+  #menu .m { margin-left: -17px; padding-left: 17px; }
+  #menu .m::before { left: 0; }
+}
+/* On a computer the three pages drop down under Professional Experiences when the mouse rests on it (Rita 2026-12-21).
+   The menu then stands at a fixed height (its closed height is 6 rows of 29.6px = 177.6px), so opening it pushes the lower
+   rows down and leaves the hovered row where it is. .open is set in part 3 of site.js, never by :hover: a mouse on its way to a row below
+   does not open it, and once open it stays until the mouse has left the whole menu, so no row ever moves away from under the hand
+   (Rita 2026-12-23: "it tends to automatically disappear"). Touch screens and phones keep them open. */
+@media (min-width: 1181px) and (hover: hover) {
+  #menu { top: calc(50% - 88.8px); transform: none; --subs-in: 5px; }
+  #menu .subs {
+    max-height: 0; margin: 0 0 0 var(--subs-in); padding-right: 8px;
+    border-left: 0; box-shadow: inset 1px 0 var(--line);
+    overflow: hidden; opacity: 0; visibility: hidden;
+    transition: max-height 420ms var(--ease) 140ms, margin 420ms var(--ease) 140ms, opacity 260ms ease 140ms, visibility 0s linear 560ms;
+  }
+  #menu .s::before { left: 0; }
+  #menu .grp.open .subs,
+  html:not(.js) #menu .grp:is(:hover, :focus-within) .subs {
+    max-height: 160px; margin: 2px 0 8px var(--subs-in); opacity: 1; visibility: visible;
+    transition: max-height 460ms var(--ease), margin 460ms var(--ease), opacity 320ms ease 80ms, visibility 0s;
+  }
+  /* the small double arrow in front of Professional Experiences says that it opens (Rita 2026-12-23). It stands where the other rows
+     have their gold dash, so the words stay in line; it turns over while the list is open, and is gold when open or active */
+  #menu .grp .m::before,
+  #menu .grp .m::after {
+    content: ""; position: absolute; --y: -2px;
+    left: 1px; top: calc(50% - 3px); width: 6px; height: 6px; box-sizing: border-box;
+    background: none; border: solid var(--muted); border-width: 0 1.3px 1.3px 0;
+    transform: translateY(calc(var(--y) - 1.5px)) rotate(45deg); transform-origin: 50% 50%;
+    transition: transform 360ms var(--ease), border-color 220ms ease;
+  }
+  #menu .grp .m::after { --y: 2px; }
+  #menu .grp .m.active::before,
+  #menu .grp .m.active::after { border-color: var(--gold); }
+  #menu .grp.open .m::before,
+  #menu .grp.open .m::after { border-color: var(--gold); transform: translateY(calc(var(--y) + 1.5px)) rotate(225deg); }
+}
+
+/* phones + tablets: a frosted bar on top; the menu opens full screen */
+#topbar,
+#menu-btn { display: none; }
+/* the word under the menu symbol (Rita 2026-12-23), in the small spaced capitals of "RITA LY" under the logo */
+#menu-btn::after {
+  content: "Menu"; position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%);
+  padding: 4px 5px 4px calc(5px + .28em);      /* the space after the last letter, given back on the left: the word stands in the middle */
+  font-family: var(--font-sans); font-size: 9px; font-weight: 600; letter-spacing: .28em; line-height: 1; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink); transition: color 220ms ease;
+}
+#menu-btn:hover::after, body.menu-open #menu-btn::after { color: var(--gold-deep); }
+@media (forced-colors: active) { #menu-btn span { forced-color-adjust: none; background: ButtonText !important; } }      /* Windows high contrast: the two lines of the symbol stay visible */
+
+@media (max-width: 1180px) {
+  body { padding-top: 58px; }
+
+  #topbar {
+    display: block;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 55;
+    height: 58px;
+    background: var(--bar);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  /* the whole logo, "RITA LY" included, on every page and over the greeting, as on a computer (Rita 2026-12-24: the name was missing on phones and
+     tablets). The bar keeps its height: the letters begin level with the two round buttons, the name stands on one line with the word "Menu" */
+  #logo { top: 6px; left: 20px; }
+  #logo .mark { margin-top: -12px; }
+  #logo .mark i { font-size: 33px; }
+  #logo .mark .y { font-size: 39px; }
+  #logo .name { margin-top: 12px; letter-spacing: .2em; line-height: 1; }
+
+  /* a little higher in the bar than its middle: the word "Menu" stands under the symbol */
+  #theme-btn { top: 5px; right: 64px; }
+  #menu-btn::after { top: 100%; }
+  #menu-btn {
+    display: inline-flex; position: fixed; top: 5px; right: 18px; z-index: 70;
+    width: 36px; height: 36px; padding: 0;
+    flex-direction: column; align-items: center; justify-content: center; gap: 4.5px;
+    border: 1px solid var(--line); border-radius: 50%;
+    background: var(--bg); cursor: pointer;
+  }
+  #menu-btn span {
+    display: block; width: 14px; height: 1.5px;
+    background: var(--ink);
+    transition: transform 240ms var(--ease);
+  }
+  body.menu-open #menu-btn span:first-child { transform: translateY(3px) rotate(45deg); }
+  body.menu-open #menu-btn span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+  #menu {
+    inset: 58px 0 0 0; right: 0; transform: none; z-index: 54;
+    padding: 28px clamp(28px, 9vw, 72px) 40px;
+    background: var(--bg);
+    overflow-y: auto;
+    opacity: 0; visibility: hidden;
+    transition: opacity 220ms ease, visibility 220ms;
+  }
+  #menu > :first-child { margin-top: auto; }
+  #menu > :last-child { margin-bottom: auto; }
+  body.menu-open { overflow: hidden; }
+  body.menu-open #menu { opacity: 1; visibility: visible; }
+
+  #menu .m {
+    padding: 7px 0;
+    font-size: clamp(21px, 6.2vw, 30px); font-weight: var(--light); letter-spacing: var(--tight);
+    color: var(--ink);
+  }
+  #menu .m::before { display: none; }
+  #menu .subs { margin: 2px 0 10px 5px; }
+  #menu .s { padding: 7px 0 7px 17px; font-size: 17px; }
+  #menu .menu-social { display: flex; gap: 12px; margin-top: 32px; }
+
+  #social { display: none; }
+}
+
+
+/* ------------------------------------------- 4 CANVAS, FOOTER, CHAPTER END */
+/* a page comes into focus whenever it opens: from another page, by its address, on refresh (part 5) */
+.page-shell { --faint: 0.2; animation: pageCome 660ms var(--ease-focus) backwards, pageFocus 660ms var(--ease-focus) backwards; }
+@media (max-width: 1180px) { .page-shell { overflow-x: clip; } }      /* a phone being turned: what still flies in the old width (sparkles, bottom line) never makes the page wider than the screen */
+html.at-place .page-shell { --drift: 0px; }      /* opened at a #section: no drift, so it lands exactly there */
+html.hold .page-shell { animation-play-state: paused; }      /* Safari only, until its first picture is on the screen (head of each page) */
+html.intro .page-shell,
+html.settled .page-shell { animation: none; }   /* once the page has arrived, never fade in again */
+
+/* The canvas: the free band between the fixed corner pieces.
+   Reading text keeps to --measure; timelines use the full --wide. */
+.stage,
+.site-footer {
+  box-sizing: content-box;
+  width: min(var(--wide), calc(100vw - 520px));
+  margin-left: auto; margin-right: auto;
+  padding-left: var(--gutter); padding-right: var(--gutter);
+}
+.stage { padding-top: 116px; padding-bottom: 0; }
+.stage > :not(.wide),
+.measure { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+.wide { max-width: var(--wide); margin-left: auto; margin-right: auto; }
+
+/* beside the side menu, every page (Rita, 2026-12-18): the whole page stands 1cm left of the middle and the wide parts
+   step in, so the left side reaches out and the right side keeps a generous distance from the menu */
+@media (min-width: 1181px) {
+  :root { --wide: calc(min(900px, max(640px, 100vw - 630px)) + 1cm); }
+  .stage,
+  .site-footer { width: var(--wide); position: relative; left: -1cm; }
+}
+/* the side menu folds into the top bar at the live site's own width (1180px), so the page stays centred */
+@media (max-width: 1180px) {
+  :root { --gutter: 24px; }
+  .stage,
+  .site-footer { width: auto; max-width: var(--wide); }
+  .stage { padding-top: 44px; }
+}
+
+.site-footer { padding-bottom: 44px; }
+.footer-in {
+  max-width: var(--measure); margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-label); font-weight: var(--regular);
+  color: var(--muted);
+}
+/* when the website itself was last changed and published (tools/website_date.py); the bookshelf's own refreshing never moves it */
+.site-updated { margin: 0; font-style: italic; color: var(--note); }
+@media (max-width: 560px) { .site-updated { order: 1; flex-basis: 100%; } }      /* phones: a line of its own, under the others */
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.footer-links a,
+.footer-links button {
+  padding: 0; border: 0; background: none;
+  font: inherit; text-decoration: none;
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+.footer-links a:hover,
+.footer-links button:hover { color: var(--gold-deep); }
+@media (max-width: 1180px) {      /* easy to press with a finger: the unseen edge around the words belongs to them */
+  .footer-links a, .footer-links button { position: relative; }
+  .footer-links a::after, .footer-links button::after { content: ""; position: absolute; inset: -11px -10px; }
+}
+
+/* ---- the end of every page: back on the left, the next chapter on the right ---- */
+.chapter-end {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: clamp(52px, 5vw, 68px); margin-bottom: 48px;
+}
+.ce-prev {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 0;
+  font-size: var(--fs-caption); font-weight: var(--regular);
+  color: var(--muted); text-decoration: none;
+  transition: color 200ms ease;
+}
+.ce-prev i { font-size: 11px; color: var(--gold-deep); transition: transform 240ms var(--ease); }
+.ce-prev:hover { color: var(--ink); }
+.ce-prev:hover i { transform: translateX(-4px); }
+
+.ce-next {
+  margin-left: auto;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+  min-width: min(100%, 340px);
+  padding: 14px 16px 14px 14px;
+  border: 1px solid var(--line); border-radius: var(--photo-radius);
+  background: var(--bg);
+  text-decoration: none; color: inherit; text-align: right;
+  transition: border-color 240ms ease, box-shadow 320ms ease, transform 320ms var(--ease);
+}
+.ce-thumb {
+  position: relative; overflow: hidden;
+  width: 64px; height: 64px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-warm); color: var(--gold-deep); font-size: 20px;
+}
+.ce-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+/* the little turning Earth with its plane (Bookshelf, globe.js) and the little book whose pages turn (Home, book.js); Rita 2026-12-23.
+   No box round them, so the plane has the air to fly */
+:is(.ce-globe, .ce-book) { width: 104px; height: 104px; margin: -10px -6px -10px -8px; border-radius: 0; background: none; overflow: visible; }
+:is(.ce-globe, .ce-book) canvas { display: block; width: 100%; height: 100%; }
+:is(.ce-globe, .ce-book).on i { display: none; }
+.ce-text { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
+.ce-label { font-size: var(--fs-label); font-style: italic; line-height: 1.4; color: var(--gold-deep); }
+.theme-grab .ce-label { color: var(--grab); }
+.chapter-end.theme-grab .ce-prev i, .chapter-end.theme-grab .ce-thumb i { color: var(--grab); }
+.chapter-end.theme-grab .ce-thumb { background: var(--grab-soft); color: var(--grab); }
+.ce-title {
+  margin-top: 1px;
+  font-size: clamp(1.25rem, 2vw, 1.4375rem); font-weight: var(--regular); line-height: 1.25; letter-spacing: var(--tight);
+  color: var(--ink);
+}
+.ce-sub { margin-top: 3px; font-size: var(--fs-label); font-weight: var(--book); line-height: 1.4; color: var(--muted); }
+.ce-arrow {
+  width: 40px; height: 40px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--gold); border-radius: 50%;
+  color: var(--gold-deep); font-size: 13px;
+  transition: background-color 240ms ease, color 240ms ease, transform 320ms var(--ease);
+}
+.theme-grab .ce-arrow { border-color: var(--grab-line); color: var(--grab); }
+.ce-next:hover {
+  border-color: var(--gold);
+  box-shadow: 0 18px 40px -26px var(--shadow);
+  transform: translateY(-2px);
+}
+.theme-grab .ce-next:hover { border-color: var(--grab-line); }
+.ce-next:hover .ce-arrow { background: var(--gold-deep); color: var(--bg); transform: translateX(3px); }
+.theme-grab .ce-next:hover .ce-arrow { background: var(--grab); }
+.ce-next:hover .ce-thumb img { transform: scale(1.07); }
+.ce-next:active { transform: translateY(0); }
+@media (max-width: 560px) {
+  .chapter-end { flex-direction: column-reverse; align-items: stretch; }
+  .ce-next { min-width: 0; width: 100%; }
+  .ce-prev { align-self: flex-start; }
+}
+
+/* ---- the same next chapter, offered in the bottom-right corner once the page is mostly read.
+        It lives in the empty margin right of the content (site.js measures it and keeps it
+        out of the way); below 1181px the chapter end above does the job on its own. ---- */
+.next-float {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 13px;
+  border: 1px solid var(--line); border-radius: var(--photo-radius);
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 36px -24px var(--shadow);
+  text-decoration: none; color: inherit;
+  transition: border-color 220ms ease, box-shadow 320ms ease;
+}
+.next-float {
+  position: fixed; right: var(--edge); bottom: 28px; z-index: 65;
+  max-width: 200px;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity 320ms ease, visibility 320ms, transform 480ms var(--ease),
+              border-color 220ms ease, box-shadow 320ms ease;
+}
+html.nf-on .next-float { opacity: 1; visibility: visible; transform: none; }
+.nf-text { display: flex; flex-direction: column; min-width: 0; text-align: right; }
+.nf-text small { font-size: 12px; font-style: italic; line-height: 1.35; color: var(--gold-deep); }
+.nf-text b {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-size: 14.5px; font-weight: var(--regular); line-height: 1.25;
+  color: var(--ink);
+}
+.nf-ring { position: relative; flex: none; width: 36px; height: 36px; color: var(--gold-deep); }
+.nf-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.nf-ring circle { fill: none; stroke-width: 1.5; }
+.nf-ring .nf-track { stroke: var(--line); }
+.nf-ring .nf-done { stroke: currentColor; stroke-linecap: round; transition: stroke-dashoffset 160ms linear; }
+.nf-ring i {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  transition: transform 280ms var(--ease);
+}
+.next-float:hover { border-color: var(--gold); box-shadow: 0 20px 40px -22px var(--shadow); }
+.next-float:hover .nf-ring i { transform: translateX(3px); }
+.next-float.no-room { display: none; }
+@media (max-width: 1180px), (max-height: 560px) { .next-float { display: none; } }
+
+
+/* ------------------------------------------------- 5 FROM PAGE TO PAGE */
+/* The first live site's change of page, at this site's speed (Rita 2026-12-20): the old page goes softly out of focus as it fades
+   away, the new one comes into focus as it appears, and both drift up a few pixels. Blur, distances and curves are the live site's;
+   from the press to the end it takes about 0.85s (there 1.3s, plus half a second of empty screen while the next page loaded).
+
+   From one page to another (a link): the pages do it themselves, as on the live site.
+     1. The press (html.leave): the old page goes out of focus and almost fades away. 0.15s later site.js opens the next page.
+     2. The browser keeps the last faint picture of the old page on the screen until the new one is complete, so it is never empty.
+     3. The new page takes over just as faint and just as blurred, and comes into focus (.page-shell in part 4).
+   Never hand this to the browser's own page transitions: Chrome drops them whenever the mouse moves while the next page opens (14 of 16
+   changes lost with a moving hand), and then the new page simply jumps in.
+
+   Links on the same page, the sun and moon button, back and forward: the browser does it (view transitions), where that is reliable.
+   The logo, the menu, the icons, the gold reading line and the mouse dot have a name of their own there: they stay where they are and
+   stay sharp, only the menu's highlight changes. */
+html.leave .page-shell { animation: none; opacity: 0.1; transform: translateY(-8px); filter: blur(6px); transition: opacity 260ms ease, transform 260ms ease, filter 260ms ease; }
+html.leave .next-float,
+html.leave #read-progress { opacity: 0; transition: opacity 140ms ease; }
+html.leave #menu *,
+html.leave #menu *::before { transition-duration: 160ms; }      /* the highlight has moved before the new page takes over */
+#menu a, #logo, .ce-prev, .ce-next { -webkit-tap-highlight-color: transparent; }      /* phones: the movement answers the tap, no coloured box on top of it */
+@media (max-width: 1180px) {      /* phones: the open menu dissolves instead of the page behind it, and its cross turns back into two lines */
+  html.leave .menu-open .page-shell { visibility: hidden; }
+  html.leave .menu-open #menu { opacity: 0.1; transform: translateY(-8px); filter: blur(6px); transition: opacity 260ms ease, transform 260ms ease, filter 260ms ease; }
+  html.leave .menu-open #menu-btn span { transform: none !important; transition-duration: 160ms; }
+}
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+#logo { view-transition-name: rl-logo; }
+#theme-btn { view-transition-name: rl-theme; }
+#read-progress { view-transition-name: rl-line; }
+#cursor-dot { view-transition-name: rl-dot; }
+@media (min-width: 1181px) {
+  #menu { view-transition-name: rl-menu; }
+  #social { view-transition-name: rl-social; }
+}
+@media (max-width: 1180px) {
+  #topbar { view-transition-name: rl-bar; }
+  #menu-btn { view-transition-name: rl-button; }
+}
+
+::view-transition { background: var(--bg); pointer-events: none; }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: var(--ease); }
+::view-transition-old(*),
+::view-transition-new(*) { animation-duration: 320ms; }
+::view-transition-group(rl-dot) { animation: none; }
+/* the logo and the icons are the same on every page: their picture simply stays, perfectly still (only the sun and moon button changes them) */
+:root:not(.still)::view-transition-group(rl-logo),
+:root:not(.still)::view-transition-group(rl-theme),
+:root:not(.still)::view-transition-group(rl-social) { animation: none; }
+:root:not(.still)::view-transition-old(rl-logo),
+:root:not(.still)::view-transition-old(rl-theme),
+:root:not(.still)::view-transition-old(rl-social) { animation: none; width: auto; }
+:root:not(.still)::view-transition-new(rl-logo),
+:root:not(.still)::view-transition-new(rl-theme),
+:root:not(.still)::view-transition-new(rl-social) { display: none; }
+::view-transition-old(root),
+::view-transition-new(root) { mix-blend-mode: normal; }
+/* the blur is an animation of its own: browsers draw a fade and a drift on the graphics chip, and a blur in the same animation would take that away */
+::view-transition-old(root) { animation: pageGo 300ms ease both, pageBlur 300ms ease both; }
+::view-transition-new(root) { animation: pageCome 660ms var(--ease-focus) 160ms both, pageFocus 660ms var(--ease-focus) 160ms both; }
+@keyframes pageGo { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes pageBlur { to { filter: blur(6px); } }
+@keyframes pageCome { from { opacity: var(--faint, 0); transform: translateY(var(--drift, 12px)); } }
+@keyframes pageFocus { from { filter: blur(6px); } }
+
+/* the sun and moon button: a plain soft fade, nothing moves and nothing blurs */
+:root.still::view-transition-old(root) { animation: none; }
+:root.still::view-transition-new(root) { animation: pageShow 420ms ease both; }
+@keyframes pageShow { from { opacity: 0; } }
+
+/* while a page lands, what is already on the screen is simply there: nothing fades in a second time */
+html.landing *, html.landing *::before, html.landing *::after { transition: none !important; }
+
+
+/* ----------------------------------------- 6 TYPE, LINKS, BUTTONS, TAGS */
+/* the small gold line above a title */
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 1.0625rem; font-style: italic; font-weight: var(--regular); line-height: 1.4;
+  color: var(--gold-deep);
+}
+.theme-grab .eyebrow { color: var(--grab); }
+.theme-grab .eyebrow.is-gold { color: var(--gold-deep); }     /* "The Portfolio": as on Marketing Intern (Rita 2026-12-19) */
+
+/* page header on the three inner pages (Rita 2026-12-19): four lines, each with its own letter, size and
+   colour. Small grey capitals, large gold title, company in strong ink, dates on their own row. */
+.pg-head { margin-bottom: var(--gap-block); }
+.pg-head .eyebrow {
+  margin-bottom: 12px;
+  font-family: var(--font-sans); font-size: 0.8125rem; font-style: normal; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted);
+}
+.pg-head h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-mark); font-size: clamp(2.75rem, 11vw, 3.75rem); font-weight: 500; line-height: 1; letter-spacing: -.01em;
+  color: var(--gold-deep);
+}
+.pg-org { margin: 0; font-size: 1.1875rem; font-weight: var(--medium); line-height: 1.45; color: var(--ink); }
+.pg-when { display: block; margin-top: 6px; font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+.pg-lede { margin: 14px 0 0; max-width: 35em; color: var(--ink-2); }
+.pg-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 0 0; }
+
+/* a section opens with a small gold line and a title, centred: space does the separating, not rules */
+.sec-block { position: relative; margin-top: var(--gap-section); }
+.sec-intro { margin-bottom: var(--gap-block); text-align: center; }
+.sec-intro h2 {
+  margin: 0 0 10px;
+  font-size: var(--fs-h2); line-height: 1.25;
+  color: var(--ink);
+}
+.sec-intro > p:not(.eyebrow) {
+  margin: 0 auto; max-width: 36em;
+  font-size: var(--fs-small); font-weight: var(--book);
+  color: var(--ink-2);
+}
+.sec-intro .quote-title { font-style: italic; font-weight: var(--light); }
+
+/* links inside sentences: gold, with a fine underline that deepens on hover */
+.inline-link {
+  color: var(--gold-deep); text-decoration: none;
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 1px;
+  transition: color 200ms ease, background-size 240ms ease;
+}
+.inline-link:hover { color: var(--ink); background-size: 100% 2px; }
+
+/* links that leave the site or jump on the page ("Watch on YouTube") */
+.text-action {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--line-strong);
+  background: none;
+  font-size: var(--fs-caption); font-weight: var(--regular); line-height: 1.4;
+  color: var(--gold-deep); text-decoration: none;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.text-action i { font-size: 11px; transition: transform 220ms var(--ease); }
+.text-action:hover { color: var(--ink); border-bottom-color: var(--gold); }
+.text-action:hover .fa-arrow-right { transform: translateX(3px); }
+.text-action:hover .fa-arrow-up-right-from-square { transform: translate(2px, -2px); }
+.theme-grab .text-action { color: var(--grab); }
+.theme-grab .text-action:hover { color: var(--ink); border-bottom-color: var(--grab-line); }
+
+/* buttons: a fine rectangle that fills on hover, so it never reads as plain text */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 42px; padding: 8px 18px 9px;
+  border: 1px solid var(--gold); border-radius: 4px;
+  background: transparent;
+  font-size: var(--fs-caption); font-weight: var(--medium); line-height: 1.3;
+  color: var(--gold-deep); text-decoration: none;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 160ms ease;
+}
+.btn i { font-size: 11px; transition: transform 240ms var(--ease); }
+.btn:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: var(--bg); }
+.btn:hover .fa-arrow-right { transform: translateX(3px); }
+.btn:active { transform: translateY(1px); }
+.theme-grab .btn { border-color: var(--grab-line); color: var(--grab); }
+.theme-grab .btn:hover { background: var(--grab); border-color: var(--grab); color: var(--bg); }
+
+/* tags: small rectangles you can press (photo categories, CCSP designs) */
+.tab-bar {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 0 0 16px;
+}
+.tab-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 11px 7px 12px;
+  border: 1px solid var(--line-strong); border-radius: 4px;
+  background: var(--bg);
+  font-size: var(--fs-label); font-weight: var(--regular); line-height: 1.35; color: var(--tag);
+  white-space: nowrap; text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease,
+              box-shadow 220ms ease, transform 140ms ease;
+}
+.tab-btn em {
+  padding-left: 8px; border-left: 1px solid var(--line);
+  font-size: 13px; font-style: normal; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.tab-btn:hover { border-color: var(--gold); color: var(--ink); box-shadow: 0 6px 14px -10px var(--shadow); }
+.tab-btn:hover em { color: var(--gold-deep); }
+.tab-btn:active { transform: translateY(1px); }
+.tab-btn.on { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: none; }
+.tab-btn.on em { color: var(--gold-glow); border-left-color: rgba(255, 255, 255, 0.22); }
+:root[data-theme="dark"] .tab-btn.on em { border-left-color: rgba(0, 0, 0, 0.18); }      /* its number: the deep gold, readable on the pale button */
+@media (max-width: 640px) {
+  /* phones: the tags stay on one line and slide sideways */
+  .tab-bar {
+    flex-wrap: nowrap;
+    margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter));
+    padding: 2px var(--gutter) 6px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 82%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 82%, transparent);
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: none; }
+}
+
+
+/* ------------------------------------------ 7 GREETING + OPENING CURTAIN */
+/* The first live site's greeting (same letters, same sizes, same quick change of words) with the eight languages
+   Rita chose. When it is over a fine gold line draws down the middle and the white page opens from it like two cloth curtains.
+   Words and timing are in part 4 of site.js. */
+.no-greet #greeting { display: none; }
+html.greeting-on body { overflow: hidden; }
+
+#greeting { position: fixed; inset: 0; z-index: 150; }
+#greeting.open { pointer-events: none; }
+/* the logo stands in its usual corner from the first hello (Rita 2026-12-23): it lies over the greeting and over the curtains, and stays perfectly
+   still while they are drawn aside. It comes in softly once its own letters are there (html.logo-on, part 4 of site.js), so it is never seen in
+   other ones. While the greeting plays a press on it does what a press anywhere does: the curtains open. */
+html.intro #logo { z-index: 160; }
+html.intro:not(.logo-on) #logo { opacity: 0; }
+html.intro.logo-on #logo { transition: opacity 420ms ease; }      /* only on its way in: Safari would otherwise show it going out first */
+html.greeting-on #logo { pointer-events: none; }
+/* the two halves are the page's own white throughout: no gold fill (Rita: "no need any other element") */
+.cur {
+  position: absolute; top: 0; bottom: 0; width: 50.5%;
+  background: var(--bg);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.cur-l { left: 0; }
+.cur-r { right: 0; }
+/* while they open, the halves are cloth: folds and a curved inner edge, drawn on this canvas by part 4 of site.js */
+.cloth { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.seam {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; z-index: 1;
+  background: linear-gradient(180deg, transparent, var(--gold) 36%, var(--gold) 64%, transparent);
+  opacity: 0; transform: translateX(-50%) scaleY(0);
+}
+
+/* one slow movement and nothing else: the words fade, the line draws (0.58s), the curtains are drawn aside (1.4s) */
+#greeting.opening .seam { opacity: 1; transform: translateX(-50%) scaleY(1); transition: transform 460ms var(--ease-in-out) 100ms, opacity 200ms ease 100ms; }
+#greeting.open .seam { opacity: 0; transition: none; }
+#greeting.open .cur { display: none; }
+
+/* two pieces of the empty screen on which a first visit rehearses the blur of a page change (part 4 of site.js): the page's own colour, nothing to see */
+.speck { position: absolute; left: 0; top: 0; z-index: 1; width: 160px; height: 160px; opacity: 0.99; background: var(--bg); }
+.speck.shaded { left: 200px; opacity: 1; background: linear-gradient(var(--bg), transparent); }
+
+#greet-word {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: .26em;
+  padding: 0 24px;
+  font-family: Caveat, "Noto Sans Khmer", "Khmer Sangam MN", "Hiragino Sans", "Noto Sans Thai", "Noto Sans Lao", "Noto Sans Myanmar", cursive;
+  font-size: clamp(54px, 10vw, 104px); font-weight: 400; letter-spacing: 0; line-height: 1.1; text-align: center;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink); pointer-events: none;
+  opacity: 0; transition: opacity .05s linear;
+}
+#greet-word.finale { font-size: clamp(50px, 10.4vw, 110px); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+#greet-word .smile { width: .78em; height: .78em; flex: none; }
+#greeting.opening #greet-word { opacity: 0 !important; transition: opacity 260ms ease; }
+
+#greet-skip {
+  position: absolute; left: 50%; bottom: 32px; z-index: 3;
+  transform: translateX(-50%);
+  padding: 8px 16px; border: 0; background: none;
+  font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+  color: var(--muted);
+  transition: color 200ms ease, opacity 240ms ease;
+}
+#greet-skip:hover { color: var(--ink); }
+#greeting.opening #greet-skip { opacity: 0; }
+
+/* ---- home: the opening scene ---- */
+/* the page opens with the top of "Welcome to" level with the top of the RLy logo */
+@media (min-width: 1181px) { .pg-home .stage { padding-top: 42px; } }
+/* every page and every menu section opens with its first line level with the top of the RLy letters, like the welcome (Rita 2026-12-21;
+   measured on the screen: the glyph tops differ by under 1px at 1440 wide) */
+@media (min-width: 1181px) {
+  .pg-photo .stage { padding-top: 44.5px; }
+  .pg-books .stage { padding-top: 40px; }      /* its first line is the title itself since 2026-12-23 */
+  .pg-travel .stage { padding-top: 42.5px; }
+  #experiences, #volunteering, #certifications { scroll-margin-top: 41.5px; }
+}
+.hero .eyebrow { margin-bottom: 6px; }
+.hero h1 {
+  margin: 0;
+  font-size: var(--fs-hero); font-weight: var(--light); line-height: 1.02;
+  color: var(--ink);
+}
+/* the small ’s after her name: the lettering of "Welcome to" and "Portfolio", so the three small words read as one (Rita 2026-12-23: "not significant but blend in") */
+.hero-s { margin-left: 0.12em; font-size: max(1.0625rem, 0.27em); font-style: italic; font-weight: var(--regular); line-height: 0; letter-spacing: 0; color: var(--gold-deep); }
+.hero-sub { margin: 10px 0 0; font-size: 1.0625rem; font-style: italic; font-weight: var(--regular); line-height: 1.4; color: var(--gold-deep); }   /* the same lettering as "Welcome to" (.eyebrow) */
+.hero-role { margin: 24px 0 0; font-weight: var(--regular); line-height: 1.5; color: var(--ink); }
+.hero-role span { margin: 0 10px; color: var(--gold); }
+.hero-place { margin: 2px 0 0; font-size: var(--fs-small); font-weight: var(--book); color: var(--muted); }
+.hero-place i { margin-right: 8px; font-size: 12px; color: var(--gold); }
+/* the time in Cambodia now, beside the place (Rita 2026-12-23; part 15 of site.js keeps it right) */
+.hero-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ht-line { margin: 0 10px; color: var(--gold); }
+@media (max-width: 560px) {     /* phones: the time has its own row, the clock under the pin */
+  .hero-time:not([hidden]) { display: block; }
+  .ht-line { display: none; }
+  .hero-place i { width: 12px; text-align: center; }
+}
+@media (max-width: 560px) {
+  /* phones: the two roles sit on two lines instead of breaking mid-phrase */
+  .hero-role span { display: block; width: 0; height: 0; overflow: hidden; margin: 0; }
+}
+
+/* Home keeps the first live site's one hairline between the name and the story. */
+/* the smile at the end of "This website brings together…": the greeting's own smile, as small as a letter (Rita 2026-12-23) */
+.nowrap-end { white-space: nowrap; }
+.text-smile { width: 1.15em; height: 1.15em; margin-left: 2px; vertical-align: -0.22em; color: var(--gold); }
+.hero .rule { height: 1px; margin: 44px 0 40px; background: #e9eeeb; }
+[data-theme="dark"] .hero .rule { background: #2b312e; }
+
+/* "About Rita" above the portrait: the lettering of "Rita Ly" in the opening (Literata, same weight and colour), at half its size
+   (Rita 2026-12-20; for a day it was in Inter) */
+.about-title { margin: 0 0 28px; font-size: clamp(2.125rem, 8vw, 2.75rem); font-weight: var(--light); line-height: 1.1; color: var(--gold); }
+
+/* About: the first two paragraphs stand beside the portrait and fill its height exactly, top line to last line;
+   the third starts underneath, across the whole column. */
+.about-flow { color: var(--ink-2); }
+.about-flow p { margin: 0; }
+.about-photo { position: relative; margin: 0 0 30px; }
+.about-photo img {
+  position: relative;
+  display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover;
+  border-radius: var(--photo-radius);
+}
+.about-photo::before {           /* Rita's own fine gold frame, set a little off the photo */
+  content: ""; position: absolute; inset: 9px -9px -9px 9px;
+  border: 1px solid var(--gold); border-radius: var(--photo-radius); opacity: 0.55;
+}
+.about-side p + p { margin-top: 20px; }
+.about-flow .about-after { margin-top: 22px; }
+@media (min-width: 620px) {
+  .about-flow { display: grid; grid-template-columns: var(--portrait) 1fr; column-gap: var(--photo-gap); }
+  .about-photo { margin: 0; align-self: start; }
+  .about-side { align-self: center; line-height: 31px; }
+  .about-side p { -webkit-hyphens: manual; hyphens: manual; }      /* whole words here: divided ones made the text a line shorter than the portrait beside it */
+  .about-flow .about-after { grid-column: 1 / -1; margin-top: 34px; }
+}
+@media (max-width: 619px) { .about-photo { max-width: 340px; margin-right: 9px; } }
+
+/* Personal Interests + Spoken Languages: the first live site's own, rule for rule (the interests glide in 17.25s, live 46s) */
+.interests, .langs { font-family: var(--font-sans); font-weight: 400; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+.interests{ display:flex; align-items:center; gap:18px; margin:30px 0 0; padding:14px 0;
+            border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.int-label{ flex:none; font-size:10.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+            color:var(--soft); line-height:1.5; }
+.int-label b{ display:block; font-weight:700; color:var(--gold-deep); }
+.int-track{ flex:1; overflow:hidden; position:relative;
+            -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+                    mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.int-belt{ display:flex; width:max-content; animation:glide 17.25s linear infinite; }
+.interests:hover .int-belt{ animation-play-state:paused; }
+/* the line can be moved by hand: two fingers on a trackpad, click and drag, or a finger on a phone (site.js, part 14) */
+.int-track.can-drag{ cursor:grab; touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+.int-track.dragging{ cursor:grabbing; }
+@keyframes glide{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+.int-list{ display:flex; align-items:center; margin:0; padding:0; list-style:none; }
+.int-list li{ display:flex; align-items:center; white-space:nowrap;
+              font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:21px; line-height:1.3;
+              color:var(--muted); transition:color .3s; }
+.int-list li::after{ content:"\2726"; font-style:normal; font-size:9px; color:var(--gold); margin:0 20px; opacity:.8; }
+.int-list li i{ font-size:12px; color:var(--gold); width:0; margin-right:0; opacity:0; overflow:hidden;
+                transition:width .3s ease, margin .3s ease, opacity .3s ease; }
+.int-list li:hover{ color:var(--gold-deep); }
+.int-list li:hover i{ width:16px; margin-right:7px; opacity:1; }
+@media (max-width:560px){ .interests{ gap:12px; } .int-list li{ font-size:19px; } }
+@media (prefers-reduced-motion:reduce){
+  .int-belt{ width:auto; }
+  .int-list{ flex-wrap:wrap; row-gap:4px; }
+  .int-list[aria-hidden]{ display:none; }
+  .int-track{ -webkit-mask-image:none; mask-image:none; }
+}
+
+.langs{ display:flex; align-items:flex-start; gap:18px; margin:0; padding:18px 0 20px; border-bottom:1px solid var(--line); }
+.langs .int-label{ padding-top:4px; }
+.lang-list{ flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0; padding:0; list-style:none; }
+.lang{ position:relative; display:flex; flex-direction:column; padding:4px 0 0 14px; border-left:1px solid var(--line);
+       transition:border-color .3s; }
+.lang:hover{ border-left-color:var(--gold); }
+.lg-native{ display:block; height:30px; line-height:30px; overflow:visible; font-size:22px; color:var(--soft); transition:color .35s, transform .35s;
+            font-family:"Cormorant Garamond","Khmer Sangam MN","Khmer MN","Thonburi",Georgia,serif; font-style:italic; }
+.lg-native:lang(km), .lg-native:lang(th){ font-style:normal; font-size:19px; }
+.lang:hover .lg-native{ color:var(--gold-deep); transform:translateX(2px); }
+.lg-name{ margin-top:4px; font-size:13.5px; font-weight:600; color:var(--ink); line-height:1.4; }
+.lg-level{ font-size:12px; color:var(--muted); line-height:1.4; }
+.meter{ display:flex; gap:4px; margin-top:9px; }
+.meter i{ width:16px; height:3px; border-radius:2px; background:var(--line); position:relative; overflow:hidden; }
+.meter i.on::after{ content:""; position:absolute; inset:0; background:var(--gold); transform:scaleX(0); transform-origin:left;
+                    transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+.langs.in .meter i.on::after{ transform:scaleX(1); }
+.meter i:nth-child(2)::after{ transition-delay:.12s; } .meter i:nth-child(3)::after{ transition-delay:.24s; }
+.meter i:nth-child(4)::after{ transition-delay:.36s; } .meter i:nth-child(5)::after{ transition-delay:.48s; }
+@media (max-width:560px){
+  .langs{ flex-direction:column; gap:12px; }
+  .lang-list{ grid-template-columns:1fr; gap:14px; width:100%; }
+}
+@media (prefers-reduced-motion:reduce){ .meter i.on::after{ transform:none; } }
+
+/* ---- Professional Experiences opens with the perspective they add up to ---- */
+.chapter { margin-top: var(--gap-section); }
+#experiences.chapter { margin-top: clamp(96px, 10.4vw, 150px); }      /* a clear pause after About Rita, ~1.6x a section gap (Rita 2026-12-21: "so close that it doesn't feel like a separate section, but not too much") */
+.chapter-head { text-align: center; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* the first live site's large gold title */
+.chapter-head h2 {
+  margin: 0;
+  font-size: clamp(25px, 3.8vw, 31px); font-weight: 700; letter-spacing: .16em; text-indent: .16em; line-height: 1.25; text-transform: uppercase;
+  color: var(--gold);
+}
+/* Volunteering and Certifications open the same way, with their own line, introduction and numbers */
+.chapter-head .eyebrow { font-family: var(--font); }
+.chapter-lede { margin: 18px auto 0; max-width: 520px; font-family: var(--font); color: var(--ink-2); text-wrap: pretty; }
+.chapter > .metric-row { max-width: var(--measure); margin-left: auto; margin-right: auto; text-align: center; }
+.chapter > .metric-row.two { grid-template-columns: repeat(2, 160px); justify-content: center; }      /* Volunteering: two numbers, close together in the middle */
+@media (max-width: 560px) {       /* the three numbers stay side by side on a phone */
+  .chapter > .metric-row { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; }
+  .chapter > .metric-row.two { grid-template-columns: repeat(2, 140px); justify-content: center; }
+  .chapter > .metric-row b { font-size: 1.5rem; }
+  .chapter > .metric-row span { font-size: 0.8125rem; white-space: nowrap; }
+}
+/* the perspective: a short quiet statement. Its point is in gold italics, and a fine gold line draws itself
+   under operate, grow, create value, one after the other, when the reader arrives (.in, part 12 of site.js) */
+.statement { max-width: 520px; margin: 26px auto 0; text-align: center; }
+.st-text { margin: 0; }
+.st-lead { display: block; font-family: var(--font-mark); font-size: clamp(25px, 2.6vw, 29px); font-weight: 500; line-height: 1.26; letter-spacing: -.005em; text-wrap: balance; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.st-lead em { font-style: italic; font-weight: 400; color: var(--gold-deep); }
+.st-more { display: block; max-width: 480px; margin: 16px auto 0; font-size: var(--fs-small); font-weight: var(--book); line-height: 1.75; text-wrap: balance; color: var(--ink-2); }
+.st-more b {
+  padding-bottom: 3px; font-weight: var(--regular); color: var(--ink-2); white-space: nowrap;
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 900ms var(--ease-in-out) 300ms;
+}
+.st-more b:nth-of-type(2) { transition-delay: 900ms; }
+.st-more b:nth-of-type(3) { transition-delay: 1500ms; }
+.js .statement:not(.in) .st-more b { background-size: 0 1px; }
+
+
+/* the closing words of the home page */
+.home-close { margin-top: var(--gap-section); text-align: center; }
+.home-close p { margin: 0 auto; max-width: 30em; color: var(--ink-2); }
+
+
+/* --------------------------------------------- 8 CAREER JOURNEY (HOME) */
+/* One line, oldest to newest. A photograph faces each story across the line; the year stands on
+   the line itself, so no empty rows interrupt the scroll. A gold pin rides the head of the gold
+   line as you read (site.js, "tracks"). */
+.journey { container-type: inline-size; container-name: journey; margin-top: calc(var(--gap-block) + 2cm + 106px); }      /* + room for the little Rita to greet (the title block above the line was removed, Rita 2026-12-21) */
+@media (max-width: 687px) { .journey { margin-top: calc(var(--gap-block) + 2cm + 88px); } }
+
+/* the shared line engine: an SVG drawn through every stop, filled as you read */
+.track { position: relative; }
+.track-svg { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.track-base { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.track-fill { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.track-halo { fill: none; stroke: var(--gold-glow); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.45; }
+.theme-grab .track-fill { stroke: var(--grab-line); }
+.theme-grab .track-halo { stroke: var(--grab-tint); }
+.track-marker {
+  position: absolute; left: 0; top: 0; z-index: 6;
+  width: 0; height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+html:not(.tracks-on) .track-marker { display: none; }
+.track-marker svg { max-width: none; }
+
+/* ---- the little Rita who walks the line. assets/js/little-rita.js draws her (clothes, face, steps, greeting, goodbye);
+   here only her size: the canvas is 212 of her units high, her feet stand 192 down, on the head of the line ---- */
+.girl { position: absolute; left: -30px; top: -86.4px; width: 60px; height: 96px; }
+@media (max-width: 687px) { .girl { left: -25px; top: -71.6px; width: 50px; height: 80px; } }
+
+/* a stop is a story with its photograph (.j-photo) or a short card (.j-item) */
+.j-year, .j-photo, .j-item, .j-dual, .j-end { position: relative; z-index: 1; }
+.j-year b {
+  display: inline-block;
+  font-size: 38px; font-style: italic; font-weight: var(--light); line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--line-strong);
+  transition: color 700ms ease;
+}
+.j-year.lit b { color: var(--gold); }
+.j-dot {
+  position: absolute; left: 17px; top: 2px; z-index: 3;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: var(--bg); color: var(--soft); font-size: 12px;
+  transform: translateX(-50%) scale(0.86);
+  transition: transform 520ms cubic-bezier(0.34, 1.5, 0.64, 1), border-color 400ms ease, color 400ms ease, box-shadow 400ms ease;
+}
+.lit > .j-dot {
+  transform: translateX(-50%) scale(1);
+  border-color: var(--gold); color: var(--gold-deep);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--gold-soft);
+}
+
+/* what kind of stop it is: under the symbol on the line on wide windows, beside the date on phones */
+.j-tag { display: none; }
+
+/* words */
+.j-when {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px;
+  margin: 0 0 6px;
+  font-size: var(--fs-label); font-weight: var(--regular); letter-spacing: 0.04em; line-height: 1.5;
+  color: var(--gold-deep);
+  font-variant-numeric: tabular-nums;
+}
+.j-type { display: inline-flex; align-items: baseline; gap: 7px; letter-spacing: 0; color: var(--muted); }
+.j-type i { font-size: 11px; color: var(--gold); }
+.j-title { margin: 0 0 3px; font-size: clamp(1.375rem, 2.2vw, 1.5rem); line-height: 1.25; color: var(--ink); }
+.j-title a { color: var(--ink); text-decoration: none; transition: color 220ms ease; }
+.j-title a:hover { color: var(--gold-deep); }
+.j-role { margin: 0; font-size: var(--fs-small); font-weight: var(--regular); line-height: 1.5; color: var(--ink); }
+.j-role b { color: var(--gold-deep); }
+.j-text .j-more .text-action { margin-top: 0; font-size: inherit; font-weight: var(--medium); }
+.j-more { display: block; margin-top: 1px; color: var(--muted); }      /* the extra detail (Top 3, Part-time…) has its own row */
+.j-story { margin: 10px 0 0; font-size: var(--fs-small); font-weight: var(--book); color: var(--ink-2); }
+.j-story strong { color: var(--ink-2); }
+.j-story .snt { display: block; }                 /* every sentence starts on its own row */
+.j-story .snt + .snt { margin-top: 9px; }
+/* a result underlined twice by hand, in the site's gold: the two strokes draw one after the other
+   when the words themselves reach the reader (.go, part 7 of site.js). Not an inline-block: its spaces would keep
+   their width while the rest of an even line is stretched */
+.j-story .drawn { position: relative; font-weight: 700; white-space: nowrap; }
+.drawn svg { position: absolute; left: -2px; top: calc(100% - 0.22em); width: calc(100% + 4px); max-width: none; height: 9px; overflow: visible; pointer-events: none; }
+.drawn path { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1 1; transition: stroke-dashoffset 900ms var(--ease-in-out), opacity 1ms linear; transition-delay: calc(250ms + var(--turn, 0) * 1300ms); }
+.drawn path + path { stroke-width: 1.2; transition-delay: calc(1050ms + var(--turn, 0) * 1300ms); }
+.nb:has(> .drawn) ~ .nb > .drawn { --turn: 1; }      /* several results in one sentence are underlined in turn; .nb keeps the comma with its words */
+.nb:has(> .drawn) ~ .nb:has(> .drawn) ~ .nb > .drawn { --turn: 2; }
+html.tracks-on .drawn:not(.go) path { stroke-dashoffset: 1; opacity: 0; transition: none; }      /* unseen from the first moment, also for a reader who gets here quickly */
+/* the sentence with the three results: none of them may break, so its lines are hard to fill. "achieved" stays with the first one (.tie: its own
+   space does not break); on a large screen two results share a line: a hair closer together, in a story 16px wider than its column, so that
+   they fit with room to spare on every computer; on small foldables and in windows just over 1180px its first line is a hair closer together,
+   or "portfolio" stands on a line by itself; on the smallest phones the sentence stays on the left, because "and a" between two results
+   was pulled from edge to edge */
+.tie { white-space: nowrap; }
+@container journey (min-width: 918px) {
+  .tie { white-space: normal; }
+  .tie + .nb, .tie + .nb + .nb { letter-spacing: -0.015em; word-spacing: -0.04em; }
+  .j-photo .j-text:has(.tie) { margin-right: -16px; }
+}
+@container journey ((max-width: 312px) or ((min-width: 640px) and (max-width: 690px))) { .j-story .snt:has(> .tie)::first-line { letter-spacing: -0.022em; word-spacing: -0.06em; } }
+@container journey ((min-width: 640px) and (max-width: 650px)) { .j-story .snt:has(> .tie) { letter-spacing: -0.014em; } }
+@media (max-width: 343px) { .tie { white-space: normal; } .j-story .snt:has(> .tie) { text-align: left; } }
+.j-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.j-list li { position: relative; padding-left: 15px; font-size: var(--fs-caption); font-weight: var(--book); line-height: 1.6; color: var(--ink-2); }
+.j-list li::before {
+  content: ""; position: absolute; left: 1px; top: 0.7em;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--gold);
+}
+.j-text .btn { margin-top: 18px; position: relative; isolation: isolate; overflow: hidden; }
+/* "See more of my work": a wave of gold runs through it from left to right, over and over without a pause, as long as it is on screen
+   (.wave, part 7 of site.js) */
+.j-text .btn::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; width: 100%;
+  background: linear-gradient(100deg, transparent 4%, var(--gold-soft) 20%, var(--gold-glow) 44%, var(--gold-glow) 60%, transparent 82%);
+  transform: translateX(-101%); pointer-events: none;
+}
+.j-text .btn.wave::before { animation: goldWave 1500ms var(--ease-in-out) 500ms infinite; }
+.j-text .btn:hover::before { opacity: 0; }
+@keyframes goldWave { from { transform: translateX(-101%); } to { transform: translateX(101%); } }
+.j-text .text-action { margin-top: 12px; }
+
+/* photographs: press one to see it large */
+.j-shot {
+  position: relative; display: block; overflow: hidden;
+  width: 100%; margin: 0; padding: 0; border: 0;
+  border-radius: var(--photo-radius);
+  background: var(--bg-warm);
+  cursor: zoom-in;
+}
+.j-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1100ms var(--ease); }
+.j-shot:hover img { transform: scale(1.025); }
+.j-shot:hover { box-shadow: 0 24px 50px -32px var(--shadow); }
+.r-3-2 { aspect-ratio: 3 / 2; }
+.r-4-3 { aspect-ratio: 4 / 3; }
+.r-3-4 { aspect-ratio: 3 / 4; }
+.r-5-7 { aspect-ratio: 5 / 7; }
+.r-2-3 { aspect-ratio: 2 / 3; }
+/* words and photographs ease in as soon as they enter the screen; only the line and its dots wait for
+   the reader, so the lower part of the screen is never left empty */
+.j-text, .j-shot { transition: opacity 520ms ease, transform 700ms var(--ease), box-shadow 400ms ease; }
+html.tracks-on .j-text:not(.in),
+html.tracks-on .j-shot:not(.in) { opacity: 0; transform: translateY(12px); }
+
+/* the timeline speaks a size smaller than the rest of the page, so the line and the space can breathe */
+.track[data-track="journey"] {
+  --row: 176px;                /* the empty space between one row and the next, on wide windows */
+  --fs-label: 0.8125rem;       /* 13px */
+  --fs-small: 0.90625rem;      /* 14.5px */
+  --fs-caption: 0.875rem;      /* 14px */
+}
+.track[data-track="journey"] .j-title { font-size: 1.25rem; }
+.track[data-track="journey"] .j-year b { font-size: 32px; }
+.track[data-track="journey"] .j-story { line-height: 1.7; }
+.track[data-track="journey"] .btn { min-height: 36px; padding: 5px 14px 6px; }
+
+/* the head of a stop, read in one glance; each row has one job and only the title is gold:
+   date (small, grey) · title (large, gold) · organization or role (italic) · extra detail (small, grey; a result in ink) */
+.track[data-track="journey"] .j-when { margin-bottom: 5px; font-size: 0.8125rem; color: var(--muted); }
+.track[data-track="journey"] .j-title { margin-bottom: 4px; font-size: 1.3125rem; font-weight: var(--medium); line-height: 1.2; color: var(--gold-deep); }
+.track[data-track="journey"] .j-title a { color: inherit; }
+.track[data-track="journey"] .j-title a:hover { color: var(--ink); }
+.track[data-track="journey"] .j-role { font-size: 0.96875rem; font-style: italic; line-height: 1.45; color: var(--ink); }
+.track[data-track="journey"] .j-more { margin-top: 3px; font-size: 0.8125rem; font-style: normal; line-height: 1.5; color: var(--muted); }
+.track[data-track="journey"] .j-more b,
+.track[data-track="journey"] .j-more .text-action { font-weight: var(--medium); color: var(--ink); }
+.track[data-track="journey"] .j-more .text-action i { color: var(--gold); }
+.track[data-track="journey"] .j-more .text-action:hover { color: var(--gold-deep); }
+.track[data-track="journey"] .j-story { margin-top: 15px; }
+
+/* -- phones and narrow windows: the line runs down the left. A clear pause between one award or experience and the next (Rita 2026-12-24:
+      64px was "too tight… mixing up together"), about half of it between the three photographs of the two degrees -- */
+.track[data-track="journey"] { padding: 6px 0 4px; }
+.j-year { padding: 2px 0 14px 46px; }
+.j-year .stop-anchor {
+  position: absolute; left: 17px; top: 24px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bg); border: 1.5px solid var(--line-strong);
+  transform: translate(-50%, -50%);
+  transition: border-color 300ms ease, background-color 300ms ease;
+}
+.j-year.lit .stop-anchor { border-color: var(--gold); background: var(--gold); }
+.j-photo, .j-item, .j-dual { padding: 0 0 112px 46px; }
+.j-photo { display: grid; gap: 16px; }
+.j-photo .j-shot { order: 2; max-width: 460px; }
+.j-photo .j-text { order: 1; padding-top: 6px; }
+.j-item .j-text { padding-top: 6px; }
+.j-dual { display: grid; gap: 56px; }
+.jd-side .j-text { margin-top: 12px; }
+.jd-side .j-shot { max-width: 400px; }
+.jd-right .j-shot { aspect-ratio: 3 / 2; }        /* the whole stage, when there is room to show it */
+.jd-mid { margin: 0; max-width: 300px; }
+.jd-mid .j-shot { box-shadow: none; }
+.jd-cap { margin: 12px 0 0; font-size: 1.125rem; font-style: italic; line-height: 1.35; color: var(--gold-deep); }
+.j-end { height: 24px; }
+.j-end .stop-anchor {
+  position: absolute; left: 17px; top: 12px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--bg); border: 1.5px solid var(--line-strong);
+  transform: translate(-50%, -50%);
+  transition: background-color 400ms ease, border-color 400ms ease;
+}
+html.tracks-on .j-end .stop-anchor { opacity: 0; }       /* the little Rita stands here */
+@media (prefers-reduced-motion: reduce) { html.tracks-on .j-end .stop-anchor { opacity: 1; } }
+.j-end.lit .stop-anchor { background: var(--gold); border-color: var(--gold); }
+
+/* -- wide windows: the line runs down the middle, photo on one side, story on the other -- */
+@container journey (min-width: 640px) {
+  /* the year takes no row of its own: it stands on the line at the head of the stop that follows */
+  .j-year { height: 0; padding: 0; text-align: center; z-index: 2; }
+  .j-year b { position: relative; padding: 4px 6px; background: var(--bg); }
+  .j-year .stop-anchor { left: 50%; top: 26px; opacity: 0; }
+  .j-photo, .j-item, .j-dual { --dot-top: 0px; }
+  .j-year + .j-photo,
+  .j-year + .j-item { --dot-top: 66px; }
+
+  .j-text .j-type { display: none; }
+  .j-tag {
+    display: block; position: absolute; left: 50%; top: calc(var(--dot-top) + 39px); z-index: 2;
+    padding: 7px 7px 2px; transform: translateX(-50%);
+    background: var(--bg); color: var(--muted);
+    font-size: var(--fs-label); font-weight: var(--regular); line-height: 1.5; white-space: nowrap;
+  }
+  .j-dot { left: 50%; top: var(--dot-top); width: 38px; height: 38px; font-size: 13px; }
+
+  /* the outer edges stay where the live site's timeline has them; the line has a wide, quiet band in the middle
+     (it curves gently there: shape() in part 6 of site.js) and a long breath between two stops */
+  .j-photo {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 0 23cqi;
+    padding: 0 0 var(--row);
+  }
+  .j-photo .j-shot { max-width: 350px; }
+  .j-photo .j-shot.r-3-4 { max-width: 280px; }
+  .j-photo.photo-left .j-shot { justify-self: end; }       /* both sides stand equally far from the line */
+  .j-photo .j-text { padding: 0; }
+  .j-photo.photo-left .j-shot { order: 1; }
+  .j-photo.photo-left .j-text { order: 2; }
+  .j-photo.photo-right .j-shot { order: 2; }
+  .j-photo.photo-right .j-text { order: 1; }
+
+  /* two short stops without a photograph share one stretch of the line, one on each side */
+  .j-duo { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0 23cqi; padding-bottom: var(--row); }
+  .j-duo > * { position: static; grid-row: 1; padding: 0; }     /* their dots belong to the line, not to their column */
+  .j-duo .right { grid-column: 2; }
+  .j-duo .left { grid-column: 1; margin-top: 190px; }
+  .j-duo .j-text { padding: 0; }
+  .j-duo .j-year { position: absolute; left: 0; right: 0; top: 190px; }
+  .j-duo .left { --dot-top: 256px; }
+
+  /* Arizona · both degrees · AUPP: three photographs of one height; the two diplomas in the middle
+     portrait point to their universities */
+  .j-dual { grid-template-columns: 1.0714fr 1fr 1.0714fr; gap: 0 6cqi; align-items: start; padding: 76px 0 var(--row); z-index: 7; }   /* above the pin, which passes behind the portrait */
+  .jd-side .j-shot { max-width: none; }
+  .jd-side .j-list li { padding-left: 12px; font-size: 13px; }
+  .jd-right .j-shot { aspect-ratio: 5 / 7; }
+  .jd-right .j-shot img { object-position: 64% 50%; }
+  .jd-mid { position: relative; max-width: none; text-align: center; }
+  .jd-cap { position: relative; display: inline-block; margin: 12px 0 0; padding: 0 8px 8px; background: var(--bg); font-size: 1rem; white-space: nowrap; }
+  /* short gold ties from the middle portrait to both sides, level with the diplomas */
+  .jd-mid::before, .jd-mid::after {
+    content: ""; position: absolute; top: calc(88cqi / 3.1428 * 1.5 * 0.56); width: 6cqi; height: 1px;
+    background: var(--gold);
+    transition: transform 620ms var(--ease) 380ms;
+  }
+  .jd-mid::before { right: 100%; transform-origin: 100% 50%; }
+  .jd-mid::after { left: 100%; transform-origin: 0 50%; }
+  html.tracks-on .j-dual:not(.lit) .jd-mid::before,
+  html.tracks-on .j-dual:not(.lit) .jd-mid::after { transform: scaleX(0); }
+
+  .j-end { height: 30px; }
+  .j-end .stop-anchor { left: 50%; top: 12px; }
+}
+/* CP ALL's long company name stays on one row wherever there is room for it */
+@container journey (min-width: 830px) { .j-one { font-size: 13.75px; white-space: nowrap; } }
+@container journey (min-width: 930px) { .j-one { font-size: inherit; } }
+
+
+
+/* ------------------------------------- 9 LINE TRACKS: GRAB, CERTS, GIVING */
+/* every track: an SVG line through the stops (site.js) and a marker at its head */
+.t-card {
+  position: relative;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line); border-radius: var(--photo-radius);
+  background: var(--bg);
+  transition: opacity 520ms ease, transform 700ms var(--ease);
+}
+html.tracks-on .t-card:not(.in) { opacity: 0; transform: translateY(12px); }
+.t-card h2,
+.t-card h3 { margin: 0 0 5px; font-size: 1.25rem; font-weight: var(--regular); line-height: 1.3; color: var(--ink); }
+.t-card p { margin: 0; font-size: var(--fs-small); font-weight: var(--book); color: var(--ink-2); }
+
+/* ---- Grab: the niche services, with the little car ---- */
+.track[data-track="grab"] { container-type: inline-size; margin-top: 92px; padding: 100px 0 0; }      /* the car and its chauffeur wait above the first stop */
+.g-item { position: relative; z-index: 1; padding: 8px 0 18px 58px; }
+.g-item + .g-item { margin-top: 70px; }         /* room to breathe (Rita 2026-12-19: "too tight", never overlap them again) */
+.g-dot {
+  position: absolute; left: 22px; top: 16px; z-index: 2;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line-strong); border-radius: 50%;
+  background: var(--bg); color: var(--soft); font-size: 14px;
+  transform: translateX(-50%) scale(0.86);
+  transition: transform 520ms cubic-bezier(0.34, 1.5, 0.64, 1), border-color 400ms ease, color 400ms ease, box-shadow 400ms ease;
+}
+.g-item.lit .g-dot {
+  transform: translateX(-50%) scale(1);
+  border-color: var(--grab-line); color: var(--grab);
+  box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--grab-tint), 0 0 22px 2px var(--grab-soft);
+}
+.g-no {
+  display: block; margin-bottom: 4px;
+  font-size: 1.0625rem; font-style: italic; line-height: 1.2; color: var(--soft);
+  transition: color 400ms ease;
+}
+.g-item.lit .g-no { color: var(--grab); }
+/* a service: no box (Rita 2026-12-19). A small number, the name in the page title's letters in Grab green,
+   then the description in the same letters as the journey stories */
+.g-item .t-card { padding: 0; border: 0; border-radius: 0; background: none; }
+.g-item .g-no { margin-bottom: 6px; font-family: var(--font-sans); font-size: 0.8125rem; font-style: normal; font-weight: 500; letter-spacing: .14em; }
+.g-item .t-card h3 { margin: 0 0 10px; font-family: var(--font-mark); font-size: clamp(1.75rem, 7vw, 2rem); font-weight: 500; line-height: 1.1; letter-spacing: -.005em; color: var(--grab); }
+.g-item .t-card p { font-size: 0.90625rem; line-height: 1.7; }
+.g-item .yt-btn, .g-item .yt-frame { margin-top: 20px; }
+.g-end { position: relative; z-index: 1; height: 44px; margin-top: 64px; }
+.g-end .stop-anchor {
+  position: absolute; left: 22px; top: 22px; width: 11px; height: 11px; border-radius: 50%;
+  border: 1.5px solid var(--line-strong); background: var(--bg); transform: translate(-50%, -50%);
+  transition: background-color 400ms ease, border-color 400ms ease;
+}
+.g-end.lit .stop-anchor { background: var(--grab-line); border-color: var(--grab-line); }
+@container (min-width: 640px) {
+  .g-item { display: flex; padding: 0; }
+  .g-item + .g-item { margin-top: 150px; }      /* as between the volunteer roles */
+  .g-item.left { justify-content: flex-start; }
+  .g-item.right { justify-content: flex-end; }
+  .g-item .t-card { width: calc(50% - 64px); padding-top: 4px; }
+  .g-item.left .t-card { text-align: right; }        /* both sides lean towards the line, like the certificates */
+  .g-item.left .t-card p { text-align-last: right; }      /* even on both sides like the others; only its last line leans towards the road */
+  .g-item.left .yt-btn, .g-item.left .yt-frame { margin-left: auto; }
+  .g-dot { left: 50%; top: 0; width: 46px; height: 46px; font-size: 15px; }
+  .g-end .stop-anchor { left: 50%; }
+}
+
+/* the car: a black S-Class seen from above (38 x 84 px), and its chauffeur (90 px tall); both a little smaller on phones */
+.ride { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+@media (max-width: 687px) { .ride { transform: scale(0.86); } }
+.marker-car .car-rig { position: absolute; left: 0; top: 0; }      /* site.js turns it with the road */
+.marker-car .car-body {
+  position: absolute; left: -19.2px; top: -42px; width: 38.4px; height: 84px;
+  filter: drop-shadow(0 4px 6px var(--shadow));
+}
+.marker-car .car-body svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.marker-car .car-beam {           /* headlight light on the road ahead */
+  position: absolute; left: -28px; top: 35px; width: 56px; height: 64px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0, var(--car-light), transparent 70%);
+  opacity: 0.5; filter: blur(2px);
+  transition: opacity 300ms ease;
+}
+.marker-car:not(.moving) .car-beam { opacity: 0.22; }
+:root[data-theme="dark"] .marker-car .car-beam { background: radial-gradient(ellipse 50% 100% at 50% 0, #ffd98a, rgba(255, 196, 92, 0.35) 38%, transparent 70%); }
+/* the chauffeur: assets/js/chauffeur.js draws him; here only his canvas (the same left and top are written there) */
+.driver { position: absolute; left: -10px; top: -70px; width: 102px; height: 122px; }
+.car-door, .car-inside rect { opacity: 0; }
+/* small gold sparkles left behind the car (made in site.js) */
+.glint {
+  position: absolute; left: 0; top: 0; z-index: 5;
+  width: var(--size, 7px); height: var(--size, 7px); margin: calc(var(--size, 7px) / -2) 0 0 calc(var(--size, 7px) / -2);
+  background: var(--spark);
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+  pointer-events: none;
+  animation: glint var(--life, 1200ms) ease-out forwards;
+}
+.glint.pale { background: var(--spark-pale); }
+@keyframes glint {
+  0%   { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.2); }
+  18%  { opacity: 1; transform: translate(calc(var(--x) + var(--dx) * 0.3), calc(var(--y) + var(--dy) * 0.3)) scale(1.15) rotate(calc(var(--turn) * 0.3)); }
+  45%  { opacity: 0.55; }
+  62%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0.15) rotate(var(--turn)); }
+}
+
+/* ---- Certifications: a thread that weaves between the seals ---- */
+.track[data-track="certs"] { container-type: inline-size; padding: 46px 0 0; }      /* the star has room above the first year */
+.track[data-track="certs"] .track-base,
+.track[data-track="vol"] .track-base { stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1 8; opacity: 0.8; }
+/* a year and its certificates. The oval stays at the top of the screen while its certificates go by, and the next
+   year pushes it away. The line passes through .c-spot, which never moves. */
+.c-year { position: relative; padding-top: 18px; }
+.c-spot { position: absolute; left: 30px; top: 49px; width: 0; height: 0; }
+.c-chapter { position: sticky; top: 24px; z-index: 3; display: flex; pointer-events: none; }
+.c-chapter + .c-item { margin-top: 40px; }
+@media (max-width: 1180px) { .c-chapter { top: 72px; } }      /* below the top bar */
+.c-pill {
+  display: inline-flex; flex-direction: column; align-items: flex-start;
+  margin-left: 4px;
+  padding: 7px 22px 9px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg);
+  transition: border-color 500ms ease, box-shadow 500ms ease;
+}
+.c-pill b { font-size: 1.5rem; font-weight: var(--light); line-height: 1.1; letter-spacing: var(--tight); color: var(--soft); transition: color 500ms ease; }
+.c-pill span { margin-top: 1px; font-size: 13px; font-weight: var(--regular); line-height: 1.4; color: var(--muted); }
+.c-year.lit .c-pill { border-color: var(--gold); box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--gold-soft); }
+.c-year.lit .c-pill b { color: var(--gold-deep); }
+.c-item { position: relative; z-index: 1; padding: 12px 0 60px 86px; }      /* generous room from one to the next (Rita, 2026-12-19) */
+.c-seal {
+  position: absolute; left: 30px; top: 42px; z-index: 2;
+  width: 56px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line); border-radius: 50%;
+  background: var(--seal);
+  transform: translate(-50%, -50%) scale(0.84);
+  transition: transform 560ms cubic-bezier(0.34, 1.5, 0.64, 1), border-color 400ms ease, box-shadow 400ms ease;
+}
+.c-seal::before {
+  content: ""; position: absolute; inset: -7px; border-radius: 50%;
+  border: 1px dashed var(--line); transition: border-color 400ms ease;
+}
+.c-seal img { position: relative; width: 66%; height: 66%; object-fit: contain; filter: grayscale(1); opacity: 0.55; transition: filter 500ms ease, opacity 500ms ease; }
+.c-seal img.round { width: 94%; height: 94%; object-fit: cover; border-radius: 50%; }
+.c-seal img.sm { width: 50%; height: 50%; }
+.c-item.lit .c-seal {
+  transform: translate(-50%, -50%) scale(1);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 24px 2px var(--gold-soft);
+}
+.c-item.lit .c-seal::before { border-color: var(--gold); animation: spin 18s linear infinite; }
+.c-item.lit .c-seal img { filter: none; opacity: 1; }
+.c-org {
+  display: block; margin-bottom: 4px;
+  font-size: var(--fs-label); font-weight: var(--regular); line-height: 1.4;
+  color: var(--gold-deep);
+}
+.c-meta { display: block; margin-top: 4px; font-size: var(--fs-label); font-weight: var(--regular); line-height: 1.45; color: var(--muted); }
+.c-item .t-card h3 { margin-bottom: 0; }
+.c-end { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; padding: 22px 0 0 12px; }
+.c-end .stop-anchor {
+  flex: none; width: 36px; height: 36px; margin-left: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line); border-radius: 50%;
+  background: var(--bg); color: var(--soft); font-size: 12px;
+  transition: border-color 500ms ease, color 500ms ease, box-shadow 500ms ease;
+}
+.c-end p {
+  margin: 0;
+  font-style: italic; font-size: 1.25rem; line-height: 1.3;
+  color: var(--muted); transition: color 500ms ease;
+}
+.c-end.lit .stop-anchor { border-color: var(--gold); color: var(--gold-deep); box-shadow: 0 0 0 6px var(--gold-soft), 0 0 26px var(--gold-glow); }
+.c-end.lit p { color: var(--gold-deep); }
+@container (min-width: 640px) {
+  .c-year { padding-top: 20px; }
+  .c-spot { left: 50%; top: 51px; }
+  .c-chapter { justify-content: center; }
+  .c-chapter + .c-item { margin-top: 76px; }
+  .c-pill { align-items: center; margin-left: 0; }
+  .c-item { display: flex; padding: 6px 0 104px; min-height: 104px; }
+  .c-item.left { justify-content: flex-start; }
+  .c-item.right { justify-content: flex-end; }
+  .c-item.left .c-seal { left: calc(50% - 56px); }
+  .c-item.right .c-seal { left: calc(50% + 56px); }
+  .c-item .t-card { width: calc(50% - 114px); }
+  .c-item.left .t-card { text-align: right; }
+  .c-end { flex-direction: column; padding: 26px 0 0; gap: 12px; }
+}
+
+/* narrow windows: the cards slide away under the oval behind a soft strip of the page colour */
+@container (max-width: 639.98px) {
+  .c-chapter::before {
+    content: ""; position: absolute; z-index: -1; inset: -16px -24px -22px;
+    background: linear-gradient(var(--bg) 74%, transparent);
+    opacity: 0; transition: opacity 200ms ease;
+  }
+  .c-chapter.stuck::before { opacity: 1; }
+}
+
+/* a certificate: no box, the same letters as the services on the Grab page, its name the one thing in gold */
+.c-item .t-card { padding: 10px 0; border: 0; border-radius: 0; background: none; }
+.c-item .t-card h3 { font-family: var(--font-mark); font-size: clamp(1.5rem, 6vw, 1.75rem); font-weight: 500; line-height: 1.12; color: var(--gold-deep); text-wrap: balance; }
+.c-item .c-org { margin-bottom: 5px; color: var(--ink); text-wrap: balance; }
+.c-item .c-meta { margin-top: 7px; }
+@container (min-width: 640px) { .c-item .t-card { translate: 0 calc(36px - 50%); } }      /* every name stands level with the middle of its seal */
+
+/* the star that leads the thread */
+.marker-star svg {
+  position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; overflow: visible;
+  animation: spin 9s linear infinite;
+}
+.marker-star path { fill: var(--gold-glow); stroke: var(--gold-deep); stroke-width: 0.9; }
+:root[data-theme="dark"] .marker-star path { fill: var(--gold); }
+.marker-star::before {
+  content: ""; position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-glow), transparent 66%); opacity: 0.6;
+}
+
+/* ---- Volunteering: a heartbeat line, led by a beating heart ----
+   Each story reads the same way: what it was on the left, its photograph on the right. */
+.track[data-track="vol"] { container-type: inline-size; padding: 58px 0 0; }      /* and the heart above the first role */
+.v-item {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 0 8px; align-items: start;
+  padding: 0 0 92px;
+}
+.v-seal {
+  grid-column: 1; justify-self: center;
+  position: relative; margin-top: 4px;
+  width: 50px; height: 50px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line); border-radius: 50%;
+  background: var(--seal); color: var(--seal-ink);
+  font-size: 9.5px; font-weight: var(--medium); letter-spacing: 0.02em;
+  transform: scale(0.84);
+  transition: transform 560ms cubic-bezier(0.34, 1.5, 0.64, 1), border-color 400ms ease, box-shadow 400ms ease;
+}
+.v-seal::before {
+  content: ""; position: absolute; inset: -7px; border-radius: 50%;
+  border: 1px dashed var(--line); transition: border-color 400ms ease;
+}
+.v-seal img { position: relative; width: 68%; height: 68%; object-fit: contain; filter: grayscale(1); opacity: 0.6; transition: filter 500ms ease, opacity 500ms ease; }
+.v-seal img.round { width: 96%; height: 96%; object-fit: cover; border-radius: 50%; }
+.v-seal img.wide-logo { width: 84%; height: 84%; }
+.v-item.lit .v-seal { transform: scale(1); border-color: var(--gold); box-shadow: 0 0 0 5px var(--bg), 0 0 24px 2px var(--gold-soft); }
+.v-item.lit .v-seal::before { border-color: var(--gold); animation: spin 18s linear infinite; }
+.v-item.lit .v-seal img { filter: none; opacity: 1; }
+.v-body { grid-column: 2; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-left: 6px; }
+.v-text { transition: opacity 520ms ease, transform 700ms var(--ease); }
+html.tracks-on .v-text:not(.in) { opacity: 0; transform: translateY(12px); }
+.v-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 0 0 5px; font-size: var(--fs-label); font-weight: var(--regular); line-height: 1.5; color: var(--muted); }
+.v-when { letter-spacing: 0.04em; color: var(--gold-deep); }
+.v-meta span:not(:last-child)::after { content: "·"; margin-left: 10px; color: var(--line-strong); }
+.v-text h3 { margin: 0; font-size: clamp(1.25rem, 2.1vw, 1.4375rem); line-height: 1.28; color: var(--ink); }
+.v-org { display: block; margin: 2px 0 0; font-size: var(--fs-small); font-weight: var(--regular); line-height: 1.5; color: var(--gold-deep); }
+.v-text p { margin: 10px 0 0; max-width: 37em; font-size: var(--fs-small); font-weight: var(--book); color: var(--ink-2); }
+.v-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 12px; }
+.v-stat b { font-size: 1.75rem; font-weight: var(--light); line-height: 1.15; letter-spacing: var(--tight); color: var(--gold-deep); white-space: nowrap; }
+.v-stat span { font-size: var(--fs-caption); font-weight: var(--regular); color: var(--muted); }
+/* a quiet signature above the CCSP posts: they are Rita's own work */
+.made-note { display: flex; align-items: center; gap: 14px; margin: 6px 0 20px; }
+.made-note i {
+  flex: none; width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--gold); border-radius: 50%;
+  color: var(--gold-deep); font-size: 14px;
+}
+.made-note p { margin: 0; font-size: 1.0625rem; font-style: italic; font-weight: var(--regular); line-height: 1.4; color: var(--gold-deep); }
+/* two roles at one organisation (CDL), joined by a short line */
+.dual-roles { margin: 0; padding: 0; list-style: none; }
+.dual-roles li { position: relative; padding-left: 20px; }
+.dual-roles li + li { margin-top: 4px; }
+.dual-roles li::before {
+  content: ""; position: absolute; left: 0; top: 0.75em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+}
+.dual-roles li + li::before { background: var(--bg); border: 1.5px solid var(--gold); }
+.dual-roles li:not(:last-child)::after {
+  content: ""; position: absolute; left: 3.5px; top: calc(0.75em + 10px); bottom: -13px;
+  width: 1px; background: var(--line-strong);
+}
+.v-end { position: relative; z-index: 1; display: grid; grid-template-columns: 60px 1fr; column-gap: 8px; align-items: center; }
+.v-end .stop-anchor {
+  justify-self: center;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line); border-radius: 50%;
+  background: var(--bg); color: var(--soft); font-size: 13px;
+  transition: border-color 500ms ease, color 500ms ease, box-shadow 500ms ease;
+}
+.v-end p { margin: 0 0 0 6px; font-style: italic; font-size: 1.25rem; line-height: 1.3; color: var(--muted); transition: color 500ms ease; }
+.v-end.lit .stop-anchor { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 6px var(--gold-soft), 0 0 28px var(--gold-glow); }
+.v-end.lit p { color: var(--gold-deep); }
+@container (min-width: 640px) {
+  .v-item { grid-template-columns: 96px minmax(0, 1fr); gap: 0; padding-bottom: 150px; }
+  .v-seal { width: 62px; height: 62px; margin-top: 2px; font-size: 11px; }
+  .v-body { padding-left: 0; gap: var(--shot-gap); }
+  .v-item.with-photo .v-body { grid-template-columns: minmax(0, 1fr) 47%; column-gap: 40px; align-items: center; }
+  .v-item.with-photo .v-more { grid-column: 1 / -1; }
+  .v-end { grid-template-columns: 96px 1fr; column-gap: 0; }
+  .v-end p { margin-left: 0; }
+}
+
+/* a role reads like a stop of the journey: the date small and grey, the name in gold, the organisation in italic ink,
+   the story in the journey's own letters */
+.v-text .v-meta { margin: 0 0 6px; font-size: 0.8125rem; font-weight: var(--regular); line-height: 1.5; color: var(--muted); }
+.v-text h3 { font-family: var(--font-mark); font-size: clamp(1.5rem, 6vw, 1.75rem); font-weight: 500; line-height: 1.12; color: var(--gold-deep); text-wrap: balance; }
+.v-when { color: inherit; }
+.v-org { margin-top: 6px; font-size: 0.96875rem; font-style: italic; line-height: 1.45; color: var(--ink); }
+.v-text p { margin-top: 13px; font-size: 0.90625rem; line-height: 1.7; }
+/* the dots between date, length and field: a row never ends with one */
+.v-text .v-meta { gap: 0; margin-left: -21px; clip-path: inset(0 0 0 21px); }
+.v-text .v-meta span { position: relative; padding-left: 21px; }
+.v-text .v-meta span::after { content: none; }
+.v-text .v-meta span::before { content: "·"; position: absolute; left: 8px; color: var(--line-strong); }
+
+/* when the line reaches a stop, one fine ring opens around its symbol and fades (.arrive, part 6 of site.js) */
+.arrive > .j-dot::after, .arrive > .g-dot::after, .arrive > .c-seal::after, .arrive > .v-seal::after,
+.arrive > .c-chapter .c-pill::after, .arrive.c-end .stop-anchor::after, .arrive.v-end .stop-anchor::after,
+.arrive > .p-dot::after, .arrive.p-end .stop-anchor::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 999px; border: 1px solid var(--gold);
+  pointer-events: none; animation: ringOut 950ms cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+.c-pill, .c-end .stop-anchor, .v-end .stop-anchor { position: relative; }
+.arrive > .g-dot::after { border-color: var(--grab-line); }
+.arrive > .v-seal::after { --open: 1.3; }          /* the words are close */
+@media (max-width: 687px) { .arrive > .c-seal::after, .arrive > .g-dot::after, .arrive > .j-dot::after { --open: 1.32; } }
+.arrive > .c-chapter .c-pill::after { --open: 1.2; }
+@keyframes ringOut { from { opacity: 0.75; transform: scale(1); } to { opacity: 0; transform: scale(var(--open, 1.55)); } }
+
+/* the heart and the star pass behind the logos and the years, so nothing ever covers them; each one lights up as they
+   go by. At the end of the line they rest in front. */
+.marker-heart, .marker-star, .track[data-track="certs"] .glint { z-index: 0; }
+.c-end, .v-end { z-index: 0; }
+
+/* the heart that leads the line */
+.marker-heart svg {
+  position: absolute; left: -12px; top: -11px; width: 24px; height: 22px; overflow: visible;
+  animation: lubdub 1.15s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px var(--gold-glow));
+}
+.marker-heart path { fill: var(--gold); }
+@keyframes lubdub {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.24); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.14); }
+  70% { transform: scale(1); }
+}
+.marker-heart::before {
+  content: ""; position: absolute; left: -32px; top: -32px; width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-glow), transparent 66%); opacity: 0.55;
+}
+
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* ---------------------------------------- 10 STORIES, METRICS, LISTS, NOTES */
+/* A photograph beside its story, as on the live site: a 220px portrait, 32px from the words,
+   and the words flow on underneath it across the whole reading column. */
+.story { display: grid; gap: 22px; }
+.story figure { margin: 0; }
+.story-text p { margin: 0 0 16px; color: var(--ink-2); }
+.story-text > :first-child { margin-top: 0; }
+.story-text > :last-child { margin-bottom: 0; }
+.story-more { margin: 0; color: var(--ink-2); }     /* a second paragraph under the photo, full width (CFA) */
+.story .zoom { max-width: 460px; }
+@media (min-width: 620px) {
+  /* photo and text side by side, centred on each other: whichever is shorter sits in the middle (Rita 2026-12-19) */
+  .story { grid-template-columns: var(--portrait) minmax(0, 1fr); gap: 22px var(--photo-gap); align-items: center; }
+  .story.flip { grid-template-columns: minmax(0, 1fr) var(--portrait); }
+  .story.flip figure { order: 1; }
+  .story .zoom { max-width: none; }
+  .story .metric-item span { font-size: var(--fs-label); white-space: nowrap; }
+  .story > .story-more { grid-column: 1 / -1; }
+  .story > .metric-row { grid-column: 1 / -1; padding-top: 14px; margin: 0; }
+}
+.zoom {
+  position: relative;
+  display: block; width: 100%; padding: 0; overflow: hidden;
+  border: 0; border-radius: var(--photo-radius); background: var(--bg-warm);
+  cursor: zoom-in;
+}
+.zoom img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+.zoom:hover img { transform: scale(1.025); }
+
+.metric-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 18px 24px;
+  margin: var(--gap-block) 0;
+}
+.metric-item b {
+  display: block;
+  font-size: clamp(1.75rem, 3.4vw, 2.375rem); font-weight: var(--light); line-height: 1.1; letter-spacing: var(--tight);
+  color: var(--gold-deep);
+  white-space: nowrap;
+}
+.metric-item span { display: block; margin-top: 4px; font-size: var(--fs-caption); font-weight: var(--regular); line-height: 1.4; color: var(--muted); }
+
+[data-count] { transition: opacity 400ms ease; }
+.to-count { opacity: 0; }                 /* it counts up when it comes on the screen (part 12 of site.js) */
+
+/* a sentence set large, with a fine accent rule */
+.pull {
+  max-width: 30em; margin: var(--gap-block) 0 0; padding-left: 22px;
+  border-left: 1.5px solid var(--gold);
+  font-size: clamp(1.25rem, 2.5vw, 1.4375rem); line-height: 1.42; letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+.pull + .metric-row { margin-top: 26px; }
+/* the Grab part of the Grab page: green rule, numbers, quote title and a fine green edge on the film */
+.theme-grab .pull { border-left-color: var(--grab-line); }
+.theme-grab .metric-item b { color: var(--grab); }
+.theme-grab .sec-intro .quote-title { color: var(--grab); }
+.theme-grab .video-frame { outline: 1px solid var(--grab-tint); outline-offset: -1px; }
+
+/* research brief (CFA): a ruled specification list */
+.spec-table { margin: 22px 0 0; border-top: 1px solid var(--line); }
+.spec-row {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 16px; align-items: baseline;
+  padding: 8px 0 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-caption); line-height: 1.5;
+}
+.spec-row dt { font-style: italic; color: var(--gold-deep); }
+.spec-row dd { margin: 0; font-weight: var(--regular); color: var(--ink); }
+.spec-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* duties (CP ALL) */
+.duty-list { margin: 0; padding: 0; list-style: none; }
+.duty-list li { position: relative; padding-left: 22px; color: var(--ink-2); }
+.duty-list li + li { margin-top: 18px; }
+.duty-list li::before {
+  content: ""; position: absolute; left: 2px; top: 0.72em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+.duty-list b { color: var(--ink-2); }
+
+/* the Grab note on content */
+.disclaimer-box { margin-top: 72px; }
+.disclaimer-box strong { display: block; margin-bottom: 4px; font-size: var(--fs-caption); font-style: italic; font-weight: var(--regular); color: var(--muted); }
+.disclaimer-box p { margin: 0; font-size: 0.84375rem; font-weight: var(--regular); line-height: 1.65; color: var(--ink-2); }
+
+
+/* --------------------------------- 11 MEDIA: VIDEO, REELS, PHOTO GROUPS */
+.video-frame {
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--photo-radius);
+  background: var(--video-bg);
+}
+.video-frame iframe,
+.video-frame video {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%; border: 0;
+}
+.video-frame video { object-fit: contain; }
+.tvc-poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }      /* the film's picture, until its player has come */
+#tvc { opacity: 0; transition: opacity 420ms ease; }
+#tvc:not([src]) { visibility: hidden; }
+#tvc.on { opacity: 1; }
+/* subtitles: the site's own letters, white on a soft dark band */
+video::cue { font-family: Literata, Georgia, serif; font-size: 17px; line-height: 1.5; color: var(--on-shade, #fff); background-color: var(--shade, rgba(20, 18, 16, 0.72)); }
+@media (max-width: 640px) { video::cue { font-size: 14px; } }
+
+/* shown instead of the Grab film when YouTube can't play here (e.g. a file:// preview) */
+.tvc-fallback {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 24px; text-align: center; text-decoration: none;
+  background: var(--grab-soft, var(--bg-warm));
+}
+.tvc-fallback .play-ring {
+  width: 52px; height: 52px; padding-left: 3px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--grab, var(--gold)); border-radius: 50%;
+  color: var(--grab, var(--gold));
+}
+.tvc-fallback strong { font-style: italic; font-size: 1.375rem; font-weight: var(--light); color: var(--ink); }
+.tvc-fallback .sub { max-width: 340px; font-size: var(--fs-label); font-weight: var(--regular); color: var(--ink-2); }
+
+/* small YouTube players: a thumbnail until you press play */
+.yt-btn,
+.yt-frame {
+  position: relative; display: block; overflow: hidden;
+  width: 100%; max-width: 360px; aspect-ratio: 16 / 9;
+  margin-top: 14px;
+  border-radius: var(--photo-radius);
+}
+.yt-btn { padding: 0; border: 0; background: var(--grab-soft, var(--bg-warm)); }
+.yt-btn img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.yt-btn:hover img { transform: scale(1.04); }
+.yt-play {
+  position: absolute; left: 50%; top: 50%;
+  width: 46px; height: 46px; padding-left: 2px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--shade); color: var(--on-shade); font-size: 13px;
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+.yt-btn:hover .yt-play { background: var(--grab, var(--gold)); transform: translate(-50%, -50%) scale(1.06); }
+.yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* small dark label over a picture or video */
+.media-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 9px 3px;
+  border-radius: 4px;
+  background: var(--shade); color: var(--on-shade);
+  font-size: 12.5px; font-weight: var(--regular); line-height: 1.5;
+  pointer-events: none;
+}
+.media-badge i { font-size: 10px; }
+
+/* vertical TikTok videos */
+.reels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 300px)); justify-content: center; gap: 28px; }
+.reel-card { margin: 0; }
+.reel-frame {
+  position: relative; overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--photo-radius);
+  background: var(--video-bg);
+}
+.reel-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel-card figcaption { margin-top: 10px; font-size: var(--fs-small); font-weight: var(--regular); line-height: 1.45; color: var(--ink); }
+.reel-card figcaption span { display: block; font-size: var(--fs-label); color: var(--muted); }
+@media (max-width: 520px) { .reels-grid { grid-template-columns: 1fr 1fr; gap: 14px; } }
+/* titles and tags keep to the reading column; only the photos open out to the gallery width (as live) */
+.sec-block.wide > .block-title,
+.sec-block.wide > .block-cap,
+.reels > div:first-child { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+@media (min-width: 641px) { .sec-block .tab-bar { max-width: var(--measure); margin-left: auto; margin-right: auto; } }
+
+/* photo tiles (press one to see it large) */
+.photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.photo-grid.cols-2 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 720px) { .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+@media (max-width: 480px) {
+  .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .photo-grid.cols-2 { grid-template-columns: 1fr; gap: 18px; }
+}
+.photo-tile {
+  position: relative; display: block; overflow: hidden;
+  width: 100%; aspect-ratio: 1 / 1; margin: 0; padding: 0;
+  border: 0; border-radius: var(--photo-radius);
+  background: var(--bg-warm);
+  cursor: zoom-in;
+}
+.photo-tile.wide { aspect-ratio: 3 / 2; }
+.photo-tile img,
+.photo-tile video {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+/* a design that is not square is shown whole on the warm mat, never cut at the edges */
+.photo-tile.show-whole img { object-fit: contain; }
+.photo-tile::after {
+  content: ""; position: absolute; inset: 0;
+  border: 1px solid transparent; border-radius: inherit;
+  transition: border-color 220ms ease;
+  pointer-events: none;
+}
+.photo-tile:hover img,
+.photo-tile:hover video { transform: scale(1.04); }
+.photo-tile:hover::after { border-color: var(--gold); }
+.photo-tile.is-hidden { display: none; }
+.photo-tile.pop { animation: tilePop 420ms var(--ease) both; animation-delay: calc(var(--n, 0) * 28ms); }
+@keyframes tilePop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+.moment { margin: 0; }
+.moment figcaption { margin-top: 8px; font-size: var(--fs-caption); font-weight: var(--book); line-height: 1.5; color: var(--muted); }
+.moment-video { margin-top: 18px; }
+
+/* sub-headings inside a section (Videos / Photos) */
+.block-title {
+  display: flex; align-items: baseline; gap: 11px;
+  margin: var(--gap-block) 0 2px;
+  font-size: 1.5rem; line-height: 1.3;
+  color: var(--ink);
+}
+.block-title i { font-size: 0.62em; color: var(--gold); transform: translateY(-0.08em); }
+.block-cap { margin: 0 0 16px; font-size: var(--fs-small); font-weight: var(--book); color: var(--ink-2); }
+/* the opening description of the three inner pages: the same letters as the stories of "My Professional Journey"
+   (.j-story: Literata 350, 14.5px, 1.7). Rita 2026-12-19 */
+.story-text p, .story-more, .story-text .duty-list li { font-size: 0.90625rem; font-weight: var(--book); line-height: 1.7; }
+.block-title + [data-gallery] { margin-top: 16px; }      /* a title with no line under it */
+.jump-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; margin-top: 14px !important; }
+
+/* the photos of the Marketing page, grouped as on the first live site: name, count, one line, all of them */
+.photo-group { margin-top: 30px; scroll-margin-top: 88px; }
+.photo-group h4 { margin: 0 0 12px; font-size: 1.1875rem; font-weight: var(--regular); line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); }
+.photo-group h4 span { margin-left: 8px; font-size: var(--fs-label); letter-spacing: 0; color: var(--muted); opacity: 0.75; }     /* only the number, in a faded grey (Rita 2026-12-23) */
+
+/* documentary photos and clips (Volunteering): they rise in as they arrive */
+.story-frames { display: grid; gap: var(--shot-gap); }
+.story-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--shot-gap); }
+.story-trio { display: grid; grid-template-columns: 16fr 6.75fr 6.75fr; gap: 14px; }   /* 16:9 and two 3:4 clips, all one height */
+.story-frame {
+  position: relative; display: block; overflow: hidden;
+  width: 100%; margin: 0; padding: 0;
+  border: 0; border-radius: var(--photo-radius);
+  background: var(--bg-warm);
+  font: inherit; color: inherit;
+  cursor: zoom-in;
+  transition: opacity 520ms ease, transform 700ms var(--ease);
+}
+.js .story-frame:not(.in) { opacity: 0; transform: translateY(12px); }
+.story-frame.r-banner { aspect-ratio: 1200 / 630; }
+.story-frame img,
+.story-frame video {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%; object-fit: cover;
+}
+.story-frame:not(.is-video) img { transition: transform 900ms var(--ease); }
+.story-frame:not(.is-video):hover img { transform: scale(1.025); }
+.story-frame.is-video { background: var(--video-bg); cursor: default; }
+.story-frame.is-video video { object-fit: contain; }
+.story-cap { text-wrap: balance;
+  position: absolute; left: 10px; bottom: 10px; z-index: 2;
+  max-width: calc(100% - 20px);
+  padding: 2px 9px 3px;
+  border-radius: 4px;
+  background: var(--shade); color: var(--on-shade);
+  font-size: 13px; font-weight: var(--regular); line-height: 1.5; text-align: left;
+  pointer-events: none;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 500ms ease 450ms, transform 500ms ease 450ms;
+}
+.story-frame.in .story-cap,
+html:not(.js) .story-cap { opacity: 1; transform: none; }
+.story-frame.is-video .story-cap { top: 10px; bottom: auto; }
+@media (max-width: 560px) { .story-frame.plays .story-cap { opacity: 0; transition-delay: 0s; } }      /* a phone: the words leave the small picture while the film plays */
+@media (max-width: 560px) {
+  .story-frames { gap: 12px; }
+  .story-pair { grid-template-columns: 1fr; gap: 12px; }
+  .story-trio { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .story-trio > :first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }      /* a row of its own: without this shape the film was 0px high on every phone (found 2026-12-23) */
+}
+
+/* the CCSP design feed */
+.design-feed { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.design-feed .photo-tile.motion { cursor: pointer; }
+@media (max-width: 560px) {
+  .design-feed { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+
+/* --------------------------------------------- 12 PHOTO / VIDEO VIEWER */
+#viewer {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  padding: 56px 76px;
+  background: var(--scrim);
+}
+#viewer.on { display: flex; animation: viewerIn 220ms ease; }
+@keyframes viewerIn { from { opacity: 0; } to { opacity: 1; } }
+#viewer .viewer-box { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+#viewer img,
+#viewer video {
+  display: block; max-width: 100%; max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  border-radius: 4px;
+}
+#viewer .viewer-cap { margin: 0; text-align: center; font-size: var(--fs-small); font-weight: var(--regular); color: var(--on-shade); }
+#viewer .viewer-cap b {
+  margin-left: 10px;
+  font-size: var(--fs-label); font-weight: var(--regular); color: var(--viewer-accent);
+  font-variant-numeric: tabular-nums;
+}
+#viewer button {
+  position: absolute;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%;
+  background: var(--shade); color: var(--on-shade);
+  font-size: 16px;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+#viewer button:hover { border-color: var(--viewer-accent); color: var(--viewer-accent); }
+#viewer .x { top: 20px; right: 24px; }
+#viewer .prev { left: 20px; top: 50%; transform: translateY(-50%); }
+#viewer .next { right: 20px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 640px) {
+  #viewer { padding: 60px 14px 84px; }
+  #viewer img,
+  #viewer video { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }   /* room for a caption of two or three lines */
+  #viewer .prev,
+  #viewer .next { top: auto; bottom: 24px; transform: none; }
+  #viewer .prev { left: calc(50% - 56px); }
+  #viewer .next { right: calc(50% - 56px); }
+}
+@media (max-height: 500px) {      /* a phone held sideways: the picture has nearly the whole height, the arrows stand beside it */
+  #viewer { padding: 10px 84px; }
+  #viewer .viewer-box { gap: 6px; }
+  #viewer img,
+  #viewer video { max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); }
+  #viewer .x { top: 12px; right: 20px; }
+  #viewer .prev,
+  #viewer .next { top: 50%; bottom: auto; transform: translateY(-50%); }
+  #viewer .prev { left: 20px; }
+  #viewer .next { right: 20px; }
+}
+
+
+/* ---------------------------------------- 13 MY BOOKSHELF (bookshelf.html) */
+/* Opens like Volunteering and Certifications: gold capitals, and only its note underneath. Then three rows of covers, each with its number of books beside its title and each one line
+   that slides sideways (assets/js/bookshelf.js adds the arrows, dragging with the mouse and the fine gold line underneath).
+   Every cover has the same height and keeps its own width, so none is ever cut. */
+.chapter-head h1 {
+  margin: 0;
+  font-size: clamp(25px, 3.8vw, 31px); font-weight: 700; letter-spacing: .16em; text-indent: .16em; line-height: 1.25; text-transform: uppercase;
+  color: var(--gold);
+}
+/* the bookshelf's own note: how long ago Goodreads was last read (part 2 of bookshelf.js). On the row under the title, at the right, where the
+   rows and their arrows end (Rita 2026-12-20). It waits for the answer, and shows by itself after four seconds if the script never came */
+.shelf-updated {
+  margin: 14px auto 0; text-align: right;
+  font-size: clamp(12.4px, 3.85vw, var(--fs-caption)); font-style: italic; font-weight: var(--book); line-height: 1.5;      /* one row, also on the smallest phone */
+  color: var(--note);
+  transition: opacity 500ms ease;
+}
+.js .shelf-updated.waiting { opacity: 0; animation: note-anyway 1ms linear 4s forwards; }
+@keyframes note-anyway { to { opacity: 1; } }
+/* her photo beside her words, the same block as the Marketing page (.story, part 10), as far from the title as there (Rita 2026-12-23) */
+.pg-books .story { margin-top: var(--gap-block); }
+/* in Cormorant: Literata's italic leans so little that the line read as upright (Rita 2026-12-23: "make this italics") */
+.pg-books .shelf-updated { font-family: var(--font-mark); font-style: italic; font-size: clamp(16.5px, 5.3vw, 20px); font-weight: 400; line-height: 1.3; }
+.pg-books .story + .shelf-updated { margin-top: clamp(44px, 4.6vw, 62px); }
+.pg-books .shelf-updated + #shelves > .shelf:first-child { margin-top: 22px; }
+.pg-books { --cover: 222px; --cover-gap: 26px; }
+.shelf { margin-top: clamp(48px, 5vw, 68px); }
+.shelf-head { display: flex; align-items: center; justify-content: space-between; min-height: 36px; margin-bottom: 18px; }
+.shelf-head h2 { margin: 0; font-family: var(--font-mark); font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -.005em; color: var(--gold-deep); }
+.shelf-count { margin-left: 8px; font-family: var(--font); font-size: 1.125rem; font-weight: var(--light); letter-spacing: 0; color: var(--muted); }
+.shelf-arrows { display: flex; gap: 10px; }
+.shelf-arrows button {
+  width: 36px; height: 36px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-strong); border-radius: 50%; background: none;
+  color: var(--gold-deep); font-size: 12px;
+  transition: border-color 220ms ease, opacity 220ms ease;
+}
+.shelf-arrows button:hover { border-color: var(--gold); }
+.shelf-arrows button:disabled { opacity: .35; cursor: default; border-color: var(--line); }
+.shelf.fits .shelf-arrows, .shelf.fits .shelf-line { display: none; }
+
+.shelf-row { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding: 8px 2px 24px; margin: -8px -2px 0; }      /* room for the lift, the fine edge and the shadow */
+.shelf-row::-webkit-scrollbar { display: none; }
+.shelf-row.can-drag { cursor: grab; }
+.shelf-row.dragging { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+/* the covers melt away at an edge when there are more behind it */
+@media (min-width: 741px) {
+  .shelf-row { --l: 0px; --r: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
+  .shelf.more-left .shelf-row { --l: 56px; }
+  .shelf.more-right .shelf-row { --r: 56px; }
+}
+.books { display: flex; align-items: flex-start; gap: var(--cover-gap); width: max-content; margin: 0; padding: 0; list-style: none; }
+.book { flex: none; transition: transform 800ms var(--ease); }
+/* a shelf arrives with one small glide, its first covers after one another; they are never invisible */
+.js .shelf:not(.in) .book { transform: translateX(calc(var(--i, 0) * 9px)); }
+/* a book that comes in from Goodreads while the page is open */
+.book.new { animation: book-in 900ms var(--ease); }
+@keyframes book-in { from { opacity: 0; transform: translateX(-22px); } }
+.cover {
+  display: block; width: auto; height: var(--cover); max-width: none;
+  border-radius: 3px;
+  background: var(--bg-warm);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 26px -16px var(--shadow);
+  transition: transform 420ms var(--ease), box-shadow 420ms ease;
+  -webkit-user-drag: none; -webkit-touch-callout: none;
+}
+@media (hover: hover) { .book:hover .cover { transform: translateY(-5px); box-shadow: 0 0 0 1px var(--gold), 0 20px 30px -16px var(--shadow); } }
+/* Goodreads has no picture of this book: its title on a plain cover in the site's own letters */
+.cover.plain {
+  width: calc(var(--cover) * .66); padding: 20px 14px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: center; white-space: normal; overflow: hidden;
+}
+.cover.plain b { font-family: var(--font-mark), "Khmer Sangam MN", "Noto Serif Khmer", "Thonburi", serif; font-size: 1.1875rem; font-weight: 500; line-height: 1.25; color: var(--gold-deep); text-wrap: balance; overflow-wrap: anywhere; }
+.cover.plain small { font-size: 0.75rem; line-height: 1.4; color: var(--muted); }
+.stars { display: flex; justify-content: center; gap: 4px; margin-top: 14px; font-size: 11.5px; line-height: 1; color: var(--gold); }
+.stars .off { color: var(--line-strong); }
+/* where you are on the shelf */
+.shelf-line { position: relative; height: 1px; margin-top: 2px; background: var(--line); }
+.shelf-line i { position: absolute; left: 0; top: 0; height: 1px; background: var(--gold); transform-origin: 0 50%; will-change: transform; }
+
+@media (max-width: 740px) {
+  .pg-books { --cover: 190px; --cover-gap: 18px; }
+  .shelf-head h2 { font-size: 1.5625rem; }
+  .shelf-arrows { display: none; }          /* a finger slides the row; it runs to the very edge of the screen */
+  .shelf-row { margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: var(--gutter); }
+}
+@media (prefers-reduced-motion: reduce) { .js .shelf:not(.in) .book { transform: none; } }
+@media print { .shelf-row { overflow: visible; -webkit-mask-image: none; mask-image: none; } .books { width: auto; flex-wrap: wrap; } .shelf-arrows, .shelf-line { display: none; } .js .shelf-updated.waiting { opacity: 1; } }
+
+
+/* ---------------------------------------- 14 MY TRAVELS & ARTS (travels.html) */
+/* Rita 2026-12-21: "the zoom in of the whole map full screen… the menu on the right side… flip to one circle symbol… the left side
+   still showing the whole map… the right side… the pictures that I personally took… as the audience scroll the right side will show
+   more photos of that particular place… the listed countries and subheading of cities like the menu".
+   On a computer (from 1181px): the world map fills the screen and stays while the page scrolls (.atlas-frame, sticky). On the left her
+   places, listed like the menu of the other pages (.places); on the right the photographs of the place chosen (.voyage-head + .voyage-photos),
+   on the page's own colour, the map melting into it. The site menu folds into a round button at the top right (#menu-btn; travels.js)
+   and drops down under the mouse. Phones and tablets: title, then the map, the places in a row, the photographs.
+   Rita 2026-12-23: the page opens on the whole world alone (html.world-first): "the right side hasn't shown yet"; the plane shows every place
+   in the order of the list, then the photographs come in from the right (html.photos-in). The list on the left works from the first moment.
+   At the foot of the first screen, always in sight: back to the world view, © and the date (.voyage-foot).
+   A country the map has flown into wears its national flag (.atlas-flag).
+   The map is drawn by tools/travels_map.py; the photographs by tools/travels_photos.py; assets/js/travels.js brings them to life. */
+
+/* the page is the voyage: full width, no column of its own */
+.stage.voyage-stage { width: auto; max-width: none; left: 0; padding: 0; }
+.voyage-stage > .voyage { max-width: none; margin: 0; }
+.voyage { position: relative; }
+
+/* this page moves the reader itself (travels.js). Safari 27 also holds the reader's place on its own when the photographs change, and the two together
+   threw a phone held sideways 1200px down to the photographs after "Back to the world view" (found 2026-12-24) */
+.pg-travel { overflow-anchor: none; }
+
+/* ---- the heading over the photographs: the same opening as Volunteering and the Bookshelf ---- */
+.voyage-head { position: relative; z-index: 2; }
+/* the title in Cormorant Garamond capitals, widely spaced, with an italic ampersand and a short gold line under it; the two numbers in the
+   same letter, their words in small spaced capitals (Rita 2026-12-21: "a bit smaller… more aesthetic font") */
+.voyage-head h1 {
+  margin: 0; font-family: var(--font-mark); font-size: clamp(21px, 1.7vw, 26px); font-weight: 500; line-height: 1.15;
+  letter-spacing: 0.26em; text-indent: 0.26em; text-transform: uppercase; color: var(--gold);
+}
+.voyage-head h1 .amp { font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: 0; text-transform: none; margin: 0 0.22em 0 -0.04em; }
+.voyage-head h1::after { content: ""; display: block; width: 30px; height: 1px; margin: 11px auto 0; background: var(--gold); opacity: 0.75; }
+.atlas-count { grid-template-columns: repeat(2, auto); gap: 0 38px; justify-content: center; text-align: center; margin: 12px auto 0; }
+.atlas-count b { font-family: var(--font-mark); font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: 0; color: var(--ink-2); }      /* bold white (black on the light page): Rita 2026-12-21 */
+.atlas-count span { margin-top: 5px; font-family: var(--font-sans); font-size: 9.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.voyage-note {
+  max-width: 30em; margin: 22px auto 0;
+  font-family: var(--font); font-size: 0.90625rem; font-weight: var(--book); line-height: 1.7; color: var(--ink-2);
+}
+.atlas-hint { display: none; }
+.js .atlas-hint {
+  display: flex; align-items: center; justify-content: center; gap: 11px;
+  margin: 14px auto 0; max-width: 30em;
+  font-family: var(--font); font-size: var(--fs-caption); font-style: italic; font-weight: var(--regular); line-height: 1.5; text-align: left;
+  color: var(--gold-deep);
+}
+.atlas-hint-dot { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.atlas-hint-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--gold); animation: homeBreath 3.4s ease-in-out infinite; }
+.hint-touch { display: none; }
+@media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
+
+/* ---- the map ---- */
+.atlas-frame { position: relative; -webkit-tap-highlight-color: transparent; }
+.atlas-stage { position: absolute; inset: 0; overflow: hidden; }
+.atlas-map { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; overflow: hidden; }
+.atlas-grid { fill: none; stroke: var(--land); stroke-width: 0.7px; vector-effect: non-scaling-stroke; opacity: 0.5; }
+.atlas-rim { fill: none; stroke: var(--land); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0.9; }
+.atlas-land { fill: var(--land); transition: fill 280ms ease; }
+.atlas-lines { fill: none; stroke: var(--land-edge); stroke-width: 0.75px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.atlas-place { cursor: pointer; outline: none; }
+.atlas-place path {
+  fill: var(--place); stroke: var(--land-edge); stroke-width: 0.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  transition: fill 420ms ease, fill-opacity 900ms ease, filter 420ms ease;
+}
+.atlas-speck { fill: var(--place); transition: fill 420ms ease, fill-opacity 900ms ease; }
+.atlas-reach { fill: transparent; }
+.atlas-place.hot path,
+.atlas-place.tour path,
+.atlas-place.here path,
+.atlas-place:focus-visible path { fill: var(--place-lit); filter: drop-shadow(0 0 5px var(--place-glow)); }
+.atlas-place.hot .atlas-speck, .atlas-place.tour .atlas-speck, .atlas-place.here .atlas-speck { fill: var(--place-lit); }
+.voyage.aiming .atlas-map { cursor: pointer; }      /* a town within reach, even where the mouse is just beside its country */
+.voyage.zoomed .atlas-speck, .voyage.zoomed .atlas-reach { display: none; }
+.voyage.is-open .atlas-place.here path { filter: none; }
+.voyage.is-open .atlas-place:not(.here) path { fill-opacity: 0.4; }          /* the other countries Rita has been to stay, softly */
+.voyage.is-open .atlas-place.hot:not(.here) path { fill-opacity: 0.85; }
+.voyage.flying .atlas-place path { transition: none; }
+html.photos-in .voyage.flying .atlas-place path { transition: fill 420ms ease, fill-opacity 900ms ease; }      /* the end of the opening: the other countries go soft little by little */
+
+/* the national flag a country wears once the map has flown into it (Rita 2026-12-23; travels.js part 3): laid over its gold, cut to its coast
+   and borders, with a fine gold edge around it. On the whole world there is none. */
+.atlas-flag { opacity: 0; pointer-events: none; transition: opacity var(--flag-out, 420ms) ease; }
+.atlas-place.flagged + .atlas-flag { opacity: 1; transition: opacity 700ms ease; }
+.voyage.has-flag .atlas-place.flagged path { stroke: var(--place-lit); stroke-width: 2.4px; }
+/* white stripes and white stars are bright: the towns' lights get a dark ring there, and the title and the list a softer ground (below, computer) */
+.voyage.has-flag .pin.mine .pin-name { color: var(--ink-2); }
+.voyage.has-flag .arrival::after {      /* the label of the place on show: a soft shade under its words, no edge to be seen */
+  content: ""; position: absolute; inset: -16px -30px -14px -14px; z-index: -1; border-radius: 50%; opacity: 0.66;
+  background: radial-gradient(closest-side, var(--bg) 30%, transparent);
+}
+.voyage.has-flag .arrival.left::after { inset: -16px -14px -14px -30px; }
+/* dark letters on a dark blue stripe need more of it than white letters on a red one */
+:root:not([data-theme="dark"]) .voyage.has-flag .arrival::after { inset: -26px -34px -18px -20px; opacity: 0.9; }
+:root:not([data-theme="dark"]) .voyage.has-flag .arrival.left::after { inset: -26px -20px -18px -34px; }
+.voyage.has-flag .pin.mine .pin-dot { box-shadow: 0 0 0 1.5px var(--pin-ring), 0 0 7px 2px var(--pin-ring); }
+
+/* towns: a small light on the gold (dark page) or a dark point (light page); the name of the place on show beside it */
+.atlas-pins, .atlas-fx { position: absolute; inset: 0; pointer-events: none; }
+.atlas-fx { width: 100%; height: 100%; overflow: visible; }
+.atlas-fx circle { fill: none; opacity: 0; }
+.atlas-fx .wave { stroke: var(--gold); stroke-width: 1px; }
+.atlas-fx .wave-glow { stroke: var(--place-glow); stroke-width: 9px; filter: blur(4px); }
+.pin { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: opacity 500ms ease; }
+.pin-dot {
+  position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--pin); box-shadow: 0 0 4px 0.5px var(--pin-glow);
+  transition: transform 600ms var(--ease);
+}
+.voyage.zoomed .pin-dot, .pin.mine .pin-dot { transform: scale(1.7); }
+.pin.home .pin-dot::after {                       /* home: a fine gold ring, breathing slowly */
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--gold);
+  animation: homeBreath 3.4s ease-in-out infinite;
+}
+@keyframes homeBreath { 0%, 100% { transform: scale(0.85); opacity: 0.9; } 50% { transform: scale(1.35); opacity: 0.25; } }
+.pin-ring {
+  position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--gold);
+  --open: 2.2; animation: ringOut 1300ms cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+.pin-ring.big { --open: 3.2; animation-duration: 1700ms; }
+.pin-name {
+  position: absolute; top: 0; left: 12px; transform: translateY(calc(-54% + var(--dy, 0px)));
+  font-family: var(--font-mark); font-size: 19px; font-style: italic; font-weight: 500; line-height: 1; white-space: nowrap;
+  color: var(--ink);
+  text-shadow: 0 0 2px var(--pin-halo), 0 0 6px var(--pin-halo), 0 0 12px var(--pin-halo);
+  opacity: 0; transition: opacity 420ms ease;
+}
+.pin.left .pin-name { left: auto; right: 12px; }
+.pin.named .pin-name { opacity: 1; }
+.voyage.tip-on .pin-name, .voyage.tip-on .arrival:not(.tip) { opacity: 0; transition: opacity 120ms ease; }      /* the label of the place under the mouse speaks alone */
+.pin.mine:not(.now) .pin-name { color: var(--muted); }      /* the other towns of the country on show */
+.voyage.is-open .pin:not(.mine) { opacity: 0.5; }
+.voyage.flying .pin-name { opacity: 0; }      /* the names come when the map has landed */
+
+/* ---- the places, listed like the menu: a country, its cities on a fine rail; the place on show in ink with a gold mark ---- */
+.places { position: relative; z-index: 3; }
+.places-list { margin: 0; padding: 0; list-style: none; }
+.place-open {
+  position: relative; display: inline-block; padding: 5px 0;
+  font-size: 14px; font-weight: var(--regular); line-height: 1.4; white-space: nowrap;
+  color: var(--muted); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color 220ms ease;
+}
+.place-open::before {               /* the short gold dash of the menu, outside the country on show */
+  content: ""; position: absolute; left: -17px; top: 50%;
+  width: 10px; height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: 100% 50%; transition: transform 360ms var(--ease);
+}
+.place-open:hover, .place.hot > .place-open, .place.on > .place-open { color: var(--ink); }
+.place.on > .place-open::before { transform: none; }
+.place-open .place-hello { display: none; }      /* the hello belongs to the heading of the photographs and to the label on the map */
+.place-cities { margin: 2px 0 8px 5px; padding: 0; list-style: none; box-shadow: inset 1px 0 var(--line); }
+.place-cities a {
+  position: relative; display: block; padding: 4px 0 4px 15px;
+  font-size: 13.5px; font-weight: var(--regular); line-height: 1.4; white-space: nowrap;
+  color: var(--muted); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease, transform 220ms var(--ease);
+}
+.place-cities a::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 1.5px; height: 0;
+  background: var(--gold); transform: translateY(-50%); transition: height 280ms var(--ease);
+}
+.place-cities small { font-size: inherit; color: var(--soft); transition: color 200ms ease; }
+.place-cities a:hover, .place-cities li.hot a, .place-cities li.on a { color: var(--ink); }
+.place-cities a:hover { transform: translateX(3px); }
+.place-cities a:hover::before, .place-cities li.on a::before { height: 58%; }
+.place-cities li.on small, .place-cities a:hover small { color: var(--muted); }
+/* ---- the bottom line of the first screen, always in sight (Rita 2026-12-23: "without the audience need to scroll down and see"): back to the
+        world view, © and the date ---- */
+.voyage-foot { position: relative; z-index: 3; }
+.vf-row { display: flex; align-items: center; gap: 22px; }
+.vf-lines { display: flex; align-items: center; gap: 18px; font-size: 13px; line-height: 1.45; white-space: nowrap; color: var(--muted); }
+.vf-lines .site-updated { text-wrap: nowrap; }      /* paragraphs wrap by themselves (part 2): this one never does */
+/* back to the whole world, once the map has flown into a place: at the bottom left on a computer, under the row of places on a phone */
+.atlas-back {
+  display: inline-flex; align-items: baseline; gap: 10px; margin: 0; padding: 6px 0; border: 0; background: none;
+  font-size: var(--fs-caption); font-weight: var(--regular); line-height: 1.4; color: var(--muted);
+  opacity: 0; visibility: hidden; transform: translateX(-6px);
+  transition: opacity 360ms ease, transform 600ms var(--ease), visibility 0s linear 360ms, color 200ms ease;
+}
+.atlas-back i { font-size: 11px; color: var(--gold-deep); transition: transform 240ms var(--ease); }
+.atlas-back:hover { color: var(--ink); }
+.atlas-back:hover i { transform: translateX(-4px); }
+.voyage.is-open .atlas-back {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 520ms ease 200ms, transform 760ms var(--ease) 200ms, visibility 0s, color 200ms ease;
+}
+
+/* ---- the photographs of the place on show ---- */
+.voyage-photos { position: relative; z-index: 2; }
+.js .city:not(.on) { display: none; }          /* without JavaScript: every city, one after the other */
+.city { padding-top: 64px; }
+.city-head { margin: 0 0 30px; text-align: center; }
+.city-country { margin: 0 0 10px; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-indent: 0.18em; line-height: 1.4; text-transform: uppercase; color: var(--muted); }
+.city-name {
+  margin: 0; font-family: var(--font-mark); font-size: clamp(2.5rem, 3.3vw, 3.25rem); font-weight: 500; line-height: 1;
+  letter-spacing: -0.01em; color: var(--gold-deep);
+}
+.city-hello { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 12px; margin: 12px 0 0; }
+.city-hello .place-hello { font-size: 27px; line-height: 1.2; }
+.city-hello .place-hello :lang(km), .city-hello .place-hello :lang(th), .city-hello .place-hello :lang(ta), .city-hello .place-hello :lang(zh-Hans) { font-size: 0.78em; }
+.hello-gloss { font-size: 0.84375rem; font-style: italic; font-weight: var(--book); color: var(--muted); }
+.city-meta { margin: 12px 0 0; font-size: var(--fs-caption); font-style: italic; font-weight: var(--regular); line-height: 1.5; color: var(--muted); }
+/* every photograph whole, in its own shape: as wide as the column, unless it is so tall that it would not fit on the screen */
+.shot { margin: 0 auto; width: min(100%, calc(84vh * var(--r, 0.75))); width: min(100%, calc(84svh * var(--r, 0.75))); }
+.shot + .shot, .shot + .art, .art + .shot { margin-top: 30px; }
+.shot-open {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden;
+  border-radius: var(--photo-radius); background: var(--bg-warm); cursor: zoom-in;
+}
+.shot-open img { display: block; width: 100%; height: auto; transition: transform 1200ms var(--ease); }
+.shot-open:hover img { transform: scale(1.012); }
+.js .shot { opacity: 0; transform: translateY(16px); transition: opacity 700ms ease, transform 1000ms var(--ease); }
+.js .shot.in { opacity: 1; transform: none; }
+html.landing .shot { transition: none; }
+/* an art series: its title, Rita's own words, then its photographs (Rita 2026-12-21: the words first; no "Art" label) */
+.art { margin: 56px 0 0; }
+.city-head + .art { margin-top: 0; }
+/* after a series, a fine gold line fading at both ends, so its photographs never mix with the next ones (Rita 2026-12-21: "not bold but quite fade") */
+.art::after {
+  content: ""; display: block; width: 72%; height: 1px; margin: 56px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent); opacity: 0.5;
+}
+.shot + .art, .art + .shot, .art + .art { margin-top: 56px; }
+/* a group of a city under its folder's name, without words (Rita 2026-12-23: "Lives of Bangkok People"…); at the end of a city the next stop follows, no line needed */
+.art-title + .shot { margin-top: 28px; }
+.art:has(+ .city-next)::after { display: none; }
+.art-title {
+  max-width: 16em; margin: 0 auto 16px; text-align: center;
+  font-family: var(--font-mark); font-size: clamp(1.625rem, 2.2vw, 2rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.005em; color: var(--ink);
+}
+.art-words { max-width: 34em; margin: 0 auto 30px; font-size: 14.5px; font-weight: var(--book); line-height: 1.7; color: var(--ink-2); }
+/* the next stop, at the end of a city: its name in gold, a round arrow; the map flies there */
+.city-next {
+  display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin: 64px 0 0; padding: 6px 0;
+  text-decoration: none; color: inherit; text-align: right; -webkit-tap-highlight-color: transparent;
+}
+.cn-text { display: flex; flex-direction: column; align-items: flex-end; }
+.cn-label { font-size: var(--fs-label); font-style: italic; line-height: 1.4; color: var(--gold-deep); }
+.cn-name { margin-top: 2px; font-family: var(--font-mark); font-size: 1.75rem; font-weight: 500; line-height: 1.1; color: var(--gold-deep); }
+.cn-country { margin-top: 3px; font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.cn-disc {
+  width: 42px; height: 42px; flex: none; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-deep); font-size: 13px;
+  transition: background-color 240ms ease, color 240ms ease, transform 320ms var(--ease);
+}
+.city-next:hover .cn-disc { background: var(--gold-deep); color: var(--bg); transform: translateX(3px); }
+.city.then .city-next { display: none; }      /* a country with two cities on show: the second one follows right below */
+
+/* the plane between two places, its fine dotted trail, and the labels (travels.js part 3) */
+.fly-trail { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fly-trail path { fill: none; stroke: var(--gold); stroke-width: 1.3px; stroke-linecap: round; stroke-dasharray: 1.5 5; opacity: 0; transition: opacity 700ms ease 150ms; }
+.fly-trail.on path { opacity: 0.95; transition: opacity 120ms ease; }
+.fly-plane {
+  position: absolute; left: -15px; top: -15.75px; z-index: 3; width: 30px; height: 31.5px; pointer-events: none;
+  opacity: 0; transition: opacity 320ms ease;
+  filter: drop-shadow(4px 6px 3px var(--plane-shadow));
+}
+.fly-plane.up { opacity: 1; transition: opacity 140ms ease; }
+.fly-plane svg { display: block; width: 100%; height: 100%; overflow: visible; }
+:root[data-theme="dark"] .fly-plane { filter: drop-shadow(0 0 6px var(--place-glow)) drop-shadow(4px 6px 3px var(--plane-shadow)); }
+/* a label, Rita's format: a fine gold line, the country, the town under it; under the mouse also the invitation, the smallest line */
+.arrival {
+  position: absolute; left: 0; top: 0; z-index: 3; display: flex; flex-direction: column; align-items: flex-start;
+  padding: 2px 0 3px 12px; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity 260ms ease;
+}
+.arrival::before {                     /* the soft shade around it keeps it in sight on the gold of a country, as it does for the letters */
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--gold); transition: bottom 360ms var(--ease);
+  box-shadow: 0 0 2px var(--pin-halo), 0 0 7px var(--pin-halo);
+}
+.arrival.left { align-items: flex-end; padding: 2px 12px 3px 0; }
+.arrival.left::before { left: auto; right: 0; }
+.arrival.on { opacity: 1; transition: opacity 520ms ease 80ms; }
+.arrival > span { transform: translateY(6px); transition: transform 700ms var(--ease) 80ms, opacity 260ms ease; text-shadow: 0 0 2px var(--pin-halo), 0 0 8px var(--pin-halo), 0 0 16px var(--pin-halo); }
+.arrival.on > span { transform: none; }
+.arr-country { font-family: var(--font-sans); font-size: 9.5px; font-weight: 500; letter-spacing: 0.24em; line-height: 1.5; text-transform: uppercase; color: var(--ink); opacity: 0.78; }
+.arr-country:empty { display: none; }
+.arr-city { font-family: var(--font-mark); font-size: 30px; font-weight: 500; line-height: 1.05; letter-spacing: -0.005em; color: var(--ink); }
+.arr-city:empty { display: none; }
+/* the invitation hangs under the two lines without moving them; the gold line grows down to hold it */
+.arr-go { position: absolute; left: 12px; top: 100%; padding-top: 1px; font-size: 12px; font-style: italic; font-weight: var(--regular); line-height: 17px; color: var(--ink); opacity: 0; }
+.arrival.left .arr-go { left: auto; right: 12px; }
+.arr-go i { margin-left: 6px; font-size: 9px; color: var(--gold-deep); }
+.arrival.asks .arr-go { opacity: 1; }
+.arrival.asks::before { bottom: -19px; }
+.voyage.is-open .arr-country { opacity: 0.94; }      /* close by, the label stands on the gold of its country */
+.voyage.is-open .arr-go i { color: inherit; }
+.pin.labelled .pin-name { opacity: 0; }      /* the town on show is named by the label beside it */
+/* under the mouse the label is there at once; on the plane's tour it is quick too, so there is time to read it */
+.arrival.tip, .arrival.tour-label { transition: opacity 140ms ease; }
+.arrival.tip.on, .arrival.tour-label.on { transition: opacity 200ms ease; }
+.arrival.tip.on > span, .arrival.tour-label.on > span { transition: transform 420ms var(--ease), opacity 200ms ease; }
+/* the tour of the whole world (travels.js part 5): only the town the plane stands at is named; its row in the list lights */
+.voyage.touring .pin-name { opacity: 0; }
+.place-cities li.tour a, .place.tour > .place-open { color: var(--ink); }
+.place-cities li.tour a::before { height: 58%; opacity: 0.6; }
+@media (max-width: 640px) { .arr-city { font-size: 23px; } .arr-country { font-size: 8.5px; } .fly-plane { transform-origin: center; } }
+
+/* ---- computer: the map fills the screen and stays; the places on the left, the photographs on the right ---- */
+@media (min-width: 1181px) {
+  .voyage {
+    --rail: clamp(440px, 39vw, 700px);
+    --listw: 300px;
+    display: grid; grid-template-columns: var(--listw) minmax(0, 1fr) var(--rail); grid-template-rows: auto;
+    overflow-x: clip;                  /* the photographs wait outside, at the right, while the page opens */
+  }
+  .voyage::before {                    /* the photographs' side: the page itself, with the map melting into it */
+    content: ""; grid-column: 3; grid-row: 1; z-index: 1; margin-left: -64px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--bg) 64px);
+  }
+  .atlas-frame { grid-column: 1 / -1; grid-row: 1; position: sticky; top: 0; align-self: start; z-index: 0; height: 100vh; height: 100dvh; }
+  .atlas-frame::after {                /* the map softens behind the list, so it reads like the menu on a plain page */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--listw) + 40px); z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, var(--bg) 22%, color-mix(in srgb, var(--bg) 70%, transparent) 60%, transparent);
+  }
+  .atlas-frame::before {               /* under a flag: the map also sinks into the page behind the title and its two numbers, the list and the bottom line */
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 420ms ease;
+    background:
+      /* all three leave and arrive softly, so no edge shows where they end */
+      linear-gradient(180deg, var(--bg) 96px, color-mix(in srgb, var(--bg) 96%, transparent) calc(96px + (322px - 96px) * 0.125), color-mix(in srgb, var(--bg) 84%, transparent) calc(96px + (322px - 96px) * 0.250), color-mix(in srgb, var(--bg) 68%, transparent) calc(96px + (322px - 96px) * 0.375), color-mix(in srgb, var(--bg) 50%, transparent) calc(96px + (322px - 96px) * 0.500), color-mix(in srgb, var(--bg) 32%, transparent) calc(96px + (322px - 96px) * 0.625), color-mix(in srgb, var(--bg) 16%, transparent) calc(96px + (322px - 96px) * 0.750), color-mix(in srgb, var(--bg) 4%, transparent) calc(96px + (322px - 96px) * 0.875), transparent 322px),
+      linear-gradient(90deg, var(--bg) 90px, color-mix(in srgb, var(--bg) 96%, transparent) calc(90px + (420px - 90px) * 0.125), color-mix(in srgb, var(--bg) 84%, transparent) calc(90px + (420px - 90px) * 0.250), color-mix(in srgb, var(--bg) 68%, transparent) calc(90px + (420px - 90px) * 0.375), color-mix(in srgb, var(--bg) 50%, transparent) calc(90px + (420px - 90px) * 0.500), color-mix(in srgb, var(--bg) 32%, transparent) calc(90px + (420px - 90px) * 0.625), color-mix(in srgb, var(--bg) 16%, transparent) calc(90px + (420px - 90px) * 0.750), color-mix(in srgb, var(--bg) 4%, transparent) calc(90px + (420px - 90px) * 0.875), transparent 420px),
+      linear-gradient(0deg, var(--bg) 40px, color-mix(in srgb, var(--bg) 96%, transparent) 62px, color-mix(in srgb, var(--bg) 84%, transparent) 83px, color-mix(in srgb, var(--bg) 68%, transparent) 104px, color-mix(in srgb, var(--bg) 50%, transparent) 126px, color-mix(in srgb, var(--bg) 32%, transparent) 148px, color-mix(in srgb, var(--bg) 16%, transparent) 169px, color-mix(in srgb, var(--bg) 4%, transparent) 190px, transparent 212px);
+  }
+  .voyage.has-flag .atlas-frame::before { opacity: 1; transition: opacity 700ms ease; }
+  /* the list stands in the middle between the line under the logo ("RITA LY", which ends 111px down) and the bottom of the page, and the
+     way back to the world view stands by itself in the corner at the bottom left (Rita 2026-12-23). In a low window the list moves up a
+     little rather than come near it. */
+  .places {
+    grid-column: 1; grid-row: 1; position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh;
+    display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(74px, 1fr); justify-items: start;
+    padding: 111px 0 0 calc(var(--edge) + 17px);
+  }
+  .places-list { grid-row: 2; }
+  /* the bottom line, one row: "Back to the world view" in the corner, its arrow under the logo and its words in line with the countries; © and
+     the date under the middle of the map, on the title's own axis. They stay there while the photographs scroll. */
+  .voyage-foot {
+    grid-column: 1 / -1; grid-row: 1; position: sticky; bottom: 28px; align-self: end; min-height: 54px;
+    display: grid; grid-template-columns: var(--listw) minmax(0, 1fr) var(--rail); align-items: center;
+    pointer-events: none;
+  }
+  .voyage-foot :is(a, button) { pointer-events: auto; }
+  .atlas-back { grid-column: 1; grid-row: 1; justify-self: start; gap: 0; margin-left: var(--edge); padding: 4px 0 8px; }      /* on one text line with © and the date */
+  .atlas-back i { width: 17px; text-align: left; }
+  .vf-row { grid-column: 2; grid-row: 1; justify-self: center; }
+  .vf-lines { text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); }
+  /* the title and the two numbers stand over the middle of the map, the title level with the logo, and stay there while the
+     photographs scroll (Rita 2026-12-21: "it doesn't disappear make it stay there") */
+  .voyage-head {
+    grid-column: 2; grid-row: 1; position: sticky; top: 40px; align-self: start; z-index: 3; padding: 0 24px;
+    text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); pointer-events: none;
+  }
+  .voyage-photos { grid-column: 3; grid-row: 1; padding: 40px 28px 100px; }
+  .place-cities li.same { display: none; }      /* Singapore, the city, under Singapore, the country */
+  /* the list: twice the size of the half-size one (Rita 2026-12-21: "bigger than this x2"), the menu's design */
+  .places-list { font-size: 15px; line-height: 1.4; }
+  .place-open { padding: 5px 0; font-size: 15px; letter-spacing: 0; }
+  .place-open::before { left: -17px; width: 10px; }
+  .place-cities { margin: 2px 0 8px 5px; }
+  .place-cities a { padding: 4px 0 4px 15px; font-size: 14px; letter-spacing: 0; }
+  .place-cities a::before { width: 1.5px; }
+  /* "(where I'm based)": a row of its own under Phnom Penh, at the same left edge, in the italics that clearly lean (Rita 2026-12-23). The gold bar stays beside the
+     name; the list keeps its width, so the map beside it stays where it was (= frame_of in tools/travels_map.py) */
+  .places-list { min-width: 226px; }
+  .place-cities [data-home] small { display: block; margin: 0 0 1px; font-family: var(--font-mark); font-size: 16.5px; font-style: italic; font-weight: 400; line-height: 1.15; color: var(--muted); }
+  .place-cities [data-home] a::before { top: 14px; }
+  .place-cities [data-home] a:hover::before, .place-cities [data-home].on a::before, .place-cities [data-home].tour a::before { height: 16px; }
+  /* the map grows to fill the screen as the page opens (Rita 2026-12-21: "the zoom in of the whole map full screen") */
+  .js .voyage .atlas-stage {
+    transform-origin: calc((var(--listw) + 100% - var(--rail)) / 2) 50%;
+    animation: atlasIn 1350ms var(--ease-focus) 60ms backwards;
+  }
+  /* the opening: the whole world has the page to itself. It stands between the middle of the list (180px) and the right edge (24px: = OPEN in
+     travels.js), the title over its middle; the photographs and their side of the page wait outside. Then they slide in, all together. */
+  html.world-first .voyage-photos, html.world-first .voyage::before { transform: translateX(calc(var(--rail) + 64px)); }
+  html.world-first .voyage-head, html.world-first .vf-lines { translate: calc(var(--rail) / 2 - 72px) 0; }
+  html.world-first .voyage .atlas-stage { transform-origin: calc(50% + 78px) 58%; }
+  html.photos-in .voyage-photos, html.photos-in .voyage::before { animation: photosIn 1250ms var(--ease-in-out) backwards; }
+  html.photos-in .voyage-head { animation: titleHome 1250ms var(--ease-in-out) backwards; }      /* the bottom line goes with it (travels.js) */
+  .js .voyage .places-list > li { animation: placeIn 700ms var(--ease) backwards; }
+  .js .voyage .places-list > li:nth-child(2) { animation-delay: 60ms; }
+  .js .voyage .places-list > li:nth-child(3) { animation-delay: 120ms; }
+  .js .voyage .places-list > li:nth-child(4) { animation-delay: 180ms; }
+  .js .voyage .places-list > li:nth-child(5) { animation-delay: 240ms; }
+  .js .voyage .places-list > li:nth-child(n + 6) { animation-delay: 300ms; }
+  html.settled .voyage .atlas-stage, html.settled .voyage .places-list > li { animation: none; }
+}
+/* a narrower window: © and the date always stand on one row (Rita 2026-12-23), in slightly smaller letters */
+@media (min-width: 1181px) and (max-width: 1359px) {
+  .vf-row { gap: 16px; }
+  .vf-lines { gap: 14px; font-size: calc(11.5px + (100vw - 1181px) * 0.0084); }
+}
+@keyframes atlasIn { from { transform: scale(0.6); opacity: 0; } }
+@keyframes photosIn { from { transform: translateX(calc(var(--rail) + 64px)); } }
+@keyframes titleHome { from { translate: calc(var(--rail) / 2 - 72px) 0; } }
+@supports not (overflow-x: clip) { html.world-first, html.photos-in { overflow-x: hidden; } }
+@keyframes placeIn { from { transform: translateX(-12px); opacity: 0; } }
+
+/* ---- the menu as one round button (Rita 2026-12-21: "the menu on the right side gonna flip to one circle symbol… when the mouse
+        hover over will appear the usual menu drop down"). travels.js folds the menu into it as the page opens, then html.menu-dot. ---- */
+@media (min-width: 1181px) {
+  .pg-travel #menu-btn {
+    display: inline-flex; position: fixed; top: 40px; right: calc(var(--edge) + 48px); z-index: 72;
+    width: 36px; height: 36px; padding: 0;
+    flex-direction: column; align-items: center; justify-content: center; gap: 4.5px;
+    border: 1px solid var(--line); border-radius: 50%; background: var(--bg); cursor: pointer;
+    opacity: 0; visibility: hidden;
+    transition: border-color 220ms ease, box-shadow 320ms ease;
+  }
+  .pg-travel #menu-btn span { display: block; width: 14px; height: 1.5px; background: var(--ink); transition: transform 240ms var(--ease); }
+  .pg-travel #menu-btn::after { border-radius: 9px; background: var(--bg); }      /* photographs pass under it: the word keeps the page's colour behind it, like the circle */
+  html.menu-dot .pg-travel #menu-btn, html.menu-folding .pg-travel #menu-btn { opacity: 1; visibility: visible; }
+  .pg-travel #menu-btn:hover, html.menu-dot body.menu-open #menu-btn { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
+  html.menu-dot body.menu-open #menu-btn span:first-child { transform: translateY(3px) rotate(45deg); }
+  html.menu-dot body.menu-open #menu-btn span:last-child { transform: translateY(-3px) rotate(-45deg); }
+  html.menu-dot #menu {
+    top: 106px; right: var(--edge); transform: none; z-index: 71;
+    padding: 14px 0 16px; --subs-in: 41px;
+    background: var(--bar); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 30px 60px -34px var(--shadow);
+    opacity: 0; visibility: hidden; translate: 0 -8px;
+    transition: opacity 240ms ease, translate 420ms var(--ease), visibility 0s linear 240ms;
+  }
+  html.menu-dot body.menu-open #menu { opacity: 1; visibility: visible; translate: none; transition: opacity 240ms ease, translate 420ms var(--ease), visibility 0s; }
+  /* each row reaches from one side of the drop-down to the other, so there is nothing between them to fall through */
+  html.menu-dot #menu .m { margin-left: 0; padding: 7px 28px 7px 36px; }
+  html.menu-dot #menu .m::before { left: 19px; }
+  html.menu-dot #menu .grp .m::before, html.menu-dot #menu .grp .m::after { left: 20px; }
+  html.menu-dot #menu .subs { margin-left: var(--subs-in); padding-right: 0; }
+  html.menu-dot #menu .s { padding: 5px 36px 5px 15px; }
+  html.menu-dot body.menu-open #menu > * { animation: dropIn 420ms var(--ease) backwards; }
+  html.menu-dot body.menu-open #menu > :nth-child(2) { animation-delay: 30ms; }
+  html.menu-dot body.menu-open #menu > :nth-child(3) { animation-delay: 60ms; }
+  html.menu-dot body.menu-open #menu > :nth-child(4) { animation-delay: 90ms; }
+  html.menu-dot body.menu-open #menu > :nth-child(5) { animation-delay: 120ms; }
+  html.menu-dot body.menu-open #menu > :nth-child(n + 6) { animation-delay: 150ms; }
+}
+@keyframes dropIn { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---- phones and tablets: the title, the map, the places in a row, then the photographs ---- */
+@media (max-width: 1180px) {
+  .voyage-head { padding: 44px var(--gutter) 0; }      /* the same distance under the bar as every page */
+  /* title, map, places and the bottom line stand together on the first screen, also on a small phone (= frame_of in tools/travels_map.py).
+     --map: the map's height; --rest: what everything else on that screen needs; --vh: a hundredth of the screen's height */
+  .voyage { --vh: 1vh; --map: clamp(200px, 40 * var(--vh), 520px); --rest: 392px; }
+  .atlas-frame { height: var(--map); margin-top: 18px; }
+  /* the opening: the world has the whole screen, down to the places and the bottom line; then the map draws back and the photographs rise under it */
+  html.world-first .atlas-frame { height: max(var(--map), 100 * var(--vh) - var(--rest)); }
+  .atlas-stage {      /* the top and bottom of the map melt into the page */
+    -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  }
+  .atlas-count span { font-size: 11px; line-height: 13.3px; }      /* larger letters on a small screen, in the same height */
+  .places { padding: 0; }
+  .places-list {
+    display: flex; gap: 8px 30px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    padding: 12px var(--gutter) 10px; scroll-padding: 0 var(--gutter);
+  }
+  .places-list::-webkit-scrollbar { display: none; }
+  .place { flex: none; }
+  .place-open { padding: 0 0 4px; font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+  /* the country on show is gold; seen whole (after the opening: Cambodia with both its towns) it also carries the fine gold line, otherwise its town
+     does (Rita 2026-12-24: on phones and tablets nothing showed "what menu page they are on") */
+  .place.on > .place-open { color: var(--gold-deep); }
+  .place-open::before { left: 0; right: 0.16em; top: auto; bottom: 0; width: auto; transform-origin: 0 50%; }
+  .place.on:not(.whole) > .place-open::before { transform: scaleX(0); }
+  .place-open::after { content: ""; position: absolute; inset: -12px -8px 0; }      /* the whole strip over the cities can be pressed, not only the small letters */
+  .place-cities { display: flex; gap: 4px 18px; margin: 0; box-shadow: none; }
+  .place-cities a { padding: 5px 0 7px; font-size: 1rem; color: var(--ink-2); }
+  .place-cities a::before { left: 0; top: auto; bottom: 0; width: 0; height: 1px; transform: none; transition: width 320ms var(--ease); }
+  .place-cities a:hover { transform: none; }
+  .place-cities li.on a, .place-cities li.tour a { color: var(--gold-deep); }
+  .place-cities li.on a::before, .place-cities li.tour a::before { width: 100%; height: 1px; opacity: 1; }
+  .place-cities small { display: none; }
+  /* a phone: "Back to the world view" (its place is kept while it is away, so nothing jumps); under them © and the date, always on one row (Rita 2026-12-23: "in one row only"). A tablet: all in one row. */
+  .voyage-foot { padding: 0 18px 0 var(--gutter); }
+  .vf-lines { font-size: min(12.5px, 3.25vw); gap: 14px; }
+  .vf-lines .site-updated { order: 0; flex-basis: auto; }
+  .voyage-photos { max-width: 640px; margin: 0 auto; padding: 0 20px 56px; }
+  .city { padding-top: 40px; }
+}
+@media (max-width: 1180px) and (max-height: 640px) {      /* a low screen: a little less air above the title and a lower map, so that the bottom line still fits (= frame_of) */
+  .voyage-head { padding-top: 28px; }
+  .voyage { --map: clamp(180px, 36 * var(--vh), 520px); --rest: 376px; }
+}
+@media (max-width: 759px) {      /* a phone: the bottom line has a row more; the map gives way where the screen is low (= frame_of) */
+  .voyage { --map: clamp(160px, min(40 * var(--vh), 100 * var(--vh) - 401px), 520px); --rest: 403px; }
+}
+@media (max-width: 759px) and (min-height: 700px) { .voyage { --rest: 416px; } }      /* a taller phone: more air around © and the date */
+@media (max-width: 759px) and (max-height: 640px) { .voyage { --map: clamp(160px, min(36 * var(--vh), 100 * var(--vh) - 385px), 520px); --rest: 387px; } }
+@media (max-width: 759px) {
+  .voyage-foot { display: grid; grid-template: 54px 34px / minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+  .vf-row { display: contents; }
+  .atlas-back { grid-area: 1 / 1; justify-self: start; }
+  .vf-lines { grid-area: 2 / 1 / auto / span 2; justify-self: start; }
+}
+@media (max-width: 759px) and (min-height: 700px) { .voyage-foot { grid-template-rows: 54px 48px; } }
+@media (max-width: 374px) { .atlas-back { width: 8.6em; white-space: normal; text-align: left; line-height: 1.3; } .vf-lines { gap: 11px; } }      /* a small phone: the way back in two rows */
+@supports (height: 1svh) { .voyage { --vh: 1svh; } }      /* a phone's screen while the bars of its browser show */
+@media (min-width: 760px) and (max-width: 1180px) {
+  .voyage-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .atlas-back { padding: 3px 0 7px; }
+  .vf-row { margin-left: auto; gap: 22px; }
+  .vf-lines { display: flex; }
+  .vf-lines time { display: inline; }
+}
+@media (max-width: 640px) {
+  .pin-name { font-size: 16px; }
+  .atlas-count b { font-size: 1.5rem; }
+  .city-name { font-size: 2.25rem; }
+  .art { margin: 56px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { .pin.home .pin-dot::after, .atlas-hint-dot::after { animation: none; } }
+@media print { html.world-first .voyage-photos { transform: none; } .atlas-hint, .atlas-back, .atlas-frame { display: none !important; } .js .city:not(.on) { display: block; } .js .shot { opacity: 1; transform: none; } }
+
+
+
+/* ---------------------------------------- 15 REDUCED MOTION AND PRINT */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .page-shell { animation: none !important; }      /* a page is simply there */
+  .track-marker, .glint { display: none !important; }
+}
+
+@media print {
+  /* paper is white: the dark page prints with the light page's ink */
+  :root[data-theme="dark"], [data-theme="dark"] :is(#logo, .interests, .langs, .chapter-head, .statement) {
+    --bg: #ffffff; --bg-warm: #faf7f1; --ink: #1b1917; --ink-2: #000000; --tag: #3f3b35; --muted: #6f695f; --soft: #aaa398;
+    --line: #ece7de; --line-strong: #d7cfc2; --gold: #a88744; --gold-deep: #85672a; --gold-soft: #f2eadb;
+    color-scheme: light;
+  }
+  #greeting, #menu, #social, #theme-btn, #menu-btn, #topbar, #read-progress, #viewer, .skip-link,
+  .next-float, .track-marker, .track-svg { display: none !important; }
+  body { padding-top: 0; }
+  #logo { position: static; margin: 24px; }
+  .stage { padding-top: 24px; }
+  :root[data-theme="dark"] .theme-grab { --grab: #007a3d; --grab-line: #00944a; --grab-soft: #eaf4ee; --grab-tint: #cfe2d6; }
+  #logo .mark .y { background: none; color: var(--gold); }      /* its shine is a background, and paper leaves backgrounds out */
+  .j-duo .j-year { position: relative; top: auto; grid-column: 1 / -1; margin-top: 190px; }      /* Chrome printed this year beside "Rita Ly" on the first sheet */
+  *, *::before, *::after { box-shadow: none !important; }      /* a soft shadow comes out as a grey box in a PDF, a film as an empty one */
+  .story-trio, .moment-video, .reels, .video-frame, .photo-tile.motion { display: none !important; }
+  h2, h3, h4 { break-after: avoid; }
+  .photo-tile, .shot, figure, .t-card, .v-text, .j-text, .g-item, .c-item, .interests, .langs { break-inside: avoid; }
+  .c-item .t-card { translate: none; }      /* on the screen each name is lifted level with its seal; on paper that lifted a line over the edge of the sheet */
+  .to-count { opacity: 1; }
+  .js .story-frame, html.tracks-on .j-shot, html.tracks-on .j-text, html.tracks-on .t-card, html.tracks-on .v-text {
+    opacity: 1 !important; transform: none !important; }
+}

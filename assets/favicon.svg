@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- RLy monogram for the browser tab: antique gold on near-black -->
+  <rect width="64" height="64" rx="14" fill="#1b1917"/>
+  <g fill="#c8a762" font-family="Georgia, 'Times New Roman', serif">
+    <text x="7" y="43" font-size="31">R</text>
+    <text x="25.5" y="43" font-size="31">L</text>
+    <text x="40" y="43" font-size="36" font-style="italic">y</text>
+  </g>
+</svg>

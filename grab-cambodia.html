@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Specialist, Grab Cambodia — RITA LY</title>
+<meta name="description" content="Rita Ly as Strategy Specialist at Grab Cambodia: five niche mobility services managed end to end.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://rita-ly-portfolio.github.io/grab-cambodia.html">
+<!-- what LinkedIn, Telegram, WhatsApp and Facebook show when someone shares the link -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rita Ly’s Portfolio">
+<meta property="og:title" content="Strategy Specialist, Grab Cambodia — RITA LY">
+<meta property="og:description" content="Rita Ly as Strategy Specialist at Grab Cambodia: five niche mobility services managed end to end.">
+<meta property="og:url" content="https://rita-ly-portfolio.github.io/grab-cambodia.html">
+<meta property="og:image" content="https://rita-ly-portfolio.github.io/assets/share.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Rita Ly in her graduation cap, beside the words “Welcome to Rita Ly’s Portfolio”">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+  /* runs before the page paints: notes that scripts work and applies the saved light/dark choice. Coming from another
+     page of the site, the last picture of the old page (out of focus, almost gone) stays on the screen until this one is
+     complete (#page-end); then this one comes into focus (part 5 of site.css, part 3 of site.js) */
+  (function (d) {
+    d.classList.add("js");
+    /* the letters and icons come from Google and Cloudflare. On a network where one of them never answers (some offices block them), the
+       page would stay empty: after 3 seconds it shows without them, and they join it if they still come */
+    setTimeout(function () {
+      [].forEach.call(document.querySelectorAll('link[rel="stylesheet"][href^="https:"]'), function (l) {
+        if (l.sheet) return;
+        l.onload = function () { l.onload = null; l.media = "all"; };
+        l.media = "print";
+      });
+    }, 3000);
+    /* dark for everyone, unless this visitor has pressed the sun button before */
+    try { if (localStorage.getItem("theme-choice") === "light") { d.removeAttribute("data-theme"); document.querySelector('meta[name="theme-color"]').content = "#ffffff"; } } catch (e) {}
+    var pressed = false, nav = window.navigation && navigation.activation;      /* pressed: site.js notes it when a link of the site is pressed */
+    try { pressed = sessionStorage.getItem("inside") === "1"; sessionStorage.removeItem("inside"); } catch (e) {}
+    if (pressed || (nav && nav.from)) {
+      d.classList.add("inside");
+      var l = document.createElement("link");
+      l.rel = "expect"; l.href = "#page-end"; l.setAttribute("blocking", "render");
+      document.head.appendChild(l);
+    }
+    if (location.hash.length > 1) d.classList.add("at-place");
+    /* Safari starts the clock of a movement before its first picture is on the screen, and the page would jump in half sharp: there the
+       movement waits until the pictures come regularly (two in a row on time; 0.3s at most) */
+    if (/Apple/.test(navigator.vendor)) {
+      d.classList.add("hold");
+      var began = 0, last = 0, onTime = 0;
+      requestAnimationFrame(function look(t) {
+        onTime = last && t - last < 34 ? onTime + 1 : 0;
+        last = t; began = began || t;
+        if (onTime === 2 || t - began > 300) d.classList.remove("hold"); else requestAnimationFrame(look);
+      });
+    }
+    /* back and forward: there the browser blends the two pages itself, so this one does not come into focus a second time */
+    window.addEventListener("pagereveal", function (e) {
+      d.classList.remove("still");
+      if (!e.viewTransition) return;
+      window.pageMove = e.viewTransition;      /* a press during the movement ends it (site.js, part 3) */
+      d.classList.add("settled");
+    });
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,300..700;1,300..500&amp;display=swap">
+<!-- the same link as on Home, on all six pages: the letters of a page are then already there when it opens from another one. Only the letters a page uses are downloaded -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Khmer:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="pg-photo">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="read-progress" aria-hidden="true"></div>
+<div id="topbar" aria-hidden="true"></div>
+
+<!-- RLy monogram + name. Links home with a #hash so the greeting does not replay. -->
+<a href="index.html#about" id="logo" aria-label="Rita Ly, home">
+  <span class="mark" aria-hidden="true"><i>R</i><i>L</i><span class="y">y</span></span>
+  <span class="name">RITA <b>LY</b></span>
+</a>
+
+<button class="soc" id="theme-btn" type="button" aria-label="Switch to light mode" title="Light mode"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+<button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+
+<div id="social">
+  <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+</div>
+
+<nav id="menu" aria-label="Main">
+  <a class="m" href="index.html#about-rita">About Rita</a>
+  <div class="grp">
+    <a class="m active" href="index.html#experiences">Professional Experiences</a>
+    <div class="subs">
+      <a class="s s-all" href="index.html#experiences">View all</a>
+      <a class="s" href="marketing-intern-cp-all.html">Marketing Intern</a>
+      <a class="s" href="cfa-research-challenge.html">CFA Research Challenge</a>
+      <a class="s active" href="grab-cambodia.html" aria-current="page">Strategy at Grab</a>
+    </div>
+  </div>
+  <a class="m" href="index.html#volunteering">Volunteering</a>
+  <a class="m" href="index.html#certifications">Certifications</a>
+  <a class="m" href="bookshelf.html">Bookshelf</a>
+  <a class="m" href="travels.html">Travels &amp; Arts</a>
+  <div class="menu-social">
+    <a class="soc li" href="https://www.linkedin.com/in/ritaly9999/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    <a class="soc gm" href="mailto:rita.ly0109@gmail.com" aria-label="Email Rita (Gmail)" title="Email"><svg class="gmail" viewBox="52 42 88 66" aria-hidden="true"><path class="g1" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path class="g2" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path class="g3" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path class="g4" d="M72 74V48l24 18 24-18v26L96 92"/><path class="g5" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg></a>
+  </div>
+</nav>
+
+<div class="page-shell">
+  <main class="stage" id="main">
+
+    <header class="pg-head">
+      <p class="eyebrow">Experience</p>
+      <h1>Strategy Specialist</h1>
+      <div class="pg-meta">
+        <p class="pg-org">Grab (Cambodia) Co., Ltd.</p>
+        <span class="pg-when">Nov 2025 – Nov 2026</span>
+      </div>
+    </header>
+
+    <div class="story" data-gallery>
+      <figure><button class="zoom r-3-4" type="button" data-lightbox data-full="media/optimized/grab/grab-01-2560.jpg" data-cap="At the Grab Cambodia office"><picture><source type="image/avif" srcset="media/optimized/grab/grab-01-480.avif 480w, media/optimized/grab/grab-01-800.avif 800w, media/optimized/grab/grab-01-1200.avif 1200w, media/optimized/grab/grab-01-1600.avif 1600w, media/optimized/grab/grab-01-2048.avif 2048w, media/optimized/grab/grab-01-2560.avif 2560w, media/optimized/grab/grab-01-3840.avif 3840w" sizes="(min-width: 620px) 392px, min(calc(178vw - 78px), 818px)"><img src="media/optimized/grab/grab-01-800.jpg" srcset="media/optimized/grab/grab-01-800.jpg 800w, media/optimized/grab/grab-01-1600.jpg 1600w, media/optimized/grab/grab-01-2560.jpg 2560w" sizes="(min-width: 620px) 392px, min(calc(178vw - 78px), 818px)" width="3840" height="2880" alt="Rita with a colleague at the Grab Cambodia office" fetchpriority="high" decoding="async" style="object-position: 55% 50%"></picture></button></figure>
+      <div class="story-text">
+        <p>I managed Grab <span class="nb">Cambodia’s</span> niche services mobility portfolio — five services spanning Advance Booking, Rent by Hour, Group Rides, <span class="nb">Pet-friendly</span>, and Grab for Family — and other projects that support <span class="nb">company-</span>wide strategic initiatives with responsibility for their end-to-end strategy, demand and supply growth, reliability and marketplace <span class="nb">performance.</span></p>
+      </div>
+      <p class="story-more">My scope spanned product strategy management and rollout, driver supply and recruitment, and <span class="nb">go-to-market</span> and campaign measurement. I also used SQL to build the queries, dashboards and analyses that helped the team track performance efficiently and <span class="nb">effectively.</span></p>
+    </div>
+
+    <section aria-label="First-year results">
+      <p class="pull">Over my first year, the portfolio’s combined GMV grew ~68%, ride volume 2.4× and driver supply 3.3×.</p>
+      <div class="metric-row">
+        <div class="metric-item"><b>5</b><span>Niche services</span></div>
+        <div class="metric-item"><b>~68%</b><span>Combined GMV</span></div>
+        <div class="metric-item"><b>2.4×</b><span>Ride volume</span></div>
+        <div class="metric-item"><b>3.3×</b><span>Driver supply</span></div>
+      </div>
+    </section>
+
+    <section class="sec-block theme-grab">
+      <div class="sec-intro">
+        <p class="eyebrow">Mobility Niche Services</p>
+        <h2 class="quote-title">Introduction TVC: <span class="nb">“Wish it, Grab it.”</span></h2>
+        <p>A brief creative introduction of each product’s CVP, visualizing the needs that each product was designed to serve for <span class="nb">passengers.</span></p>
+      </div>
+      <div class="video-frame">
+        <!-- the film waits for the reader: first its picture, then the player, once half of it is on the screen (part 8 of site.js) -->
+        <img class="tvc-poster" src="https://i.ytimg.com/vi/LlSz4V1Tk_A/maxresdefault.jpg" width="1280" height="720" alt="" decoding="async">
+        <iframe id="tvc" data-src="https://www.youtube.com/embed/LlSz4V1Tk_A?autoplay=1&amp;mute=1&amp;loop=0&amp;rel=0&amp;playsinline=1"
+                title="Grab's Mobility Niche Services Introduction TVC"
+                allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a class="tvc-fallback" id="tvc-fallback" href="https://www.youtube.com/watch?v=LlSz4V1Tk_A" target="_blank" rel="noopener" hidden>
+          <span class="play-ring"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+          <strong>“Wish it, Grab it.”</strong>
+          <span class="sub">The film does not play here. Tap to watch it on YouTube</span>
+        </a>
+      </div>
+      <p class="pg-links"><a class="text-action" href="https://www.youtube.com/watch?v=LlSz4V1Tk_A" target="_blank" rel="noopener">Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+    </section>
+
+    <section class="sec-block wide theme-grab">
+      <div class="sec-intro">
+        <p class="eyebrow is-gold">The Portfolio</p>
+        <h2>Mobility Niche Services</h2>
+        <p>The five niche mobility services I managed end to end in Cambodia.</p>
+      </div>
+      <!-- a black S-Class drives down this road as you scroll; its chauffeur opens the door at the top and says thank you at the
+           end (site.js, part 6, and chauffeur.js) -->
+      <div class="track" data-track="grab">
+        <article class="g-item left" data-stop>
+          <span class="g-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+          <div class="t-card">
+            <span class="g-no">01</span>
+            <h3>Advance Booking</h3>
+            <p>A high-value ride product designed to ensure passengers receive their preferred ride type exactly at their requested pickup time.</p>
+            <button class="yt-btn" type="button" data-id="8ko420PHbY4" aria-label="Play the Advance Booking video"><img src="https://i.ytimg.com/vi/8ko420PHbY4/sddefault.jpg" srcset="https://i.ytimg.com/vi/8ko420PHbY4/mqdefault.jpg 320w, https://i.ytimg.com/vi/8ko420PHbY4/sddefault.jpg 640w, https://i.ytimg.com/vi/8ko420PHbY4/maxresdefault.jpg 1280w" sizes="(max-width: 699px) calc(100vw - 132px), 360px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+          </div>
+        </article>
+        <article class="g-item right" data-stop>
+          <span class="g-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span>
+          <div class="t-card">
+            <span class="g-no">02</span>
+            <h3>Rent by Hour</h3>
+            <p>A high-value ride product that allows the passenger to visit multiple destinations within their preferred rental period.</p>
+          </div>
+        </article>
+        <article class="g-item left" data-stop>
+          <span class="g-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-user-group"></i></span>
+          <div class="t-card">
+            <span class="g-no">03</span>
+            <h3>Group Rides</h3>
+            <p>An affordable ride-sharing option that allows passengers traveling in a similar direction to share a ride, even when they have different pickup or <span class="nb">drop-off</span> <span class="nb">locations.</span></p>
+            <button class="yt-btn" type="button" data-id="pW94P-xO-II" aria-label="Play the Group Rides video"><img src="https://i.ytimg.com/vi/pW94P-xO-II/sddefault.jpg" srcset="https://i.ytimg.com/vi/pW94P-xO-II/mqdefault.jpg 320w, https://i.ytimg.com/vi/pW94P-xO-II/sddefault.jpg 640w, https://i.ytimg.com/vi/pW94P-xO-II/maxresdefault.jpg 1280w" sizes="(max-width: 699px) calc(100vw - 132px), 360px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+          </div>
+        </article>
+        <article class="g-item right" data-stop>
+          <span class="g-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-people-roof"></i></span>
+          <div class="t-card">
+            <span class="g-no">04</span>
+            <h3>Grab for Family</h3>
+            <p>A convenient ride feature that allows passengers to book and/or pay for rides on behalf of their family members while tracking their journey in real time.</p>
+            <button class="yt-btn" type="button" data-id="yuQqL_5jzT0" aria-label="Play the Grab for Family video"><img src="https://i.ytimg.com/vi/yuQqL_5jzT0/sddefault.jpg" srcset="https://i.ytimg.com/vi/yuQqL_5jzT0/mqdefault.jpg 320w, https://i.ytimg.com/vi/yuQqL_5jzT0/sddefault.jpg 640w, https://i.ytimg.com/vi/yuQqL_5jzT0/maxresdefault.jpg 1280w" sizes="(max-width: 699px) calc(100vw - 132px), 360px" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+          </div>
+        </article>
+        <article class="g-item left" data-stop>
+          <span class="g-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="t-card">
+            <span class="g-no">05</span>
+            <h3>Pet-friendly</h3>
+            <p>A niche product which allows the passenger to bring their lovely pets on their ride.</p>
+          </div>
+        </article>
+        <article class="g-item right" data-stop>
+          <span class="g-dot stop-anchor" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
+          <div class="t-card">
+            <span class="g-no">06</span>
+            <h3>Other Projects</h3>
+            <p>Managed additional projects, which cannot be disclosed, that aim to support <span class="nb">company-</span>wide strategic <span class="nb">objectives.</span></p>
+          </div>
+        </article>
+        <div class="g-end" data-stop><span class="stop-anchor" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <aside class="disclaimer-box theme-grab">
+      <strong>Note on content</strong>
+      <p>This page describes my previous role as <span class="nb">Strategy</span> <span class="nb">Specialist</span> at Grab (<span class="nb">Cambodia)</span> Co., Ltd., where my scope covered the <span class="nb">Cambodia</span> market only. It reflects my own experience and views, and is not affiliated with or endorsed by Grab. Grab, its product names, logos and videos are the property of Grab <span class="nb">Holdings</span> <span class="nb">Limited</span> and its affiliates. The videos were produced by Grab’s regional teams; they are publicly available on Grab’s official YouTube channel and are embedded here solely to illustrate the products I worked on. To respect confidentiality, results are shown only as approximate relative growth for the portfolio as a whole. No absolute figures, financial data, internal tools or future plans are shared, and some projects are described in general terms only.</p>
+    </aside>
+
+    <nav class="chapter-end theme-grab" aria-label="More pages">
+      <a class="ce-prev" href="cfa-research-challenge.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> CFA Research Challenge</a>
+      <a class="ce-next" href="index.html#volunteering">
+        <span class="ce-thumb"><picture><source type="image/avif" srcset="media/optimized/habitat/habitat-01-480.avif 480w" sizes="86px"><img src="media/optimized/habitat/habitat-01-800.jpg" srcset="media/optimized/habitat/habitat-01-800.jpg 800w" sizes="86px" width="2048" height="1536" alt="" loading="lazy" decoding="async"></picture></span>
+        <span class="ce-text"><span class="ce-label">Next chapter</span><span class="ce-title">Volunteering</span><span class="ce-sub">Volunteering &amp; Community</span></span>
+        <span class="ce-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-in">
+      <span>&copy; 2026 Rita Ly</span>
+      <p class="site-updated">Website last updated on <time datetime="2026-12-24">24 December 2026</time></p>
+    </div>
+  </footer>
+</div>
+
+<!-- the photo / video viewer used by every gallery on this page -->
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <button class="prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <div class="viewer-box">
+    <video controls playsinline hidden></video>
+    <p class="viewer-cap"></p>
+  </div>
+  <button class="next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+</div>
+
+<!-- the chauffeur of the niche services line stands on the little Rita's skeleton, so her file comes first -->
+<script src="assets/js/little-rita.js"></script>
+<script src="assets/js/chauffeur.js"></script>
+<script src="assets/js/site.js"></script>
+<i id="page-end" hidden></i>
+</body>
+</html>
