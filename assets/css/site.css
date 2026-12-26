@@ -1375,6 +1375,10 @@ html.tracks-on .j-shot:not(.in) { opacity: 0; transform: translateY(12px); }
 .track[data-track="journey"] .j-more .text-action { font-weight: var(--medium); color: var(--ink); }
 .track[data-track="journey"] .j-more .text-action i { color: var(--gold); }
 .track[data-track="journey"] .j-more .text-action:hover { color: var(--gold-deep); }
+/* a link inside a list of honours (Merit Scholarship) wears the letters of the lines around it */
+.track[data-track="journey"] .j-list .text-action { margin-top: 0; font-size: inherit; font-weight: inherit; line-height: inherit; color: inherit; }
+.track[data-track="journey"] .j-list .text-action i { color: var(--gold); }
+.track[data-track="journey"] .j-list .text-action:hover { color: var(--gold-deep); }
 .track[data-track="journey"] .j-story { margin-top: 15px; }
 
 /* -- phones and narrow windows: the line runs down the left. A clear pause between one award or experience and the next (Rita 2026-12-24:
